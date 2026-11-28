@@ -170,7 +170,7 @@ Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
 
 - MN の復註 (Majjhimapaṇṇāsa-ṭīkā) は、pāragavesi と bālassa mohā の語で検索した範囲では、この句への説明が見つからなかった。段落番号 302 への復註の全文は読んでいない。
 - 本文は VRI 版によった。PTS 版の読みは確かめていない。
-- DOP の moha、muyhati (moheti を含む) の項は電子版で引いた。巻と頁は確かめていない。
+- DOP の moha、muyhati (moheti を含む) の項は、オンライン版 (gandhari.org) によった。DOP の書籍は a〜bh の 3 巻までが既刊で、m で始まる語の部分は、未刊行の第 4 巻にもとづく暫定版としてオンラインで公開されているものである (2026-11-28 閲覧)。書籍の巻と頁はなく、刊行までに内容が変わる可能性がある。
 - 『ウィズダム英和辞典』第 3 版の delusion の項は、現物を確かめていない。
 - DOP、CPD、PTSD が引く用例のうち、原文を確かめたのは MN 72、Jātaka の `Māyākārā …` の偈、Saddanīti、Visuddhimagga、Th-a である。Sn 847、D III 214、Milindapañha 386、Spk II 383 は辞書の引用によった。
 
@@ -187,7 +187,8 @@ Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
 - Saddanīti (CSCD e0804n.nrf)、`Muha vecitte` の項
 - Padarūpasiddhi (CSCD e0805n.nrf)、`Muha vecitte` を含む箇所
 - Jātakapāḷi (CSCD s0513m.mul)、`Māyākārā raṅgamajjhe karontā` の偈
-- DOP: `alaṃ`、`moha`、`muyhati` (`moheti`、`mūḷha` を含む)、`pāra` (`pāragavesin` を含む)
+- DOP: `alaṃ`、`pāra` (`pāragavesin` を含む)
+- DOP オンライン版 (https://gandhari.org/dop 、未刊行の第 4 巻にもとづく暫定版、2026-11-28 閲覧): `moha`、`muyhati` (`moheti`、`mūḷha` を含む)
 - CPD: `alaṁ`
 - PTSD: `Moha`、`Muyhati`、`Moheti`、`Sammoha`
 - 『ウィズダム英和辞典』第 3 版、delusion の項

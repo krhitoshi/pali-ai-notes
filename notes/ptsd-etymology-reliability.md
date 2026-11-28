@@ -115,7 +115,7 @@ PTSD の語源欄には、性質の違う記述が一つの角括弧に並んで
 - K. R. Norman や O. von Hinüber による PTSD の語源への総括的な評価は見つけていない。PTSD の語源や説明を訂正する論文 (BSOAS 1979 年の「Two Pali etymologies」、JPTS に連載された Norman の「Pāli Lexicographical Studies」) があることは検索で確かめたが、本文は読んでいない。
 - Cone の 2007 年の論文「caveat lector」(JPTS XXIX) は読んでいない。
 - 現代の語源辞典 (Mayrhofer など) は見ていない。mogha と moha の関係についての現在の説は確かめていない。
-- DOP の moha、muyhati、mogha の項は電子版で引いた。DOP の第 4 巻 (m 以降) は刊行が確認できておらず、これらの項が何に由来するのか、巻と頁がどこなのかは確かめていない。accharā と aggi は既刊の範囲である。
+- DOP の moha、muyhati、mogha の項は、オンライン版 (gandhari.org) によった。DOP の書籍は a〜bh の 3 巻までが既刊で、m で始まる語の部分は、未刊行の第 4 巻にもとづく暫定版としてオンラインで公開されているものである (2026-11-28 閲覧)。書籍の巻と頁はなく、刊行までに内容が変わる可能性がある。accharā と aggi は既刊の範囲である。
 - PTSD のあとがきは、Internet Archive にある OCR テキストで読んだ。語句の細部は OCR の読み取りによっている。
 
 ## 出典
@@ -124,7 +124,8 @@ PTSD の語源欄には、性質の違う記述が一つの角括弧に並んで
 - Margaret Cone, "Lexicography, Pāli, and Pāli Lexicography" (I. B. Horner Lecture 1995), Journal of the Pali Text Society XXII (1996): https://hasp.ub.uni-heidelberg.de/journals/jpts/article/view/28038
 - A Critical Pāli Dictionary, vol. I, "On Critics and New Texts": https://cpd.uni-koeln.de/intro/vol1_on_critics_and_new_texts
 - CPD: `¹accharā`
-- DOP: `accharā`、`aggi`、`moha`、`muyhati` (`moheti` を含む)、`mogha`
+- DOP: `accharā`、`aggi`
+- DOP オンライン版 (https://gandhari.org/dop 、未刊行の第 4 巻にもとづく暫定版、2026-11-28 閲覧): `moha`、`muyhati` (`moheti` を含む)、`mogha`
 - Monier-Williams, A Sanskrit-English Dictionary: `moha`、`mogha`、`muh` (Cologne Digital Sanskrit Dictionaries: https://www.sanskrit-lexicon.uni-koeln.de/)
 - Saddanīti (CSCD e0804n.nrf)、`Muha vecitte` の項
 - Padarūpasiddhi (CSCD e0805n.nrf)、`Muha vecitte` を含む箇所
