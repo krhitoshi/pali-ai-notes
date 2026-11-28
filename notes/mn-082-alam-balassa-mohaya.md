@@ -1,0 +1,191 @@
+---
+generated: 2026/11/28
+updated: 2026/11/28
+models: Claude Fable 5.2
+reviewed: none
+---
+
+# MN 82 の偈 `Alaṃ bālassa mohāya, no ca pāragavesino` の moha はどういう意味か、後半の句はどう補うか
+
+MN 82 (Raṭṭhapālasutta) でラッタパーラが唱える偈の `Alaṃ bālassa mohāya, no ca pāragavesino` の moha は「惑うこと」で、ここでは、飾られた外見のせいで身体の実際の姿が見えなくなることを言う。文全体は「[こうした飾りは] 愚者を惑わすには十分だが、彼岸を求める者 [を惑わす] には [十分では] ない」という意味になる。「[こうした飾りは]」は各偈の前半 (紅で彩った足、白粉を塗った顔など) から、「[を惑わす]」と「[十分では]」は前半の句の mohāya と alaṃ から補った。
+
+押さえる点は五つある。
+
+- **moha を「無知」とだけ理解していても、「愚者を惑わす」という訳に飛躍はない。** 「無知」と「惑う」は、ものがありのままに見えていないという同じことを、状態として言うか出来事として言うかの違いである。Visuddhimagga は moha を動詞 muyhati (惑う) で説明し、その特徴を「心が盲目であること、あるいは無知」とする。DOP もこの偈を、三つの不善の根としての moha とは別の、「delusion, confusion, disorientation」の語義の用例に挙げる。
+- **「惑わす」という他動詞の向きは、構文と註釈書から出る。** 字義は「愚者の惑いに十分」、つまり「愚者が惑うのに足りる」で、bālassa は惑う当人である。同じ偈に対する Theragāthā の註釈書が、これを `cittaṃ mohetuṃ` (心を惑わせるのに) と使役形で言い換えているので、「愚者を惑わすには十分」と訳せる。
+- **moha を「誘惑」と取るのは、語の意味からは飛躍になる。** 場面としては、父が元の妻たちを飾らせてラッタパーラを還俗させようとする誘惑の企てである。しかし moha、muyhati、moheti の語義は「惑う・見誤る・惑わせる」までで、誘うこと・欲を起こさせることは含まれない。欲を起こすことには rajjati という別の動詞がある。
+- **後半の句で省かれているのは mohāya と alaṃ の二語である。** 補うと `no ca pāragavesino [mohāya alaṃ]` となる。Theragāthā の註釈書は `pāragavesino pana … no alaṃ na pariyattaṃ` と alaṃ を補って説明している。alaṃ だけを補うと「彼岸を求める者には十分ではない」となり、「物足りない」の意味にも読めてしまうので、mohāya も補う。
+- **「惑う・惑わす」という読みは、英語の delusion を経由しなくても、パーリ語の中だけで出る。** パーリ語の文法書が moha を muyhati、moheti と同じ語根 muha のもとに並べており、註釈書もその動詞でこの偈を言い換えている。動詞とのつながりが見えなくなるのは「痴」「無知」という日本語の訳語のほうである。
+
+## 当該箇所
+
+VRI 段落番号 302 (CSCD s0202m.mul3.xml) にある。出家したラッタパーラが故郷に戻り、父の家で食事に招かれる。父は前日のうちに、ラッタパーラの元の妻たちに次のように命じている (段落番号 300)。
+
+```
+etha tumhe, vadhuyo, yena alaṅkārena alaṅkatā pubbe raṭṭhapālassa kulaputtassa piyā hotha manāpā tena alaṅkārena alaṅkarotha
+```
+
+「さあ、嫁たちよ、以前、良家の子ラッタパーラに好かれ気に入られていたときに身につけていた飾りで、身を飾りなさい」という意味である。翌日、ラッタパーラは食事を終えると、立ったまま偈を唱える。そのうち問題の句を含む部分は次のとおりである。
+
+```
+‘‘Passa cittīkataṃ bimbaṃ, arukāyaṃ samussitaṃ;
+Āturaṃ bahusaṅkappaṃ, yassa natthi dhuvaṃ ṭhiti.
+
+‘‘Passa cittīkataṃ rūpaṃ, maṇinā kuṇḍalena ca;
+Aṭṭhi tacena onaddhaṃ, saha vatthebhi sobhati.
+
+‘‘Alattakakatā pādā, mukhaṃ cuṇṇakamakkhitaṃ;
+Alaṃ bālassa mohāya, no ca pāragavesino.
+
+‘‘Aṭṭhāpadakatā kesā, nettā añjanamakkhitā;
+Alaṃ bālassa mohāya, no ca pāragavesino.
+
+‘‘Añjanīva navā [añjanīvaṇṇavā (ka.)] cittā, pūtikāyo alaṅkato;
+Alaṃ bālassa mohāya, no ca pāragavesino.
+```
+
+問題の句は、三つの偈の後半に同じ形で繰り返される。それぞれの前半は、紅 (alattaka) で彩った足と白粉を塗った顔、結い上げた髪と眼墨を塗った目、新しい彩色された眼墨入れのように飾られた腐った身体、を挙げる。その前の二つの偈は、飾り立てられた姿を「傷口だらけの身体」(arukāya)、「皮で覆われた骨」(aṭṭhi tacena onaddhaṃ) と呼んでいる。
+
+MN の註釈書 (Papañcasūdanī) は、この段落の偈のうち alattakakatā、cuṇṇakamakkhitaṃ、aṭṭhāpadakatā、añjanī などの語を説明するが、`Alaṃ bālassa mohāya, no ca pāragavesino` の句には説明をつけていない。同じ偈は Theragāthā (長老偈) にも収められており、その註釈書にはこの句の説明がある。以下で「Th-a」として引くのはその説明である (Theragāthā の偈については後の節で述べる)。
+
+## moha はどういう意味か
+
+### 辞書の語義
+
+DOP は moha に二つの語義を立てている。
+
+1. 「delusion, confusion, disorientation; error, fallacy」。用例に Sn 847 などと並べて、この偈 (Th 771) を挙げる。
+2. 「a fundamental delusion concerning the nature of persons and the phenomenal world」(人と現象世界のあり方についての根本的な迷妄)。用例は、貪・瞋・痴の三つの不善の根 (`tīṇi akusalamūlāni: lobho … doso … moho`、D III 214) などである。
+
+つまり DOP は、この偈の moha を、教理用語としての moha (第 2 義) ではなく、一般的な「惑い・混乱・見誤り」(第 1 義) の用例として扱っている。PTSD は語義を分けず、「stupidity, dullness of mind & soul, delusion, bewilderment, infatuation」と並べる。
+
+### 「無知」と「惑う」の関係
+
+moha を「無知」と理解することは誤りではない。註釈文献の定義では、「無知」と「惑う」は同じ moha の説明として並んでいる。Visuddhimagga (VRI 段落番号 479〜480、PTS 版 468 頁) は次のように言う。
+
+```
+Muyhanti tena, sayaṃ vā muyhati, muyhanamattameva vā tanti moho.
+```
+
+```
+Moho cittassa andhabhāvalakkhaṇo, aññāṇalakkhaṇo vā, asampaṭivedharaso, ārammaṇasabhāvacchādanaraso vā, asammāpaṭipattipaccupaṭṭhāno, andhakārapaccupaṭṭhāno vā, ayonisomanasikārapadaṭṭhāno, sabbākusalānaṃ mūlanti daṭṭhabbo.
+```
+
+一つ目は語の成り立ちの説明で、「それによって [人々が] 惑う、あるいはそれ自身が惑う、あるいはそれは惑うことそのものである、というので moha である」という意味である。二つ目は「moha は、心が盲目であることを特徴とし、あるいは無知 (aññāṇa) を特徴とする。洞察しないことをはたらきとし、あるいは対象の本性を覆い隠すことをはたらきとする。正しくない実践として現れ、あるいは暗闇として現れる。理にかなわない注意を直接の原因とする。すべての不善の根であると見るべきである」という意味である。訳は本ノートで選んだもので、語の成り立ちの説明は muyhati の三つの形 (muyhanti tena、sayaṃ muyhati、muyhanamattaṃ) をそのまま日本語に移した。
+
+この定義では、moha は動詞 muyhati (惑う) で説明され、その特徴として「無知」が挙げられ、そのはたらきとして「対象の本性を覆い隠すこと」が挙げられている。ものがありのままに見えていないことを、状態として言えば「無知」、起こる出来事として言えば「惑う」になる。これは本ノートの整理で、上の定義の三つの要素 (語の成り立ち、特徴、はたらき) から組み立てた。
+
+### この偈で何について惑うのか
+
+この偈の moha は、飾られた外見のせいで、身体の実際の姿が見えなくなることを言う。これは本ノートの推論で、偈の並びと Th-a の説明から組み立てた。
+
+偈は、飾り立てられた姿を「見よ」と言いながら、それを「傷口だらけの身体」「皮で覆われた骨」「飾られた腐った身体」と呼ぶ。外から見える姿と、身体の実際の姿とが対比されている。Th-a は眼墨入れの喩えを次のように説明する。
+
+```
+Añjanīva navā cittā, pūtikāyo alaṅkatoti yathā añjanī añjananāḷikā navā abhinavā mālākammamakaradantādivasena cittā bahi maṭṭhā ujjalā dassanīyā, anto pana na dassanīyā hoti, evameva tāsaṃ kāyo nhānabbhañjanavatthālaṅkārehi alaṅkato bahi ujjalo, anto pana pūti nānappakāraasucīhi bharito tiṭṭhatīti attho.
+```
+
+「眼墨入れ、すなわち眼墨の筒が、新しく、花模様やマカラの歯の模様などで彩られ、外側は磨かれて輝き、見て美しいが、内側は見て美しいものではない。それと同じように、彼女たちの身体は、沐浴・塗油・衣服・装身具で飾られて外側は輝いているが、内側は腐っており、さまざまな不浄で満ちている、という意味である」。外側の輝きが内側を隠している、という説明である。Visuddhimagga が moha のはたらきとして挙げる「対象の本性を覆い隠すこと」と同じ向きの説明になっている。
+
+## 「愚者を惑わす」という訳に飛躍はないか
+
+### 字義は「愚者が惑うのに足りる」
+
+alaṃ が人の属格・与格と事物の与格を伴う構文である。DOP は alaṃ の第 1 義「enough, sufficient; adequate, equal to; competent, able; suitable, fit for」に「+ gen./dat. pers.; + dat. rei or inf.」と構文を示し、用例にこの偈 (Th 771) を挙げる。CPD も「with gen. pers. & dat. rei (enough, able)」の用例としてこの偈 (Th 771〜773 = MN II 64,30〜65,4) を挙げ、Th-a が samatthaṃ と説明することを示す。
+
+したがって字義は「愚者にとって、惑いに十分」、つまり「愚者が惑うのに足りる」である。bālassa は惑う当人を表す。同じ構文の例に MN 72 (VRI 段落番号 190、CSCD s0202m.mul2.xml) がある。ヴァッチャゴッタが、解脱した比丘がどこに生まれるかについての答えを聞いて次のように言い、ブッダが同じ語で受ける。
+
+```
+Etthāhaṃ, bho gotama, aññāṇamāpādiṃ, ettha sammohamāpādiṃ.
+```
+
+```
+Alañhi te, vaccha, aññāṇāya, alaṃ sammohāya.
+```
+
+「ゴータマよ、ここで私は無知に陥りました、ここで混乱に陥りました」「ヴァッチャよ、あなたが無知に [陥るの] に十分であり、混乱に [陥るの] に十分である」。[陥るの] は前の文の āpādiṃ から補った。ここでも te (あなたに) は混乱する当人であり、sammoha はその場で起きた混乱という出来事である。DOP と CPD はどちらもこの文を、ラッタパーラの偈と同じ語義の用例に挙げている。
+
+### 註釈書は使役形で言い換える
+
+Th-a は 771 偈の箇所で次のように説明する (PTS 版 Th-a III 36)。
+
+```
+Alanti bālassa andhaputhujjanassa no ca pāragavesino vaṭṭābhiratassa mohāya sammohanāya samatthaṃ tassa cittaṃ mohetuṃ pariyattaṃ, pāragavesino pana vivaṭṭābhiratassa no alaṃ na pariyattaṃ.
+```
+
+「alaṃ とは、愚者、すなわち盲目の凡夫であって彼岸を求める者ではなく、輪廻を楽しむ者の、moha に、すなわち惑わせること (sammohana) に足りる、その者の心を惑わせるのに (mohetuṃ) 十分である。しかし彼岸を求める者、すなわち輪廻からの離脱を楽しむ者には alaṃ ではない、十分ではない」という意味である。訳は本ノートで選んだもので、bālassa から vaṭṭābhiratassa までを同じ人を指す属格・与格の並びとして読んだ。
+
+mohetuṃ は、muyhati の使役形 moheti (惑わせる) の不定詞である。DOP は moheti を muyhati の項の中で「caus. … deceives, deludes」として扱い、不定詞 mohetuṃ の用例にこの Th-a の箇所 (Th-a III 36,2) を挙げている。註釈書は「愚者が惑うのに足りる」を「愚者の心を惑わせるのに十分」と言い換えているので、「愚者を惑わすには十分」という訳は註釈書の読みに合っている。原文の字義 (愚者が惑う) を他動詞 (愚者を惑わす) に移した分だけ原文から離れているが、意味の飛躍ではない。
+
+### 「誘惑」と取る場合
+
+場面には誘惑がある。父は、ラッタパーラが以前好んでいた飾りで元の妻たちを飾らせ、還俗させようとしている。そのため「惑わす」を「誘惑する」の意味で読みたくなる。しかし、moha という語が言っているのは「惑う・見誤る」ことまでである。これは本ノートの判断で、次の辞書の記述から組み立てた。
+
+- DOP の moha の語義 (delusion, confusion, disorientation; error, fallacy) にも、PTSD の語義 (stupidity, dullness of mind & soul, delusion, bewilderment, infatuation) にも、誘う側の行為を表す語がない。PTSD の infatuation (のぼせあがること) がもっとも近いが、これも惑わされる側の状態である。
+- DOP は muyhati を「becomes or is deluded, confused, deranged」とし、過去分詞 mūḷha の第 1 義を「gone astray, lost the way or direction」(道や方角を見失った) とする。
+- DOP が moheti の用例に挙げる Jātaka の偈に `Māyākārā raṅgamajjhe karontā, mohenti cakkhūni janassa tāvade`「幻術師たちは舞台のまん中で [術を] 行い、たちまち人々の目を惑わす」(Ja IV 495) がある。[術を] は māyākārā (幻術を行う者) から補った。moheti は、見る者に見誤らせることを言っている。
+- 欲を起こすことには別の動詞がある。PTSD は muyhati の項で、rāga・dosa・moha が組になるのと同じように動詞 rajjati・dussati・muyhati も組になると述べ、Milindapañha 386 の `rajjasi rajjanīyesu, dussanīyesu dussasi, muyhase mohaniyesu` を引く。DOP も `cakkhuviññāṇaṃ na rajjati na dussati na muyhati` (Spk II 383) を引く。欲に染まること (rajjati) と惑うこと (muyhati) は、並べて区別されている。
+
+偈は、父の誘惑の企てを、「飾りは身体の実際の姿を見誤らせるだけのものだ」と言い直して退けている。moha を「誘惑」と訳すと、欲を起こさせること (rāga の側) に寄り、「見誤らせる」という偈の言い方が消える。誘惑は場面の側にあり、moha の語義には含まれない。
+
+## no ca pāragavesino はどう補うか
+
+省かれているのは、前半の句から引き継ぐ mohāya と alaṃ の二語である。補った形は次のようになる。
+
+```
+Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
+```
+
+「[こうした飾りは] 愚者を惑わすには十分だが、彼岸を求める者 [を惑わす] には [十分では] ない」。字義に寄せれば「愚者が惑うには十分だが、彼岸を求める者 [が惑う] には [十分では] ない」である。これは本ノートで組み立てた形で、根拠は次のとおりである。
+
+- **alaṃ を補うこと。** Th-a が `pāragavesino pana vivaṭṭābhiratassa no alaṃ na pariyattaṃ`「しかし彼岸を求める者、すなわち輪廻からの離脱を楽しむ者には alaṃ ではない、十分ではない」と、alaṃ を補って説明している。
+- **mohāya を補うこと。** Th-a は後半の説明で mohāya を繰り返していないが、前半で `mohāya sammohanāya samatthaṃ` と説明した続きとして `no alaṃ` と言っている。前半と後半が bālassa と pāragavesino の対比になっているので、何に十分でないのかは前半の mohāya から引き継ぐ。alaṃ だけを補うと「彼岸を求める者には十分ではない」となり、「彼岸を求める者には物足りない」の意味にも読めてしまう。
+- **pāragavesino は単数の属格・与格で、bālassa と並ぶ。** Th-a が vivaṭṭābhiratassa と単数の属格・与格で言い換えている。DOP は pāragavesin を「seeking to reach the far shore」とし、用例にこの偈を挙げる。
+- **主語は各偈の前半から補う。** 原文には alaṃ の主語が言われていない。三つの偈の前半がそれぞれ挙げる飾り (紅で彩った足と白粉を塗った顔、結い上げた髪と眼墨を塗った目、飾られた腐った身体) が、惑わすのに十分なものである。
+
+## 英語を経由したから「惑わす」と読めたのか
+
+英和辞典は delusion に「惑わす[される]こと」という語義を挙げる (『ウィズダム英和辞典』第 3 版。角括弧は辞典の表記)。moha を「無知」とだけ理解していると、この英語の訳語を通ってはじめて「惑わす」に行き着いたように見える。しかし「惑う・惑わす」という読みは、英語を経由しなくても、パーリ語の中だけで出る。
+
+- **文法書が moha を動詞と並べている。** Saddanīti の語根の一覧は `Muha vecitte. Muyhati, sammuyhati, pamuyhati. Moho, pamoho. Mūḷho. … Kārite – moheti.` と書く。「muha は心の混乱 (vecitta) の意味で [使う]。muyhati、sammuyhati、pamuyhati。moha、pamoha。mūḷha。……使役では moheti」という意味で、moha は動詞 muyhati、使役形 moheti と同じ語根 muha から出た語として並べられている。Padarūpasiddhi も `Muha vecitte, muyhanti tena, sayaṃ vā muyhati, muyhanamattameva vā tanti moho` と、Visuddhimagga と同じ形で説明する。
+- **註釈書がその動詞でこの偈を言い換えている。** 上で見たとおり、Th-a は mohāya を `sammohanāya`、`cittaṃ mohetuṃ` と言い換える。
+- **同じ構文の用例がある。** MN 72 の `alaṃ sammohāya` は、直前の `sammohamāpādiṃ` (混乱に陥った) を受けており、出来事としての混乱を言っている。
+
+動詞とのつながりが見えなくなるのは、日本語の訳語のほうである。「痴」「無知」は状態だけを表し、muyhati との関係が訳語から読み取れない。英語の delusion は delude という動詞がそのまま見えるので、つながりが残っている。
+
+ただし、英語の訳語がそれぞれ固有の含みを持つことは確かである。PTSD の infatuation には欲にのぼせる色合いがあり、DOP が moheti に当てる deceives にはだます側の意図が含まれる。こうした含みをこの偈にそのまま持ち込むと、「誘惑」の方向にずれる。英語の訳語は手がかりにとどめ、muyhati と註釈書の言い換えに戻って確かめるのがよい。
+
+なお、moha が muyhati と同じ語根から出た語であるという点は、上の文法書と DOP (muyhati を「S. muhyati (√muh)」、moha を「S. id.」とする) によっており、PTSD の語源の注記には頼っていない。
+
+## Theragāthā のラッタパーラ長老の偈
+
+上で根拠にした Th-a の説明は、Theragāthā (長老偈) のラッタパーラ長老の偈 (Raṭṭhapālattheragāthā) に対するものである。Theragāthā は長老たちの偈を集めた書物で、ラッタパーラ長老の偈は VRI 版の 769 偈から始まる。
+
+- 769〜774 偈が、MN 82 の段落番号 302 でラッタパーラが父の家で唱える偈に当たる。問題の句は 771〜773 偈の後半である。
+- 776 偈からは `Passāmi loke sadhane manusse` で始まる偈が続く。MN 82 では段落番号 307 にある偈である。
+
+同じ偈が二つの書物に伝わっているので、MN の註釈書に説明のない句について、Theragāthā の註釈書の説明を使うことができる。DOP と CPD も、この偈を Th 771 の番号で引き、Th-a の説明を添えている。
+
+## 確認できていない範囲
+
+- MN の復註 (Majjhimapaṇṇāsa-ṭīkā) は、pāragavesi と bālassa mohā の語で検索した範囲では、この句への説明が見つからなかった。段落番号 302 への復註の全文は読んでいない。
+- 本文は VRI 版によった。PTS 版の読みは確かめていない。
+- DOP の moha、muyhati (moheti を含む) の項は電子版で引いた。巻と頁は確かめていない。
+- 『ウィズダム英和辞典』第 3 版の delusion の項は、現物を確かめていない。
+- DOP、CPD、PTSD が引く用例のうち、原文を確かめたのは MN 72、Jātaka の `Māyākārā …` の偈、Saddanīti、Visuddhimagga、Th-a である。Sn 847、D III 214、Milindapañha 386、Spk II 383 は辞書の引用によった。
+
+## 出典
+
+- Majjhimapaṇṇāsapāḷi, Raṭṭhapālasutta (MN 82)、VRI 段落番号 300、302、307 (CSCD s0202m.mul3.xml)
+- Majjhimapaṇṇāsapāḷi, Aggivacchasutta (MN 72)、VRI 段落番号 190 (CSCD s0202m.mul2.xml)
+- Majjhimapaṇṇāsa-aṭṭhakathā (Papañcasūdanī)、段落番号 302 への註 (CSCD s0202a.att3.xml)
+- Theragāthāpāḷi, Raṭṭhapālattheragāthā、769〜776 偈 (CSCD s0508m.mul)
+- Theragāthā-aṭṭhakathā、769〜775 偈への註 (CSCD s0508a2.att)、PTS 版 Th-a III 36
+- Visuddhimagga、VRI 段落番号 479〜480 (CSCD e0102n.mul)、PTS 版 468 頁
+- Saddanīti (CSCD e0804n.nrf)、`Muha vecitte` の項
+- Padarūpasiddhi (CSCD e0805n.nrf)、`Muha vecitte` を含む箇所
+- Jātakapāḷi (CSCD s0513m.mul)、`Māyākārā raṅgamajjhe karontā` の偈
+- DOP: `alaṃ`、`moha`、`muyhati` (`moheti`、`mūḷha` を含む)、`pāra` (`pāragavesin` を含む)
+- CPD: `alaṁ`
+- PTSD: `Moha`、`Muyhati`、`Moheti`、`Sammoha`
+- 『ウィズダム英和辞典』第 3 版、delusion の項
