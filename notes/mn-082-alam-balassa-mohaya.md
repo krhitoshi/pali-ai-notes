@@ -11,11 +11,11 @@ MN 82 (Raṭṭhapālasutta) でラッタパーラが唱える偈の `Alaṃ bā
 
 押さえる点は五つある。
 
-- **moha を「無知」とだけ理解していても、「愚者を惑わす」という訳に飛躍はない。** 「無知」と「惑う」は、ものがありのままに見えていないという同じことを、状態として言うか出来事として言うかの違いである。Visuddhimagga は moha を動詞 muyhati (惑う) で説明し、その特徴を「心が盲目であること、あるいは無知」とする。DOP もこの偈を、三つの不善の根としての moha とは別の、「delusion, confusion, disorientation」の語義の用例に挙げる。
+- **論蔵と註釈文献は moha を aññāṇa (無知、知らないこと) で定義するが、「愚者を惑わす」という訳はその定義と食い違わず、飛躍はない。** 同じ註釈文献が、moha という名前を動詞 muyhati (惑う) から説明しているからである。Visuddhimagga は「それによって惑う……というので moha である」と名前を説明し、その特徴を「心が盲目であること、あるいは aññāṇa」とする。DOP もこの偈を、三つの不善の根としての moha とは別の、「delusion, confusion, disorientation」の語義の用例に挙げる。
 - **「惑わす」という他動詞の向きは、構文と註釈書から出る。** 字義は「愚者の惑いに十分」、つまり「愚者が惑うのに足りる」で、bālassa は惑う当人である。同じ偈に対する Theragāthā の註釈書が、これを `cittaṃ mohetuṃ` (心を惑わせるのに) と使役形で言い換えているので、「愚者を惑わすには十分」と訳せる。
 - **moha を「誘惑」と取るのは、語の意味からは飛躍になる。** 場面としては、父が元の妻たちを飾らせてラッタパーラを還俗させようとする誘惑の企てである。しかし moha、muyhati、moheti の語義は「惑う・見誤る・惑わせる」までで、誘うこと・欲を起こさせることは含まれない。欲を起こすことには rajjati という別の動詞がある。
 - **後半の句で省かれているのは mohāya と alaṃ の二語である。** 補うと `no ca pāragavesino [mohāya alaṃ]` となる。Theragāthā の註釈書は `pāragavesino pana … no alaṃ na pariyattaṃ` と alaṃ を補って説明している。alaṃ だけを補うと「彼岸を求める者には十分ではない」となり、「物足りない」の意味にも読めてしまうので、mohāya も補う。
-- **「惑う・惑わす」という読みは、英語の delusion を経由しなくても、パーリ語の中だけで出る。** パーリ語の文法書が moha を muyhati、moheti と同じ語根 muha のもとに並べており、註釈書もその動詞でこの偈を言い換えている。動詞とのつながりが見えなくなるのは「痴」「無知」という日本語の訳語のほうである。
+- **「惑う・惑わす」という読みは、英語の delusion を経由しなくても、パーリ語の中だけで出る。** パーリ語の文法書が moha を muyhati、moheti と同じ語根 muha のもとに並べており、註釈書もその動詞でこの偈を言い換えている。
 
 ## 当該箇所
 
@@ -59,9 +59,11 @@ DOP は moha に二つの語義を立てている。
 
 つまり DOP は、この偈の moha を、教理用語としての moha (第 2 義) ではなく、一般的な「惑い・混乱・見誤り」(第 1 義) の用例として扱っている。PTSD は語義を分けず、「stupidity, dullness of mind & soul, delusion, bewilderment, infatuation」と並べる。
 
-### 「無知」と「惑う」の関係
+### aññāṇa (無知) による定義と muyhati (惑う) による説明
 
-moha を「無知」と理解することは誤りではない。註釈文献の定義では、「無知」と「惑う」は同じ moha の説明として並んでいる。Visuddhimagga (VRI 段落番号 479〜480、PTS 版 468 頁) は次のように言う。
+moha を「無知」のことと理解するのには、論蔵の定義という根拠がある。Dhammasaṅgaṇī (VRI 段落番号 1067) は moha を `Tattha katamo moho? Dukkhe aññāṇaṃ, dukkhasamudaye aññāṇaṃ, …`「そこで moha とは何か。苦についての無知、苦の生起についての無知、……」と、aññāṇa (無知、知らないこと) を並べて定義する。ただし「無知」は aññāṇa の訳であって、moha そのものの訳語ではない。DOP と PTSD が moha に挙げる訳語には、これに当たる語 (ignorance) はない。
+
+註釈文献は、この aññāṇa による定義を受けたうえで、moha という名前を動詞 muyhati (惑う) から説明する。Itivuttaka の註釈書は `mohanti aññāṇaṃ`「moha とは aññāṇa である」と言い換え、続けて Visuddhimagga と同じ説明を置く。Visuddhimagga (VRI 段落番号 479〜480、PTS 版 468 頁) は次のように言う。
 
 ```
 Muyhanti tena, sayaṃ vā muyhati, muyhanamattameva vā tanti moho.
@@ -73,7 +75,7 @@ Moho cittassa andhabhāvalakkhaṇo, aññāṇalakkhaṇo vā, asampaṭivedhar
 
 一つ目は語の成り立ちの説明で、「それによって [人々が] 惑う、あるいはそれ自身が惑う、あるいはそれは惑うことそのものである、というので moha である」という意味である。二つ目は「moha は、心が盲目であることを特徴とし、あるいは無知 (aññāṇa) を特徴とする。洞察しないことをはたらきとし、あるいは対象の本性を覆い隠すことをはたらきとする。正しくない実践として現れ、あるいは暗闇として現れる。理にかなわない注意を直接の原因とする。すべての不善の根であると見るべきである」という意味である。訳は本ノートで選んだもので、語の成り立ちの説明は muyhati の三つの形 (muyhanti tena、sayaṃ muyhati、muyhanamattaṃ) をそのまま日本語に移した。
 
-この定義では、moha は動詞 muyhati (惑う) で説明され、その特徴として「無知」が挙げられ、そのはたらきとして「対象の本性を覆い隠すこと」が挙げられている。ものがありのままに見えていないことを、状態として言えば「無知」、起こる出来事として言えば「惑う」になる。これは本ノートの整理で、上の定義の三つの要素 (語の成り立ち、特徴、はたらき) から組み立てた。
+この説明では、moha という名前は動詞 muyhati (惑う) から説明され、その特徴として「心の盲目」と並んで aññāṇa (無知) が挙げられ、そのはたらきとして「対象の本性を覆い隠すこと」が挙げられている。「惑う」と「知らない」は、別々の意味として並んでいるのではなく、同じ moha の名前の由来と特徴として挙げられている。したがって、moha を aññāṇa (無知) と理解することと、この偈の moha を「惑うこと」と読むこととは食い違わない。これは本ノートの整理で、Dhammasaṅgaṇī の定義と、Visuddhimagga の説明の三つの要素 (名前の説明、特徴、はたらき) から組み立てた。
 
 ### この偈で何について惑うのか
 
@@ -145,13 +147,11 @@ Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
 
 ## 英語を経由したから「惑わす」と読めたのか
 
-英和辞典は delusion に「惑わす[される]こと」という語義を挙げる (『ウィズダム英和辞典』第 3 版。角括弧は辞典の表記)。moha を「無知」とだけ理解していると、この英語の訳語を通ってはじめて「惑わす」に行き着いたように見える。しかし「惑う・惑わす」という読みは、英語を経由しなくても、パーリ語の中だけで出る。
+英和辞典は delusion に「惑わす[される]こと」という語義を挙げる (『ウィズダム英和辞典』第 3 版。角括弧は辞典の表記)。moha を delusion に置き換え、その語義から「惑わす」に行き着いた場合、この読みは英語の訳語が持ち込んだもので、パーリ語の moha にはないのではないか、という疑いが出る。しかし「惑う・惑わす」という読みは、英語を経由しなくても、パーリ語の中だけで出る。
 
 - **文法書が moha を動詞と並べている。** Saddanīti の語根の一覧は `Muha vecitte. Muyhati, sammuyhati, pamuyhati. Moho, pamoho. Mūḷho. … Kārite – moheti.` と書く。「muha は心の混乱 (vecitta) の意味で [使う]。muyhati、sammuyhati、pamuyhati。moha、pamoha。mūḷha。……使役では moheti」という意味で、moha は動詞 muyhati、使役形 moheti と同じ語根 muha から出た語として並べられている。Padarūpasiddhi も `Muha vecitte, muyhanti tena, sayaṃ vā muyhati, muyhanamattameva vā tanti moho` と、Visuddhimagga と同じ形で説明する。
 - **註釈書がその動詞でこの偈を言い換えている。** 上で見たとおり、Th-a は mohāya を `sammohanāya`、`cittaṃ mohetuṃ` と言い換える。
 - **同じ構文の用例がある。** MN 72 の `alaṃ sammohāya` は、直前の `sammohamāpādiṃ` (混乱に陥った) を受けており、出来事としての混乱を言っている。
-
-動詞とのつながりが見えなくなるのは、日本語の訳語のほうである。「痴」「無知」は状態だけを表し、muyhati との関係が訳語から読み取れない。英語の delusion は delude という動詞がそのまま見えるので、つながりが残っている。
 
 ただし、英語の訳語がそれぞれ固有の含みを持つことは確かである。PTSD の infatuation には欲にのぼせる色合いがあり、DOP が moheti に当てる deceives にはだます側の意図が含まれる。こうした含みをこの偈にそのまま持ち込むと、「誘惑」の方向にずれる。英語の訳語は手がかりにとどめ、muyhati と註釈書の言い換えに戻って確かめるのがよい。
 
@@ -182,6 +182,8 @@ Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
 - Theragāthāpāḷi, Raṭṭhapālattheragāthā、769〜776 偈 (CSCD s0508m.mul)
 - Theragāthā-aṭṭhakathā、769〜775 偈への註 (CSCD s0508a2.att)、PTS 版 Th-a III 36
 - Visuddhimagga、VRI 段落番号 479〜480 (CSCD e0102n.mul)、PTS 版 468 頁
+- Dhammasaṅgaṇīpāḷi、VRI 段落番号 1067 (CSCD abh01m.mul)
+- Itivuttaka-aṭṭhakathā、第 3 経への註 (CSCD s0504a.att)
 - Saddanīti (CSCD e0804n.nrf)、`Muha vecitte` の項
 - Padarūpasiddhi (CSCD e0805n.nrf)、`Muha vecitte` を含む箇所
 - Jātakapāḷi (CSCD s0513m.mul)、`Māyākārā raṅgamajjhe karontā` の偈
