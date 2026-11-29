@@ -1,8 +1,8 @@
 ---
 generated: 2026/11/26
-updated: 2026/11/26
+updated: 2026/11/29
 models: Claude Fable 5.2
-reviewed: none
+reviewed: 2026/11/29 (Claude Fable 5.2)
 ---
 
 # MN 82 の `Ye uppajjissanti hi te … sokaparidevadukkhadomanassupāyāsā` の ye は何のためにあるのか
@@ -19,7 +19,7 @@ MN 82 (Raṭṭhapālasutta) でラッタパーラが父に言う `Ye uppajjissa
 
 ## 当該箇所
 
-VRI 段落番号 301 (s0202m.mul3.xml) にある。ここまでの流れは次のとおりである。出家したラッタパーラが故郷に戻り、実家の壁の根もとで一晩たった粥を食べているところを父が見つける。父は翌日の食事に招き、家に帰ると金貨と黄金の大きな山を作らせてむしろで覆わせ、ラッタパーラのかつての妻たちに着飾るよう命じる (段落番号 300)。翌朝、父は山の覆いを開けさせ、還俗を勧める。問題の文はそれに対するラッタパーラの答えの締めくくりである。
+VRI 段落番号 301 (s0202m.mul3.xml) にある。ここまでの流れは次のとおりである。出家したラッタパーラが故郷に戻り、ある壁の根もとで一晩たった粥を食べているところを父が見つける。父は翌日の食事に招き、家に帰ると金貨と黄金の大きな山を作らせてむしろで覆わせ、ラッタパーラのかつての妻たちに着飾るよう命じる (段落番号 300)。翌朝、父は山の覆いを開けさせ、還俗を勧める。問題の文はそれに対するラッタパーラの答えの締めくくりである。
 
 ```
 Atha kho āyasmato raṭṭhapālassa pitā taṃ hiraññasuvaṇṇassa puñjaṃ vivarāpetvā āyasmantaṃ raṭṭhapālaṃ etadavoca – ‘‘idaṃ te, tāta raṭṭhapāla, mātu mattikaṃ dhanaṃ, aññaṃ pettikaṃ, aññaṃ pitāmahaṃ. Sakkā, tāta raṭṭhapāla, bhoge ca bhuñjituṃ puññāni ca kātuṃ. Ehi tvaṃ, tāta raṭṭhapāla, hīnāyāvattitvā bhoge ca bhuñjassu puññāni ca karohī’’ti. ‘‘Sace me tvaṃ, gahapati, vacanaṃ kareyyāsi, imaṃ hiraññasuvaṇṇassa puñjaṃ sakaṭe āropetvā nibbāhāpetvā majjhegaṅgāya nadiyā sote opilāpeyyāsi. Taṃ kissa hetu? Ye uppajjissanti hi te, gahapati, tatonidānaṃ sokaparidevadukkhadomanassupāyāsā’’ti.
@@ -86,7 +86,7 @@ Taṃ kissa hetu? Yañhi te, gahapati, bhavissati tatonidānaṃ bhayaṃ vā ch
 
 ### 註釈書の説明
 
-これは註釈書の記述である。Majjhimapaṇṇāsa-aṭṭhakathā (s0202a.att、段落番号 301 への註) は `tatonidānaṃ` と愁いなどの中身を説明する。`ye` には触れない。
+これは註釈書の記述である。Majjhimapaṇṇāsa-aṭṭhakathā (s0202a.att3.xml、段落番号 301 への註) は `tatonidānaṃ` と愁いなどの中身を説明する。`ye` には触れない。
 
 ```
 Sakkā tatonidānanti dhanahetu dhanapaccayā. Taṃ taṃ dhanaṃ rakkhantassa ca rājādīnaṃ vasena dhanaparikkhayaṃ pāpuṇantassa kassaci uppajjamānasokādayo sandhāya evamāha.
@@ -95,6 +95,8 @@ Sakkā tatonidānanti dhanahetu dhanapaccayā. Taṃ taṃ dhanaṃ rakkhantassa
 「`tatonidānaṃ` とは、財のゆえに、財を縁として、ということである。あれこれの財を守っている者にも、王などのせいで財を失うに至る者にも、だれであれ生じる愁いなどを指して、このように言った」。註釈書は、この文が言う愁いなどを、財を守ることと財を失うことから生じるものと説明している。
 
 註釈書が引く見出しは `Sakkā tatonidānaṃ` という形で、`ye` も `uppajjissanti` も含まない。したがって註釈書が `ye` のある本文とない本文のどちらを見ていたかは、ここからは分からない。
+
+復註 (Majjhimapaṇṇāsa-ṭīkā) の段落番号 301 への註は、四つの見出し (`Payuttaṃ`, `Jeṭṭhakitthiyo`, `Ito`, `Aññato`) を立てて註釈書の語を説明するだけで、この文にも `tatonidānaṃ` にも触れない。
 
 ### 訳
 
@@ -110,7 +112,7 @@ Sakkā tatonidānanti dhanahetu dhanapaccayā. Taṃ taṃ dhanaṃ rakkhantassa
 
 ### 話の流れ
 
-スディンナはヴェーサーリーに近いカランダ村の長者の子で (段落番号 24)、出家した後に実家を訪ねる。この話は第一波羅夷が定められるいきさつを語る因縁話の一部である。流れはラッタパーラの場面とよく似ている。スディンナは壁の根もとで一晩たった粥を食べているところを父に見つけられ、翌日の食事に招かれる (段落番号 32)。夜が明けると母が金貨の山と黄金の山を作らせてむしろで覆わせ、スディンナのかつての妻に着飾るよう命じる (段落番号 33)。翌朝、父が山の覆いを開けさせて還俗を勧める (段落番号 34)。
+スディンナはヴェーサーリーに近いカランダ村の長者の子で (段落番号 24)、出家した後に実家を訪ねる。この話は第一波羅夷が定められるいきさつを語る因縁話の一部である。流れはラッタパーラの場面とよく似ている。スディンナは壁の根もとで一晩たった粥を食べているところを父に見つけられ、翌日の食事に招かれる (段落番号 32)。夜が明けると母が金貨の山と黄金の山を作らせてむしろで覆わせ、スディンナのかつての妻に着飾るよう命じる (段落番号 33)。その午前にスディンナが来て席に着くと、父が山の覆いを開けさせて還俗を勧める (段落番号 34)。
 
 父の言葉はラッタパーラの父の言葉とほぼ同じで、「母方の財産、父方のもの、祖父のものがある。還俗して財を享受し、福徳を積みなさい」という内容である。スディンナは「できません、私は喜んで梵行を行じています」と断り、父は三度まで勧める。三度めにスディンナはこう答える。
 
@@ -123,8 +125,8 @@ Sakkā tatonidānanti dhanahetu dhanapaccayā. Taṃ taṃ dhanaṃ rakkhantassa
 語の意味の根拠は次のとおりである。
 
 - `nātikaḍḍheyyāsi`: CPD は `atikaḍḍhati` に `to have objection to, to take in bad part` の意味を挙げ、この箇所を引く。註釈書は `sace na kujjheyyāsīti vuttaṃ hoti` (「もし怒らないなら」と言ったことになる) と説明する
-- `sāṇipasibbaka`: PTSD は `sāṇa` を麻、麻の粗布、`pasibbaka` を袋 (`a sack`) とし、`pasibbaka` の用例にこの箇所を挙げる
-- `opātehi`: DOP は `opāteti` (`opatati` の使役) の第一の意味を `makes fall, throws down` とする。命令法 2 人称単数である
+- `sāṇipasibbaka`: PTSD は `sāṇī` (麻の布、`hemp-cloth`) の項に `sāṇipasibbaka` を `a sack or bag of hempcloth` として載せ、この箇所を挙げる。後分の `pasibbaka` は DOP が `a sack; a bag` とする
+- `opātehi`: DOP は `opāteti` (`opatati` の使役) の第一の意味を `makes fall, throws down, destroys` とする。命令法 2 人称単数である
 
 ### スディンナが挙げる理由
 
@@ -146,7 +148,7 @@ Bhayaṃ vāti ‘‘kinti me bhoge neva rājāno hareyyu’’ntiādinā nayena
 | | MN 82 (段落番号 300–301) | Pārājikapāḷi (段落番号 33–34) |
 | --- | --- | --- |
 | 財の山 | 父が金貨と黄金の大きな山を一つ作らせる | 母が金貨の山と黄金の山の二つを作らせる |
-| 答えるまで | 父の勧めにすぐ答える | 三度断った後、「悪く取らないなら言いたいことがある」と断ってから言う |
+| 答えるまで | 父の勧めにすぐ答える | 二度断り、三度めの勧めに「悪く取らないなら言いたいことがある」と断ってから言う |
 | 切り出し方 | `Sace me tvaṃ, gahapati, vacanaṃ kareyyāsi` (もし私の言うとおりにするなら) | `Tena hi tvaṃ, gahapati` (それなら資産家よ) |
 | 捨て方 | 山を荷車に載せて運び出させ、沈める (`opilāpeyyāsi`、願望法) | 大きな麻袋に詰めさせ、荷車で運び出させ、落とす (`opātehi`、命令法) |
 | 捨てる理由 | 愁い・悲しみ・苦しみ・憂い・悩み | 恐れ・震え・身の毛のよだち・見張り |
@@ -156,7 +158,6 @@ Bhayaṃ vāti ‘‘kinti me bhoge neva rājāno hareyyu’’ntiādinā nayena
 
 - PTS 版は電子テキストの本文で確認した。脚注に `ye` についての異読の記載があるかどうかは確認していない
 - タイ版、スリランカ版などほかの版の本文は直接確認していない
-- 復註 (Majjhimapaṇṇāsa-ṭīkā) は、`tatonidānaṃ` の見出しとこの文の引用を検索した範囲では見つからなかった。段落番号 301 への復註の全文は読んでいない
 - 関係節だけで文が終わる例がほかにあるかどうかは調べていない
 
 ## 出典
@@ -164,9 +165,10 @@ Bhayaṃ vāti ‘‘kinti me bhoge neva rājāno hareyyu’’ntiādinā nayena
 - Majjhimapaṇṇāsapāḷi, Raṭṭhapālasutta (MN 82)、VRI 段落番号 300–301 (CSCD s0202m.mul3.xml)
 - PTS 版 Majjhima Nikāya II 64,3–7
 - SuttaCentral, MN 82 (Mahāsaṅgīti 版の本文と異読注記、Bhikkhu Sujato の英訳)
-- Pārājikapāḷi、VRI 段落番号 24, 32–34 (CSCD vin01m.mul)、PTS 版 Vinaya III 17
-- Majjhimapaṇṇāsa-aṭṭhakathā、段落番号 301 への註 (CSCD s0202a.att)
-- Pārājikakaṇḍa-aṭṭhakathā、段落番号 34 への註 (CSCD vin01a.att)
-- DOP: `tvaṃ`, `tato` (`tatonidānaṃ`), `opilavati` (`opilāpeti`), `opatati` (`opāteti`)
+- Pārājikapāḷi、VRI 段落番号 24, 32–34 (CSCD vin01m.mul.xml)、PTS 版 Vinaya III 17
+- Majjhimapaṇṇāsa-aṭṭhakathā、段落番号 301 への註 (CSCD s0202a.att3.xml)
+- Majjhimapaṇṇāsa-ṭīkā、段落番号 301 への註 (CSCD s0202t.tik3.xml)
+- Pārājikakaṇḍa-aṭṭhakathā、段落番号 34 への註 (CSCD vin01a.att.xml)
+- DOP: `tvaṃ`, `tato` (`tatonidānaṃ`), `opilavati` (`opilāpeti`), `opatati` (`opāteti`), `pasibbaka`
 - CPD: `ati-kaḍḍhati`
-- PTSD: `pasibbaka`, `sāṇa`
+- PTSD: `sāṇī` (`sāṇipasibbaka`)
