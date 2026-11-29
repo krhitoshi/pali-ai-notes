@@ -1,15 +1,15 @@
 ---
 generated: 2026/11/28
-updated: 2026/11/28
-models: Claude Opus 5.5
-reviewed: none
+updated: 2026/11/29
+models: Claude Opus 5.5, Claude Fable 5.2
+reviewed: 2026/11/29 (Claude Fable 5.2)
 ---
 
 # MN の alaṃ: 文字どおり「十分だ・ふさわしい」の箇所と「もうよい」の箇所
 
 MN 1, 32〜53, 55〜85, 118 の 55 経を調べると、alaṃ が「もうたくさんだ、やめろ」ではなく、文字どおり「十分だ・ふさわしい・〜するに足る」の意味で使われている箇所が多くある。もっとも分かりやすいのは、成道前の菩薩がウルヴェーラーの土地を見て思う *Alaṃ vatidaṃ kulaputtassa padhānatthikassa padhānāya*「ここは、精勤を求める良家の子が精勤するのに、実に十分な [場所] だ」(MN 36 §373、MN 85 §329) である。[場所] は idaṃ が指す直前の土地・林・川の描写から補った。一方、「もうよい・結構だ」の alaṃ は、申し出や問いを断る場面で文頭に立ち、呼格を伴うことが多い (MN 57、81、82、83)。
 
-- **与格を伴う alaṃ は、どれも「〜に十分だ・ふさわしい」の意味である。** MN 36 §373 と MN 85 §329 の精勤の場所のほか、MN 82 の偈 *Alaṃ bālassa mohāya, no ca pāragavesino*「愚者を惑わすには十分だが、彼岸を求める者には [十分では] ない」、MN 72 §190 *Alañhi te, vaccha, aññāṇāya*「ヴァッチャよ、あなたが無知に陥るのも無理はない」がこれに当たる。Ps はこれらの alaṃ を samattha (できる)、pariyatta (足りる)、yutta (ふさわしい) で説明する。
+- **与格を伴う alaṃ は、どれも「〜に十分だ・ふさわしい」の意味である。** MN 36 §373 と MN 85 §329 の精勤の場所のほか、MN 82 の偈 *Alaṃ bālassa mohāya, no ca pāragavesino*「愚者を惑わすには十分だが、彼岸を求める者には [十分では] ない」、MN 72 §190 *Alañhi te, vaccha, aññāṇāya*「ヴァッチャよ、あなたが無知に陥るのも無理はない」がこれに当たる。Ps はこの形の alaṃ を samattha (できる)、pariyatta (足りる)、yutta (ふさわしい) で説明する (精勤の場所の文、MN 72、否定形の MN 37。MN 82 の偈には Ps の説明がない)。
 - **否定形 nālaṃ と analaṃ は「十分ではない・値しない」の意味になる。** MN 37 の *sabbe dhammā nālaṃ abhinivesāya*「すべての法は執着するに値しない」、MN 76 §228 の七身説の *nālaṃ aññamaññassa sukhāya vā dukkhāya vā*「互いの楽にも苦にも役立たない」、MN 66 §156 の禅定について言う ‘*anala*’*nti vadāmi*「これは不十分だと私は言う」がある。
 - **複合語の前の要素になった alam- も「十分な・能力のある」の意味を保つ。** MN 82 §306 の *alamatto*「十分な力量をそなえた [戦士]」、MN 36・65・85 の *alamariyañāṇadassanavisesa*「聖者にふさわしい殊勝な智見」がある。
 - **「もうよい」の alaṃ は、断る・制止する場面に限られる。** 単独で文頭に立って呼格が続く形 (*Alaṃ, puṇṇa, tiṭṭhatetaṃ* など) が大半で、ほかに具格を伴う「〜はもうよい」(MN 82 §303 の *alaṃ dānajja uyyānabhūmiyā*「今日はもう遊園はよい」) と、h を添えた halaṃ (MN 36 §379、MN 85 §334・§337) がある。Ps はこれらを paṭikkhipati、paṭibāhati、paṭisedheti (退ける、拒む) で説明する。
@@ -178,7 +178,7 @@ DOP は alaṃ の第 2 義を「enough of, no more of, away with; there is no n
 | MN 82 §303 | *Alaṃ, mahārāja, nisīda tvaṃ; nisinno ahaṃ sake āsane* | 大王よ、結構です。あなたがお座りなさい。私は自分の座に座っています | ラッタパーラが王の勧める敷物を断る |
 | MN 83 §313 | *Alaṃ, mārisa, tattheva maṃ mithilaṃ paṭinetu* | 友よ、結構です。私をそのままミティラーへ連れ戻してください | ニミ王が天に留まるようにというサッカの勧めを断る |
 
-Ps はこれらの alaṃ を、断りの動詞で説明する。MN 57 では *Alanti tassa appiyaṃ bhavissatīti yāvatatiyaṃ paṭibāhati*「alaṃ とは、[答えが] 彼に好ましくないだろうと、三度まで退ける」、MN 82 §300 では *Alanti thero ukkaṭṭhaekāsanikatāya paṭikkhipanto evamāha*「alaṃ とは、長老が厳格な一坐食者であったので、断ってこう言った」とする。
+Ps はこれらの alaṃ を、断りの動詞で説明する。MN 57 では *Alanti tassa appiyaṃ bhavissatīti yāvatatiyaṃ paṭibāhati*「alaṃ とは、[答えが] 彼に好ましくないだろうと、三度まで退ける」、MN 82 §300 では *Alanti thero ukkaṭṭhaekāsanikatāya paṭikkhipanto evamāha*「alaṃ とは、長老が厳格な一坐食者であったので、断ってこう言った」とする。MN 81 §292 では *Alaṃ me raññova hotūti kasmā paṭikkhipi?*「『私には結構です。王のものであってください』と、なぜ断ったのか」と問いを立てて、断った理由を述べる。MN 83 §313 では、菩薩 (ニミ王) が *paṭikkhipanto alaṃ mārisātiādimāha*「断って、『友よ、結構です』などと言った」とする。
 
 ### 具格を伴う形: MN 82 §303
 
@@ -229,10 +229,10 @@ PTSD は、与格や不定詞を伴う alaṃ を「fit for, proper」と解す�
 
 - 調べたのは上の 55 経の本文だけである。ほかの MN の経 (たとえば MN 26 には analaṅkaritvā と halaṃ dāni pakāsituṃ が出る) は数えていない。
 - 本文は VRI 版によった。PTS 版などとの読みの違いは、DOP が示す alamatto / alamattha のほかは確かめていない。
-- 註釈は Ps (中部註) で、各箇所の alaṃ に説明があるものだけを引いた。MN 39 の alamettāvatā、MN 81、MN 83 の alaṃ には、Ps の直接の説明を見つけていない。
+- 註釈は Ps (中部註) で、各箇所の alaṃ に説明があるものだけを引いた。MN 39 の alamettāvatā と、MN 81 §283・§284・§288 の alaṃ には、Ps の直接の説明を見つけていない。
 
 ## 出典
 
 - 本文: CSCD (VRI 版) の中部、`s0201m.mul0.xml`、`s0201m.mul3.xml`、`s0201m.mul4.xml`、`s0202m.mul0.xml`〜`s0202m.mul3.xml`、`s0203m.mul1.xml`
-- 註釈: Papañcasūdanī、`s0201a.att.xml` (MN 26 の Alamidaṃ padhānāyāti、Halanti、Analaṅkaritvāti、MN 31 §328、MN 36 §371・§379、MN 37 の Sabbe dhammā nālaṃ abhinivesāyāti)、`s0202a.att.xml` (MN 57、MN 66、MN 72 §190、MN 76 §228、MN 78、MN 82 §300・§306)、`s0203a.att.xml` (MN 118 §146)
+- 註釈: Papañcasūdanī、`s0201a.att.xml` (MN 26 の Alamidaṃ padhānāyāti、Halanti、Analaṅkaritvāti、MN 31 §328、MN 36 §371・§379、MN 37 の Sabbe dhammā nālaṃ abhinivesāyāti)、`s0202a.att.xml` (MN 57、MN 66、MN 72 §190、MN 76 §228、MN 78、MN 81 §292、MN 82 §300・§306、MN 83 §313)、`s0203a.att.xml` (MN 118 §146)
 - 辞書: DOP「alaṃ」「alaṅkaroti」、CPD「alaṁ」、PTSD「Alaŋ」
