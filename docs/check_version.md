@@ -25,7 +25,9 @@
 ## 使う MCP
 
 - pali-dict: Main / Concise / PTS 辞書. `search_pali_word`
-- dop: A Dictionary of Pali (Cone, a-bh のみ). `lookup_dop`
+- dop: A Dictionary of Pali (Cone). `lookup_dop`. 書籍は a-bh が既刊. m 以降は
+  オンライン版に暫定版の記事があれば引ける (CLAUDE.md の「DOP の未刊行範囲の
+  扱い」)
 - cscd-text: CSCD 三蔵 (本文 / 註 / 復註). 註釈引用と原文照合
 - pali-text: PTS 原典 (補助)
 
