@@ -1,8 +1,8 @@
 ---
 generated: 2026/11/28
-updated: 2026/11/28
+updated: 2026/11/29
 models: Claude Fable 5.2
-reviewed: none
+reviewed: 2026/11/29 (Claude Fable 5.2)
 ---
 
 # MN 82 の偈 `Alaṃ bālassa mohāya, no ca pāragavesino` の moha はどういう意味か、後半の句はどう補うか
@@ -22,7 +22,7 @@ MN 82 (Raṭṭhapālasutta) でラッタパーラが唱える偈の `Alaṃ bā
 VRI 段落番号 302 (CSCD s0202m.mul3.xml) にある。出家したラッタパーラが故郷に戻り、父の家で食事に招かれる。父は前日のうちに、ラッタパーラの元の妻たちに次のように命じている (段落番号 300)。
 
 ```
-etha tumhe, vadhuyo, yena alaṅkārena alaṅkatā pubbe raṭṭhapālassa kulaputtassa piyā hotha manāpā tena alaṅkārena alaṅkarotha
+‘‘etha tumhe, vadhuyo, yena alaṅkārena alaṅkatā pubbe raṭṭhapālassa kulaputtassa piyā hotha manāpā tena alaṅkārena alaṅkarothā’’ti.
 ```
 
 「さあ、嫁たちよ、以前、良家の子ラッタパーラに好かれ気に入られていたときに身につけていた飾りで、身を飾りなさい」という意味である。翌日、ラッタパーラは食事を終えると、立ったまま偈を唱える。そのうち問題の句を含む部分は次のとおりである。
@@ -44,9 +44,9 @@ Alaṃ bālassa mohāya, no ca pāragavesino.
 Alaṃ bālassa mohāya, no ca pāragavesino.
 ```
 
-問題の句は、三つの偈の後半に同じ形で繰り返される。それぞれの前半は、紅 (alattaka) で彩った足と白粉を塗った顔、結い上げた髪と眼墨を塗った目、新しい彩色された眼墨入れのように飾られた腐った身体、を挙げる。その前の二つの偈は、飾り立てられた姿を「傷口だらけの身体」(arukāya)、「皮で覆われた骨」(aṭṭhi tacena onaddhaṃ) と呼んでいる。
+問題の句は、三つの偈の後半に同じ形で繰り返される。それぞれの前半は、紅 (alattaka) で彩った足と白粉を塗った顔、結い上げた髪と眼墨を塗った目、新しい彩色された眼墨入れのように飾られた腐った身体、を挙げる。その前の二つの偈は、飾り立てられた姿を「傷口だらけの身体」(arukāya)、「皮で覆われた骨」(aṭṭhi tacena onaddhaṃ) と呼んでいる。PTS 版 (MN II 64〜65) でも、問題の句は三つの偈とも同じ読みである。
 
-MN の註釈書 (Papañcasūdanī) は、この段落の偈のうち alattakakatā、cuṇṇakamakkhitaṃ、aṭṭhāpadakatā、añjanī などの語を説明するが、`Alaṃ bālassa mohāya, no ca pāragavesino` の句には説明をつけていない。同じ偈は Theragāthā (長老偈) にも収められており、その註釈書にはこの句の説明がある。以下で「Th-a」として引くのはその説明である (Theragāthā の偈については後の節で述べる)。
+MN の註釈書 (Papañcasūdanī) は、この段落の偈のうち alattakakatā、cuṇṇakamakkhitaṃ、aṭṭhāpadakatā、añjanī などの語を説明するが、`Alaṃ bālassa mohāya, no ca pāragavesino` の句には説明をつけていない。MN の復註 (Majjhimapaṇṇāsa-ṭīkā) も、段落番号 302 への説明の中でこの句には触れていない。同じ偈は Theragāthā (長老偈) にも収められており、その註釈書にはこの句の説明がある。以下で「Th-a」として引くのはその説明である (Theragāthā の偈については後の節で述べる)。
 
 ## moha はどういう意味か
 
@@ -126,7 +126,7 @@ mohetuṃ は、muyhati の使役形 moheti (惑わせる) の不定詞である
 - DOP の moha の語義 (delusion, confusion, disorientation; error, fallacy) にも、PTSD の語義 (stupidity, dullness of mind & soul, delusion, bewilderment, infatuation) にも、誘う側の行為を表す語がない。PTSD の infatuation (のぼせあがること) がもっとも近いが、これも惑わされる側の状態である。
 - DOP は muyhati を「becomes or is deluded, confused, deranged」とし、過去分詞 mūḷha の第 1 義を「gone astray, lost the way or direction」(道や方角を見失った) とする。
 - DOP が moheti の用例に挙げる Jātaka の偈に `Māyākārā raṅgamajjhe karontā, mohenti cakkhūni janassa tāvade`「幻術師たちは舞台のまん中で [術を] 行い、たちまち人々の目を惑わす」(Ja IV 495) がある。[術を] は māyākārā (幻術を行う者) から補った。moheti は、見る者に見誤らせることを言っている。
-- 欲を起こすことには別の動詞がある。PTSD は muyhati の項で、rāga・dosa・moha が組になるのと同じように動詞 rajjati・dussati・muyhati も組になると述べ、Milindapañha 386 の `rajjasi rajjanīyesu, dussanīyesu dussasi, muyhase mohaniyesu` を引く。DOP も `cakkhuviññāṇaṃ na rajjati na dussati na muyhati` (Spk II 383) を引く。欲に染まること (rajjati) と惑うこと (muyhati) は、並べて区別されている。
+- 欲を起こすことには別の動詞がある。PTSD は muyhati の項で、rāga・dosa・moha が組になるのと同じように動詞 rajjati・dussati・muyhati も組になると述べ、Milindapañha 386 の `rajjasi rajjanīyesu, dussanīyesu dussasi, muyhase mohaniyesu` を引く (PTS 版 Milindapañha 386 頁の本文は `Rajjasi rajanīyesu, dussanīyesu dussasi, muyhase mohanīyesu` で、PTSD の引用とは綴りが二か所違う)。DOP も `cakkhuviññāṇaṃ na rajjati na dussati na muyhati` (Spk II 383) を引く。欲に染まること (rajjati) と惑うこと (muyhati) は、並べて区別されている。
 
 偈は、父の誘惑の企てを、「飾りは身体の実際の姿を見誤らせるだけのものだ」と言い直して退けている。moha を「誘惑」と訳すと、欲を起こさせること (rāga の側) に寄り、「見誤らせる」という偈の言い方が消える。誘惑は場面の側にあり、moha の語義には含まれない。
 
@@ -166,27 +166,40 @@ Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
 
 同じ偈が二つの書物に伝わっているので、MN の註釈書に説明のない句について、Theragāthā の註釈書の説明を使うことができる。DOP と CPD も、この偈を Th 771 の番号で引き、Th-a の説明を添えている。
 
+同じ偈は、ラッタパーラ長老の偈のほかにも伝わっている。ただし、どの箇所にも問題の句への別の説明はなく、註釈文献の説明は上で引いた 771 偈の箇所のものだけである。
+
+- Theragāthā のアーナンダ長老の偈 (Ānandattheragāthā) の 1019〜1023 偈 (VRI 版)。問題の句は 1021〜1023 偈の後半で、VRI 版の本文は `Alattakakatā …pe… no ca pāragavesino` のように途中を省略して記す。Th-a はこの箇所で、`Passa cittakataṃ` で始まる七つの偈は、自分の容姿を見て欲の思いを起こしたウッタラーという女性の在家信者に、身体への欲を離れさせるために説かれたと述べ (遊女アンバパーリーを見て心の乱れた者たちへの教誡とする説も `vadanti` として挙げる)、語の説明は `Tā heṭṭhā vuttatthā eva`「それらは先に説明した意味のとおりである」で済ませている。
+- Theragāthā のマハーモッガッラーナ長老の偈 (Mahāmoggallānattheragāthā) の 1160〜1166 偈 (VRI 版)。問題の句は 1162〜1164 偈の後半である。Th-a はこの箇所で、七つの偈は遊女を見て心の乱れた比丘たちへの教誡として説かれたと述べるだけで、語の説明はつけていない。
+- 増支部の復註 (Ekakanipāta-ṭīkā) と Apadāna の註釈書は、ラッタパーラ長老の物語の中でこの偈を引用する。どちらも問題の句の説明はつけていない。
+
 ## 確認できていない範囲
 
-- MN の復註 (Majjhimapaṇṇāsa-ṭīkā) は、pāragavesi と bālassa mohā の語で検索した範囲では、この句への説明が見つからなかった。段落番号 302 への復註の全文は読んでいない。
-- 本文は VRI 版によった。PTS 版の読みは確かめていない。
+- 本文は VRI 版によった。PTS 版は問題の句の読みだけを確かめた。偈のほかの部分は照合していない。
 - DOP の moha、muyhati (moheti を含む) の項は、オンライン版 (gandhari.org) によった。DOP の書籍は a〜bh の 3 巻までが既刊で、m で始まる語の部分は、未刊行の第 4 巻にもとづく暫定版としてオンラインで公開されているものである (2026-11-28 閲覧)。書籍の巻と頁はなく、刊行までに内容が変わる可能性がある。
 - 『ウィズダム英和辞典』第 3 版の delusion の項は、現物を確かめていない。
-- DOP、CPD、PTSD が引く用例のうち、原文を確かめたのは MN 72、Jātaka の `Māyākārā …` の偈、Saddanīti、Visuddhimagga、Th-a である。Sn 847、D III 214、Milindapañha 386、Spk II 383 は辞書の引用によった。
+- Th-a の PTS 版の頁 (Th-a III 36) は、DOP が mohetuṃ と vivaṭṭābhiratassa の出典として示す箇所 (Th-a III 36,2、36,3) によった。PTS 版の Th-a の本文は見ていない。
 
 ## 出典
 
-- Majjhimapaṇṇāsapāḷi, Raṭṭhapālasutta (MN 82)、VRI 段落番号 300、302、307 (CSCD s0202m.mul3.xml)
+- Majjhimapaṇṇāsapāḷi, Raṭṭhapālasutta (MN 82)、VRI 段落番号 300、302、307 (CSCD s0202m.mul3.xml)、PTS 版 MN II 64〜65
 - Majjhimapaṇṇāsapāḷi, Aggivacchasutta (MN 72)、VRI 段落番号 190 (CSCD s0202m.mul2.xml)
 - Majjhimapaṇṇāsa-aṭṭhakathā (Papañcasūdanī)、段落番号 302 への註 (CSCD s0202a.att3.xml)
+- Majjhimapaṇṇāsa-ṭīkā、段落番号 302 への復註 (CSCD s0202t.tik3.xml)
 - Theragāthāpāḷi, Raṭṭhapālattheragāthā、769〜776 偈 (CSCD s0508m.mul)
-- Theragāthā-aṭṭhakathā、769〜775 偈への註 (CSCD s0508a2.att)、PTS 版 Th-a III 36
+- Theragāthāpāḷi, Ānandattheragāthā、1019〜1023 偈、Mahāmoggallānattheragāthā、1160〜1166 偈 (CSCD s0508m.mul)
+- Theragāthā-aṭṭhakathā、769〜775 偈への註、1019〜1023 偈への註、1160〜1166 偈への註 (CSCD s0508a2.att)、PTS 版 Th-a III 36
+- Aṅguttaranikāya の Ekakanipāta-ṭīkā (CSCD s0401t.tik)、ラッタパーラ長老の物語の中の引用
+- Apadāna-aṭṭhakathā (CSCD s0510a.att)、ラッタパーラ長老の物語の中の引用
 - Visuddhimagga、VRI 段落番号 479〜480 (CSCD e0102n.mul)、PTS 版 468 頁
 - Dhammasaṅgaṇīpāḷi、VRI 段落番号 1067 (CSCD abh01m.mul)
 - Itivuttaka-aṭṭhakathā、第 3 経への註 (CSCD s0504a.att)
 - Saddanīti (CSCD e0804n.nrf)、`Muha vecitte` の項
 - Padarūpasiddhi (CSCD e0805n.nrf)、`Muha vecitte` を含む箇所
 - Jātakapāḷi (CSCD s0513m.mul)、`Māyākārā raṅgamajjhe karontā` の偈
+- Suttanipātapāḷi (CSCD s0505m.mul)、`paññāvimuttassa na santi mohā` の偈 (Sn 847)
+- Pāthikavaggapāḷi, Saṅgītisutta (DN 33) (CSCD s0103m.mul)、`Tīṇi akusalamūlāni` の項 (D III 214)
+- Saḷāyatanavagga-aṭṭhakathā (CSCD s0304a.att)、`cakkhuviññāṇaṃ na rajjati na dussati na muyhati` を含む箇所 (Spk II 383)
+- Milindapañha、PTS 版 386 頁
 - DOP: `alaṃ`、`pāra` (`pāragavesin` を含む)
 - DOP オンライン版 (https://gandhari.org/dop 、未刊行の第 4 巻にもとづく暫定版、2026-11-28 閲覧): `moha`、`muyhati` (`moheti`、`mūḷha` を含む)
 - CPD: `alaṁ`
