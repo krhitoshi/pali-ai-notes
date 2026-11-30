@@ -44,7 +44,8 @@
 #   セクション一部だけを対訳する用途のため "6-11" のような途中範囲も
 #   指定できる. ただし連続した昇順であること (歯抜けや逆順は誤指定として弾く)
 # - <outdir> と <chunkspec> を省略すると, チャンク境界を決めるための
-#   段落一覧 (連番, VRI 段落番号, 文字数, 冒頭) を表示して終了する.
+#   段落一覧 (連番, VRI 段落番号, 文字数, …pe… の数, 冒頭) を表示して終了する.
+#   …pe… の数は参照文脈 (TAIYAKU_CTX) の範囲を決める材料で, ない行は "-".
 #   一覧の末尾には抽出の終了位置 (どの行で抽出が止まったか) を表示する.
 #   一覧の前にはセクション全体の行数と字数を表示する.
 #   字数が分割の目安 (SPLIT_THRESHOLD) を超える場合は段落一覧を省略し,
@@ -58,7 +59,11 @@
 #   チャンク数を字数から概算して見積もる.
 #   --estimate <chunkspec> では, チャンク案のチャンク数と, 参照文脈
 #   (TAIYAKU_CTX) を含む入力の字数を数えて見積もる. ファイルは何も書き出さない.
-#   分割生成の 2 回目以降のように, その回の分だけの chunkspec も渡せる
+#   分割生成の 2 回目以降のように, その回の分だけの chunkspec も渡せる.
+#   見積もりの後ろに, チャンクごとの一覧 (行範囲, VRI 段落番号, 字数,
+#   …pe… の数, 冒頭) と, …pe… のあるチャンク, 同一番号の続きのチャンクの
+#   番号を表示する. 参照文脈の範囲を決める材料で, チャンク外への依存
+#   (省略元や前半が別チャンクにあること) の見当をつけるために使う
 # - 出力: <outdir>/source.txt (正本, read-only) と <outdir>/chunk_NN.txt
 #   source.txt は chunkspec の範囲によらず常にセクション全体を書く
 #   (verify_taiyaku.rb は正本の部分文字列照合のため広い分には問題ない)
@@ -285,6 +290,20 @@ def commas(n)
   n.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
 end
 
+# 省略記号 (…pe…) の数. 参照文脈 (TAIYAKU_CTX) の範囲を決める材料として
+# 段落一覧と --estimate に表示する. VRI の表記はほぼ "…pe…" だが, 後ろの … が
+# ない形 ("…pe") と空白の入る形 ("… pe…") が少数あるため, 前の … と pe で数える
+# (手元の XML 421 件で "…pe…" 7,983, "…pe" 17, "… pe…" 2. 2026/11/30)
+PE_RE = /…\s?pe(?![[:alpha:]])/
+def pe_count(text)
+  text.scan(PE_RE).size
+end
+
+# pe の数の表示. ない行を "-" にして, ある行が目に留まるようにする
+def pe_label(n)
+  n.zero? ? "-" : n.to_s
+end
+
 unless chunkspec
   rows = blocks[1..]
   total = rows.sum(&:size)
@@ -353,7 +372,8 @@ unless chunkspec
     rows.each_with_index do |b, i|
       next unless (first..last).cover?(i + 1)
       num = struct_flags[i] ? "strt" : b[/\A(\d+)\./, 1]
-      puts format("%3d | para %-4s | %5d chars | %s", i + 1, num.to_s, b.size, b[0, 60])
+      puts format("%3d | para %-4s | %5d chars | pe %-2s | %s", i + 1, num.to_s, b.size,
+                  pe_label(pe_count(b)), b[0, 60])
     end
   end
   # 抽出の終了位置を表示する. subhead 起点のセクションは次の見出しで抽出が
@@ -453,6 +473,37 @@ if estimate_spec
   puts subhead
   puts "チャンク案: #{groups.size} 個 | 行 #{covered.first}-#{covered.last} (全 #{paras.size} 行) | 文脈 #{ctx}"
   puts TaiyakuEstimate.lines(est)
+  # 参照文脈の範囲を決める材料をチャンクごとに表示する. セクションの長さだけで
+  # none / all を決めると, 省略元や前半が別チャンクにあることを見落とす
+  # (MN 28-31 で実例. 2026/11/30).
+  # - 字数は段落一覧と同じ数え方 (行の字数の合計. 経題行と行間の改行は含めない)
+  # - VRI はチャンクの先頭の本文段落の番号. 番号で始まらないチャンクは,
+  #   それより前で最後に現れた番号の「続き」とする (同一番号を分割した後半.
+  #   前半が別チャンクにあり, 指示語や譬えの受け先が見えない)
+  # - pe は …pe… の数. 省略元が同じチャンクにあるかどうかまでは分からない
+  is_num = ->(n) { !struct_flags[n - 1] && blocks[n] =~ /\A\d+\./ }
+  pe_chunks = []
+  cont_chunks = []
+  puts "チャンクごとの一覧 (チャンク | 行 | VRI | 字数 | pe | 冒頭):"
+  groups.each_with_index do |nums, i|
+    head = nums.find { |n| !struct_flags[n - 1] } || nums.first
+    num = blocks[head][/\A(\d+)\./, 1] unless struct_flags[head - 1]
+    unless num
+      prev = (1...head).to_a.reverse.find { |n| is_num.call(n) }
+      num = "#{blocks[prev][/\A(\d+)\./, 1]} 続き" if prev
+      cont_chunks << i + 1 if prev
+    end
+    pe = nums.sum { |n| pe_count(blocks[n]) }
+    pe_chunks << i + 1 if pe.positive?
+    range = nums.size == 1 ? nums.first.to_s : "#{nums.first}-#{nums.last}"
+    # 「続き」は全角 2 字のため, 表示幅で桁をそろえる
+    vri = num || "-"
+    vri += " " * [10 - vri.size - vri.count("^\u0000-\u007f"), 0].max
+    puts format("%3d | %-7s | %s | %5s 字 | pe %-2s | %s", i + 1, range, vri,
+                commas(nums.sum { |n| blocks[n].size }), pe_label(pe), blocks[nums.first][0, 60])
+  end
+  puts "…pe… のあるチャンク: #{pe_chunks.empty? ? 'なし' : pe_chunks.join(', ')}"
+  puts "同一番号の続きのチャンク: #{cont_chunks.empty? ? 'なし' : cont_chunks.join(', ')}"
   exit
 end
 
