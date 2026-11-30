@@ -109,6 +109,19 @@
 # 上限を 3 にしたのは, 同じチャンクが 2 回続けて失敗し 3 回目に通った実例が
 # あるため (2026/11/30 の MN 27 のチャンク 2, 3, 4)
 #
+# 環境変数 TAIYAKU_SAFE_MODE で, 生成の claude -p に --safe-mode を付けるか
+# どうかを指定する (issue #94).
+#   未指定 / 1 : 付ける. CLAUDE.md (個人設定とプロジェクトのもの) とメモリの
+#                索引が生成の入力に入らなくなる
+#   0          : 付けない (2026/12/01 より前の動作). 比較のための生成や,
+#                --safe-mode で動かない場合の切り分けに使う
+# --safe-mode なしでは, 訳出用のプロンプトの前に CLAUDE.md とメモリの索引が
+# 9,000 字あまり付き, 参照文脈付きの生成で対訳にならない出力が増えた
+# (MN 27 のチャンク 2, 3, 4 の文脈付きプロンプトで, きれいな対訳が --safe-mode
+# なしで 15 回中 1 回, ありで 9 回中 6 回). 翻訳の規則は --system-prompt で
+# 渡す system_prompt_no_paraphrase.md にあるため, CLAUDE.md は生成に要らない.
+# 認証, モデルの指定は変わらない. 実行時の値は run.txt の safe_mode の行に残る
+#
 # 環境変数 TAIYAKU_EXCERPT に値 (1 など) を指定すると, セクションの一部だけを
 # 対訳する場合 (Dhp-a の vatthu で偈と語句註のみ対訳する等) として扱い,
 # chunkspec がセクション全体に届いていなくても status: incomplete を付けない.
@@ -117,8 +130,9 @@
 #
 # 注意:
 # - 生成で 401 が出る場合は claude login で CLI の再ログインが必要
-# - 生成の cwd は workdir. リポジトリ内 workdir ではプロジェクト CLAUDE.md が
-#   プロンプトに入る (翻訳の方針が伝わるため現状は許容)
+# - 生成の cwd は workdir. --safe-mode を付けているため, リポジトリ内 workdir
+#   でも CLAUDE.md とメモリの索引はプロンプトに入らない (TAIYAKU_SAFE_MODE=0
+#   のときは入る). 翻訳の規則は system_prompt_no_paraphrase.md で渡す
 # - <out_md> のディレクトリは先に作っておく. ないと抽出の前に abort する
 #   (issue #63)
 set -euo pipefail
@@ -220,6 +234,18 @@ if [[ ! $retry_max =~ ^[0-9]+$ ]]; then
   echo "TAIYAKU_RETRY は 0 以上の整数で指定. 指定: $retry_max" >&2
   exit 1
 fi
+# 生成の claude -p に --safe-mode を付けるかどうか (詳細はヘッダコメント参照).
+# bash 3.2 の set -u は空配列の展開を unbound variable にするため, 使う側では
+# ${arr[@]+...} の形で展開する
+safe_mode=${TAIYAKU_SAFE_MODE:-1}
+case "$safe_mode" in
+  1) safe_args=(--safe-mode) ;;
+  0) safe_args=() ;;
+  *)
+    echo "TAIYAKU_SAFE_MODE は 1 か 0 で指定. 指定: $safe_mode" >&2
+    exit 1
+    ;;
+esac
 # チャンク番号 $1 (chunk_NN.txt の NN) が今回の生成対象かどうか.
 # 先頭の 0 で 8 進数と解釈されないよう 10# を付けて比べる
 in_gen() {
@@ -331,6 +357,7 @@ fi
   echo "TAIYAKU_CTX: ${TAIYAKU_CTX:-none}"
   echo "TAIYAKU_GEN: ${gen_spec:-all}"
   echo "TAIYAKU_EXCERPT: ${TAIYAKU_EXCERPT:-}"
+  echo "safe_mode: $safe_mode"
 } > "$workdir/run.txt"
 {
   [ -s "$workdir/run_history.txt" ] && echo
@@ -365,6 +392,12 @@ struct_args=()
 # 状態のチャンクあたりの入力が, サブスクリプションで約 66,000 から約 8,300
 # トークン, API キーで約 20,000 から約 7,800 トークンになった).
 # 認証の分岐の外にあるため, サブスクリプションと API キーの両方に効く
+#
+# --safe-mode で CLAUDE.md とメモリの索引を生成の入力から外す (詳細は
+# ヘッダコメントの TAIYAKU_SAFE_MODE). これも認証の分岐の外にある.
+# サブスクリプションでの実測 (2026/12/01) では, チャンクあたりの入力の
+# 固定分が約 11,200 から約 4,250 トークンになった. API キーでも同じ日に
+# 1 チャンクで動作を確かめ, 固定分は約 3,650 トークンだった
 # チャンク $1 を入力ファイル $2 (chunk_NN.txt か prompt_NN.txt) で生成する.
 # 初回の生成と, 対訳になっていない出力の自動の再生成の両方から呼ぶ
 gen_chunk() {
@@ -377,6 +410,7 @@ gen_chunk() {
       --disable-slash-commands \
       --tools "" \
       --strict-mcp-config \
+      ${safe_args[@]+"${safe_args[@]}"} \
       < "$2" > "out_$1.md" 2> "err_$1.log"
     printf '%s\n%s\n%s\n' "$(date +%Y/%m/%d)" "$label" "$(cksum < "chunk_$1.txt")" > "meta_$1.txt"
   )
@@ -394,7 +428,7 @@ format_failed() {
   ! grep -q "^### 対訳" "$1"
 }
 
-echo "generate: ctx=${TAIYAKU_CTX:-none} auth=$auth jobs=$jobs_max gen=${gen_spec:-all} retry=$retry_max"
+echo "generate: ctx=${TAIYAKU_CTX:-none} auth=$auth jobs=$jobs_max gen=${gen_spec:-all} retry=$retry_max safe_mode=$safe_mode"
 gen_count=0
 for chunk in "$workdir"/chunk_*.txt; do
   n=$(basename "$chunk" .txt); n=${n#chunk_}
