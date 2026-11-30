@@ -97,6 +97,18 @@
 #     _tmp/s0201a.att1.xml "1. Mūlapariyāyasuttavaṇṇanā" "<1 回目の chunkspec>,<続き>" \
 #     _tmp/work_mn_attha_001 mn/mn_attha_001.md claude-fable-5-1
 #
+# 環境変数 TAIYAKU_RETRY で, 対訳になっていない出力のチャンクを自動で
+# 再生成する回数の上限を指定する (issue #94).
+#   未指定 : 3
+#   <N>    : 最大 N 回まで再生成する. 0 は自動の再生成をしない
+# 対象は, 出力に「### 対訳」の行が 1 つもないチャンクだけ (モデルが訳出用
+# プロンプトに応じず, 短い文だけを返したもの). 空出力, API エラー, 利用上限,
+# API キーの失敗は対象にしない. 再生成の前に, 失敗した出力を
+# failed_NN_<日時>_<回>.md の名前で workdir に残す. 再生成した回とチャンクは
+# run.txt と run_history.txt に retry の行で記録する.
+# 上限を 3 にしたのは, 同じチャンクが 2 回続けて失敗し 3 回目に通った実例が
+# あるため (2026/11/30 の MN 27 のチャンク 2, 3, 4)
+#
 # 環境変数 TAIYAKU_EXCERPT に値 (1 など) を指定すると, セクションの一部だけを
 # 対訳する場合 (Dhp-a の vatthu で偈と語句註のみ対訳する等) として扱い,
 # chunkspec がセクション全体に届いていなくても status: incomplete を付けない.
@@ -200,6 +212,12 @@ fi
 gen_spec=${TAIYAKU_GEN:-}
 if [ -n "$gen_spec" ] && [[ ! $gen_spec =~ ^[0-9]+(-[0-9]*)?(,[0-9]+(-[0-9]*)?)*$ ]]; then
   echo "TAIYAKU_GEN はチャンク番号か範囲のカンマ区切りで指定 (例 31-55, 31-, 12,31-55). 指定: $gen_spec" >&2
+  exit 1
+fi
+# 対訳になっていない出力を自動で再生成する回数の上限 (詳細はヘッダコメント参照)
+retry_max=${TAIYAKU_RETRY:-3}
+if [[ ! $retry_max =~ ^[0-9]+$ ]]; then
+  echo "TAIYAKU_RETRY は 0 以上の整数で指定. 指定: $retry_max" >&2
   exit 1
 fi
 # チャンク番号 $1 (chunk_NN.txt の NN) が今回の生成対象かどうか.
@@ -347,7 +365,36 @@ struct_args=()
 # 状態のチャンクあたりの入力が, サブスクリプションで約 66,000 から約 8,300
 # トークン, API キーで約 20,000 から約 7,800 トークンになった).
 # 認証の分岐の外にあるため, サブスクリプションと API キーの両方に効く
-echo "generate: ctx=${TAIYAKU_CTX:-none} auth=$auth jobs=$jobs_max gen=${gen_spec:-all}"
+# チャンク $1 を入力ファイル $2 (chunk_NN.txt か prompt_NN.txt) で生成する.
+# 初回の生成と, 対訳になっていない出力の自動の再生成の両方から呼ぶ
+gen_chunk() {
+  (
+    cd "$workdir"
+    claude -p \
+      --model "$model" \
+      --effort "$effort" \
+      --system-prompt "$(cat "$repo_root/system_prompt_no_paraphrase.md")" \
+      --disable-slash-commands \
+      --tools "" \
+      --strict-mcp-config \
+      < "$2" > "out_$1.md" 2> "err_$1.log"
+    printf '%s\n%s\n%s\n' "$(date +%Y/%m/%d)" "$label" "$(cksum < "chunk_$1.txt")" > "meta_$1.txt"
+  )
+}
+
+# 出力 $1 が「対訳になっていない出力」かどうか. 中身はあるのに「### 対訳」の
+# 行が 1 つもないものを指す. 空出力, API エラー, 利用上限, API キーの失敗は
+# 別の種類の失敗なので含めない (再生成しても同じ結果になるか, 原因が別にある)
+format_failed() {
+  [ -s "$1" ] || return 1
+  grep -q "API Error" "$1" && return 1
+  grep -q "You've reached your" "$1" && return 1
+  grep -q "^Invalid API key" "$1" && return 1
+  grep -q "^Credit balance is too low" "$1" && return 1
+  ! grep -q "^### 対訳" "$1"
+}
+
+echo "generate: ctx=${TAIYAKU_CTX:-none} auth=$auth jobs=$jobs_max gen=${gen_spec:-all} retry=$retry_max"
 gen_count=0
 for chunk in "$workdir"/chunk_*.txt; do
   n=$(basename "$chunk" .txt); n=${n#chunk_}
@@ -358,18 +405,7 @@ for chunk in "$workdir"/chunk_*.txt; do
   while [ "$(jobs -rp | wc -l)" -ge "$jobs_max" ]; do
     sleep 1
   done
-  (
-    cd "$workdir"
-    claude -p \
-      --model "$model" \
-      --effort "$effort" \
-      --system-prompt "$(cat "$repo_root/system_prompt_no_paraphrase.md")" \
-      --disable-slash-commands \
-      --tools "" \
-      --strict-mcp-config \
-      < "$input" > "out_$n.md" 2> "err_$n.log"
-    printf '%s\n%s\n%s\n' "$(date +%Y/%m/%d)" "$label" "$(cksum < "chunk_$n.txt")" > "meta_$n.txt"
-  ) &
+  gen_chunk "$n" "$input" &
 done
 wait
 if [ "$gen_count" -eq 0 ]; then
@@ -377,6 +413,43 @@ if [ "$gen_count" -eq 0 ]; then
   exit 1
 fi
 echo "generated: $gen_count chunks"
+
+# 対訳になっていない出力の自動の再生成 (issue #94). 今回生成したチャンクの
+# うち format_failed に当たるものだけを, 同じ入力で最大 retry_max 回まで
+# 作り直す. 同じリクエストでも次の回には通常の対訳になることが多いため.
+# 失敗した出力は上書きの前に failed_NN_<日時>_<回>.md として残す (out_*.md の
+# 名前にしないのは, 失敗の検査と taiyaku_usage.rb が out_NN.md を生成結果と
+# して読むため). 上限まで作り直しても直らないチャンクは, 下の検査で従来
+# どおり失敗として止まる
+retry_log=""
+round=0
+while [ "$round" -lt "$retry_max" ]; do
+  retry_list=""
+  for chunk in "$workdir"/chunk_*.txt; do
+    n=$(basename "$chunk" .txt); n=${n#chunk_}
+    in_gen "$n" || continue
+    format_failed "$workdir/out_$n.md" && retry_list="$retry_list $n"
+  done
+  [ -z "$retry_list" ] && break
+  round=$((round + 1))
+  echo "retry $round/$retry_max: 対訳になっていない出力のチャンクを再生成:$retry_list"
+  retry_log="$retry_log${retry_log:+; }$round:$retry_list"
+  stamp=$(date +%Y%m%d%H%M%S)
+  for n in $retry_list; do
+    cp "$workdir/out_$n.md" "$workdir/failed_${n}_${stamp}_$round.md"
+    input="chunk_$n.txt"
+    [ -f "$workdir/prompt_$n.txt" ] && input="prompt_$n.txt"
+    while [ "$(jobs -rp | wc -l)" -ge "$jobs_max" ]; do
+      sleep 1
+    done
+    gen_chunk "$n" "$input" &
+  done
+  wait
+done
+if [ -n "$retry_log" ]; then
+  echo "retry: $retry_log" >> "$workdir/run.txt"
+  echo "retry: $retry_log" >> "$workdir/run_history.txt"
+fi
 
 # 生成失敗 (空出力や API エラー, 利用上限) の検出.
 # 利用上限時は出力が "You've reached your ... limit" のメッセージだけになり
@@ -431,7 +504,7 @@ if [ "$limit_fail" -eq 1 ]; then
   echo "モデルの利用上限に達しています. 回復後に失敗チャンクのみ再生成してください" >&2
 fi
 if [ "$format_fail" -eq 1 ]; then
-  echo "対訳になっていない出力があります (「### 対訳」の行がない). 失敗チャンクのみ TAIYAKU_GEN で再生成してください" >&2
+  echo "対訳になっていない出力があります (「### 対訳」の行がない. 自動の再生成 $round 回のあとも残った). 失敗チャンクのみ TAIYAKU_GEN で再生成してください" >&2
 fi
 [ "$fail" -eq 0 ] || exit 1
 
