@@ -44,10 +44,11 @@ module TaiyakuEstimate
   # 出力トークンの係数 (原文 1 字あたり. thinking を含む. effort high).
   # 2026/11/15 までの実績のうち, 最終の対訳に使われた生成を workdir ごとに
   # 合算して求めた. coef は workdir ごとの値の中央値, n は workdir の数.
-  # low / high は実績の最小と最大で, n が 5 以上のときだけ書く
+  # low / high は実績の最小と最大で, n が 5 以上のときだけ書く.
+  # claude-fable-5-2 の mul だけは 2026/11/30 までの実績で測り直した
   OUTPUT_PER_CHAR = {
     "claude-fable-5-2" => {
-      mul: { coef: 5.3, n: 3 },
+      mul: { coef: 5.4, low: 4.9, high: 6.0, n: 15 },
       att: { coef: 6.4, n: 1 },
       tik: { coef: 6.9, n: 1 }
     },
@@ -67,7 +68,7 @@ module TaiyakuEstimate
   # 係数のないモデルは, このモデルの係数で代用する
   FALLBACK_MODEL = "claude-fable-5-2"
   # 別のモデル, 種別, effort の係数で代用したときの幅. モデルが変わると出力の
-  # 量も変わり (経の係数は Fable 5.1 の 3.6 に対して Fable 5.2 が 5.3 で
+  # 量も変わり (経の係数は Fable 5.1 の 3.6 に対して Fable 5.2 が 5.4 で
   # 約 1.5 倍), SPREAD では足りないため広げる
   FALLBACK_SPREAD = [0.6, 1.6].freeze
 
