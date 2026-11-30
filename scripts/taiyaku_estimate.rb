@@ -74,14 +74,26 @@ module TaiyakuEstimate
 
   # 入力トークン. 1 回の生成の入力は「固定分 + 入力の字数 × 係数」にほぼ乗る
   # (MN 85 の 29 回で誤差 1% 未満. 2026/11/15). 固定分は system prompt と
-  # プロジェクトの CLAUDE.md などで, MCP のツール定義を読み込まなくなった
-  # あとの値. 入力の字数は claude -p の stdin (chunk_NN.txt か, 参照文脈付きの
-  # prompt_NN.txt) の字数
-  INPUT_FIXED = { subscription: 8_300, api: 7_800 }.freeze
+  # CLI が足す付属情報 (環境の記述など) で, MCP のツール定義を読み込まなく
+  # なり, --safe-mode で CLAUDE.md とメモリの索引も入らなくなったあとの値.
+  # 入力の字数は claude -p の stdin (chunk_NN.txt か, 参照文脈付きの
+  # prompt_NN.txt) の字数.
+  # サブスクリプションの値は 2026/12/01 に --safe-mode 付きの生成 8 回で
+  # 測った (入力 7,998 - 8,476 トークンから字数の分を引くと 4,249 - 4,259).
+  # --safe-mode を付ける前は, 2026/11/15 が 8,300, CLAUDE.md とメモリの索引が
+  # 増えた 2026/12/01 が約 11,200 だった.
+  # API キーの値は同じ日に --safe-mode 付きの生成 2 回 (同じチャンク) で
+  # 測った (入力 3,965 トークンから字数の分を引くと 3,661). 件数が少ないので
+  # 目安である. --safe-mode を付ける前は 2026/11/15 が 7,800 だった.
+  # taiyaku.sh を TAIYAKU_SAFE_MODE=0 で実行した場合は, この値では入力が
+  # 1 チャンクあたり約 7,000 トークン少なく出る
+  INPUT_FIXED = { subscription: 4_250, api: 3_650 }.freeze
   INPUT_PER_CHAR = 0.68
   # 入力のうちキャッシュ書き込みになる割合. 残りはキャッシュ読み出し.
   # 並列で起動するタイミングで変わるため実績の値を使う. 書き込みの単価は
-  # サブスクリプションが 1 時間, API キーが 5 分のキャッシュ
+  # サブスクリプションが 1 時間, API キーが 5 分のキャッシュ.
+  # この割合は --safe-mode を付ける前 (2026/11/15) の実績で, 付けたあとの
+  # 値は測り直していない
   WRITE_SHARE = { subscription: 0.87, api: 0.67 }.freeze
   WRITE_KEY = { subscription: :write_1h, api: :write_5m }.freeze
   # チャンク数が決まっていないときの概算に使う, 1 チャンクの平均字数

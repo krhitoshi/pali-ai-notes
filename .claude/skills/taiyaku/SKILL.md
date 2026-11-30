@@ -245,8 +245,11 @@ scripts/taiyaku.sh https://www.tipitaka.org/romn/cscd/s0202m.mul0.xml \
   値を渡す
 - Meta ブロックのモデルラベルは taiyaku.sh が model と effort から組み立てる
   (claude-fable-5-1 + high -> "Claude Fable 5.1 High"). 手入力しない
-- workdir はリポジトリ内 `_tmp/work_...` とする (プロジェクト CLAUDE.md の
-  「翻訳の方針」が生成プロンプトに入るのは意図した動作)
+- workdir はリポジトリ内 `_tmp/work_...` とする. 生成の `claude -p` には
+  `--safe-mode` を付けており, CLAUDE.md (個人設定とプロジェクトのもの) と
+  メモリの索引は生成の入力に入らない (2026/12/01 から. issue #94). 翻訳の
+  規則は system_prompt_no_paraphrase.md だけで生成に伝わるので, 生成に
+  効かせたい規則を CLAUDE.md だけに書いても反映されない
 - workdir の名前は out_md のファイル名から決める (issue #59).
   `_tmp/work_<out_md のファイル名から .md を除いたもの>` とする
   (`sn/sn_54_1_10.md` -> `_tmp/work_sn_54_1_10`,
@@ -317,6 +320,11 @@ scripts/taiyaku.sh https://www.tipitaka.org/romn/cscd/s0202m.mul0.xml \
   しない. 再生成が起きると出力に `retry 1/3: ...` の行が出て, 作り直した
   チャンクの番号が並ぶ. 対象は対訳になっていない出力だけで, 空出力,
   API エラー, 利用上限, API キーの失敗は再生成しない
+- 環境変数 `TAIYAKU_SAFE_MODE=0` で, 生成の `--safe-mode` を外す. 通常は
+  指定しない. `--safe-mode` が原因で動かないときの切り分けと, 以前の条件
+  との比較のための生成にだけ使う. 実行時の値は run.txt の `safe_mode` の
+  行に残る. `0` で生成すると入力が 1 チャンクあたり約 7,000 トークン増え,
+  見積もりの入力はその分少なく出る
 - 生成の認証方法はコマンドで使い分ける. `scripts/taiyaku.sh` は従来どおり
   CLI のログイン (サブスクリプション), `scripts/taiyaku_api.sh` は環境変数
   `PALI_AI_NOTES_CLAUDE_API_KEY` のキーを使った API の従量課金で生成する.
