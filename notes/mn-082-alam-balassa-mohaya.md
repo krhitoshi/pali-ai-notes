@@ -17,13 +17,13 @@ Alaṃ bālassa mohāya, no ca pāragavesino.
 [こうした飾りは] 愚者を惑わすには十分だが、彼岸を求める者 [を惑わす] には [十分では] ない。
 ```
 
-この句の moha は「惑うこと」で、ここでは、飾られた外見のせいで身体の実際の姿が見えなくなることを言う。「[こうした飾りは]」は各偈の前半 (紅で彩った足、白粉を塗った顔など) から、「[を惑わす]」と「[十分では]」は前半の句の mohāya と alaṃ から補った。
+この句の moha は「惑うこと」である。「[こうした飾りは]」は各偈の前半 (紅で彩った足、白粉を塗った顔など) から、「[を惑わす]」と「[十分では]」は前半の句の mohāya と alaṃ から補った。
 
 押さえる点は五つある。
 
 - **論蔵と註釈文献は moha を aññāṇa (無知、知らないこと) で定義するが、「愚者を惑わす」という訳はその定義と食い違わず、飛躍はない。** 同じ註釈文献が、moha という名前を動詞 muyhati (惑う) から説明しているからである。Visuddhimagga は「それによって惑う……というので moha である」と名前を説明し、その特徴を「心が盲目であること、あるいは aññāṇa」とする。DOP もこの偈を、三つの不善の根としての moha とは別の、「delusion, confusion, disorientation」の語義の用例に挙げる。
 - **「惑わす」という他動詞の向きは、構文と註釈書から出る。** 字義は「愚者の惑いに十分」、つまり「愚者が惑うのに足りる」で、bālassa は惑う当人である。同じ偈に対する Theragāthā の註釈書が、これを `cittaṃ mohetuṃ` (心を惑わせるのに) と使役形で言い換えているので、「愚者を惑わすには十分」と訳せる。
-- **moha を「誘惑」と取るのは、語の意味からは飛躍になる。** 場面としては、父が元の妻たちを飾らせてラッタパーラを還俗させようとする誘惑の企てである。しかし moha、muyhati、moheti の語義は「惑う・見誤る・惑わせる」までで、誘うこと・欲を起こさせることは含まれない。欲を起こすことには rajjati という別の動詞がある。
+- **moha を「誘惑」と取るのは、語の意味からは飛躍になる。** 場面としては、父が元の妻たちを飾らせてラッタパーラを還俗させようとする誘惑の企てである。しかし moha、muyhati、moheti の語義は「惑う・惑わせる」までで、誘うこと・欲を起こさせることは含まれない。欲を起こすことには rajjati という別の動詞がある。
 - **後半の句で省かれているのは mohāya と alaṃ の二語である。** 補うと `no ca pāragavesino [mohāya alaṃ]` となる。Theragāthā の註釈書は `pāragavesino pana … no alaṃ na pariyattaṃ` と alaṃ を補って説明している。alaṃ だけを補うと「彼岸を求める者には十分ではない」となり、「物足りない」の意味にも読めてしまうので、mohāya も補う。
 - **「惑う・惑わす」という読みは、英語の delusion を経由しなくても、パーリ語の中だけで出る。** パーリ語の文法書が moha を muyhati、moheti と同じ語根 muha のもとに並べており、註釈書もその動詞でこの偈を言い換えている。
 
@@ -67,7 +67,7 @@ DOP は moha に二つの語義を立てている。
 1. 「delusion, confusion, disorientation; error, fallacy」。用例に Sn 847 などと並べて、この偈 (Th 771) を挙げる。
 2. 「a fundamental delusion concerning the nature of persons and the phenomenal world」(人と現象世界のあり方についての根本的な迷妄)。用例は、貪・瞋・痴の三つの不善の根 (`tīṇi akusalamūlāni: lobho … doso … moho`、D III 214) などである。
 
-つまり DOP は、この偈の moha を、教理用語としての moha (第 2 義) ではなく、一般的な「惑い・混乱・見誤り」(第 1 義) の用例として扱っている。PTSD は語義を分けず、「stupidity, dullness of mind & soul, delusion, bewilderment, infatuation」と並べる。
+つまり DOP は、この偈の moha を、教理用語としての moha (第 2 義) ではなく、一般的な「惑い・混乱」(第 1 義) の用例として扱っている。PTSD は語義を分けず、「stupidity, dullness of mind & soul, delusion, bewilderment, infatuation」と並べる。
 
 ### aññāṇa (無知) による定義と muyhati (惑う) による説明
 
@@ -86,18 +86,6 @@ Moho cittassa andhabhāvalakkhaṇo, aññāṇalakkhaṇo vā, asampaṭivedhar
 一つ目は語の成り立ちの説明で、「それによって [人々が] 惑う、あるいはそれ自身が惑う、あるいはそれは惑うことそのものである、というので moha である」という意味である。二つ目は「moha は、心が盲目であることを特徴とし、あるいは無知 (aññāṇa) を特徴とする。洞察しないことをはたらきとし、あるいは対象の本性を覆い隠すことをはたらきとする。正しくない実践として現れ、あるいは暗闇として現れる。理にかなわない注意を直接の原因とする。すべての不善の根であると見るべきである」という意味である。訳は本ノートで選んだもので、語の成り立ちの説明は muyhati の三つの形 (muyhanti tena、sayaṃ muyhati、muyhanamattaṃ) をそのまま日本語に移した。
 
 この説明では、moha という名前は動詞 muyhati (惑う) から説明され、その特徴として「心の盲目」と並んで aññāṇa (無知) が挙げられ、そのはたらきとして「対象の本性を覆い隠すこと」が挙げられている。「惑う」と「知らない」は、別々の意味として並んでいるのではなく、同じ moha の名前の由来と特徴として挙げられている。したがって、moha を aññāṇa (無知) と理解することと、この偈の moha を「惑うこと」と読むこととは食い違わない。これは本ノートの整理で、Dhammasaṅgaṇī の定義と、Visuddhimagga の説明の三つの要素 (名前の説明、特徴、はたらき) から組み立てた。
-
-### この偈で何について惑うのか
-
-この偈の moha は、飾られた外見のせいで、身体の実際の姿が見えなくなることを言う。これは本ノートの推論で、偈の並びと Th-a の説明から組み立てた。
-
-偈は、飾り立てられた姿を「見よ」と言いながら、それを「傷口だらけの身体」「皮で覆われた骨」「飾られた腐った身体」と呼ぶ。外から見える姿と、身体の実際の姿とが対比されている。Th-a は眼墨入れの喩えを次のように説明する。
-
-```
-Añjanīva navā cittā, pūtikāyo alaṅkatoti yathā añjanī añjananāḷikā navā abhinavā mālākammamakaradantādivasena cittā bahi maṭṭhā ujjalā dassanīyā, anto pana na dassanīyā hoti, evameva tāsaṃ kāyo nhānabbhañjanavatthālaṅkārehi alaṅkato bahi ujjalo, anto pana pūti nānappakāraasucīhi bharito tiṭṭhatīti attho.
-```
-
-「眼墨入れ、すなわち眼墨の筒が、新しく、花模様やマカラの歯の模様などで彩られ、外側は磨かれて輝き、見て美しいが、内側は見て美しいものではない。それと同じように、彼女たちの身体は、沐浴・塗油・衣服・装身具で飾られて外側は輝いているが、内側は腐っており、さまざまな不浄で満ちている、という意味である」。外側の輝きが内側を隠している、という説明である。Visuddhimagga が moha のはたらきとして挙げる「対象の本性を覆い隠すこと」と同じ向きの説明になっている。
 
 ## 「愚者を惑わす」という訳に飛躍はないか
 
@@ -131,14 +119,14 @@ mohetuṃ は、muyhati の使役形 moheti (惑わせる) の不定詞である
 
 ### 「誘惑」と取る場合
 
-場面には誘惑がある。父は、ラッタパーラが以前好んでいた飾りで元の妻たちを飾らせ、還俗させようとしている。そのため「惑わす」を「誘惑する」の意味で読みたくなる。しかし、moha という語が言っているのは「惑う・見誤る」ことまでである。これは本ノートの判断で、次の辞書の記述から組み立てた。
+場面には誘惑がある。父は、ラッタパーラが以前好んでいた飾りで元の妻たちを飾らせ、還俗させようとしている。そのため「惑わす」を「誘惑する」の意味で読みたくなる。しかし、moha という語が言っているのは「惑う」ことまでである。これは本ノートの判断で、次の辞書の記述から組み立てた。
 
 - DOP の moha の語義 (delusion, confusion, disorientation; error, fallacy) にも、PTSD の語義 (stupidity, dullness of mind & soul, delusion, bewilderment, infatuation) にも、誘う側の行為を表す語がない。PTSD の infatuation (のぼせあがること) がもっとも近いが、これも惑わされる側の状態である。
 - DOP は muyhati を「becomes or is deluded, confused, deranged」とし、過去分詞 mūḷha の第 1 義を「gone astray, lost the way or direction」(道や方角を見失った) とする。
-- DOP が moheti の用例に挙げる Jātaka の偈に `Māyākārā raṅgamajjhe karontā, mohenti cakkhūni janassa tāvade`「幻術師たちは舞台のまん中で [術を] 行い、たちまち人々の目を惑わす」(Ja IV 495) がある。[術を] は māyākārā (幻術を行う者) から補った。moheti は、見る者に見誤らせることを言っている。
+- DOP が moheti の用例に挙げる Jātaka の偈に `Māyākārā raṅgamajjhe karontā, mohenti cakkhūni janassa tāvade`「幻術師たちは舞台のまん中で [術を] 行い、たちまち人々の目を惑わす」(Ja IV 495) がある。[術を] は māyākārā (幻術を行う者) から補った。
 - 欲を起こすことには別の動詞がある。PTSD は muyhati の項で、rāga・dosa・moha が組になるのと同じように動詞 rajjati・dussati・muyhati も組になると述べ、Milindapañha 386 の `rajjasi rajjanīyesu, dussanīyesu dussasi, muyhase mohaniyesu` を引く (PTS 版 Milindapañha 386 頁の本文は `Rajjasi rajanīyesu, dussanīyesu dussasi, muyhase mohanīyesu` で、PTSD の引用とは綴りが二か所違う)。DOP も `cakkhuviññāṇaṃ na rajjati na dussati na muyhati` (Spk II 383) を引く。欲に染まること (rajjati) と惑うこと (muyhati) は、並べて区別されている。
 
-偈は、父の誘惑の企てを、「飾りは身体の実際の姿を見誤らせるだけのものだ」と言い直して退けている。moha を「誘惑」と訳すと、欲を起こさせること (rāga の側) に寄り、「見誤らせる」という偈の言い方が消える。誘惑は場面の側にあり、moha の語義には含まれない。
+moha を「誘惑」と訳すと、欲を起こさせること (rāga の側) に寄る。誘惑は場面の側にあり、moha の語義には含まれない。
 
 ## no ca pāragavesino はどう補うか
 
