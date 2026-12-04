@@ -13,7 +13,7 @@ MN 82 (Raṭṭhapālasutta) でラッタパーラが唱える偈の `Alaṃ bā
 
 - **論蔵と註釈文献は moha を aññāṇa (無知、知らないこと) で定義するが、「愚者を惑わす」という訳はその定義と食い違わず、飛躍はない。** 同じ註釈文献が、moha という名前を動詞 muyhati (惑う) から説明しているからである。Visuddhimagga は「それによって惑う……というので moha である」と名前を説明し、その特徴を「心が盲目であること、あるいは aññāṇa」とする。DOP もこの偈を、三つの不善の根としての moha とは別の、「delusion, confusion, disorientation」の語義の用例に挙げる。
 - **「惑わす」という他動詞の向きは、構文と註釈書から出る。** 字義は「愚者の惑いに十分」、つまり「愚者が惑うのに足りる」で、bālassa は惑う当人である。同じ偈に対する Theragāthā の註釈書が、これを `cittaṃ mohetuṃ` (心を惑わせるのに) と使役形で言い換えているので、「愚者を惑わすには十分」と訳せる。
-- **moha を「誘惑」と取るのは、語の意味からは飛躍になる。** 場面としては、父が元の妻たちを飾らせてラッタパーラを還俗させようとする誘惑の企てである。しかし moha、muyhati、moheti の語義は「惑う・惑わせる」までで、誘うこと・欲を起こさせることは含まれない。欲を起こすことには rajjati という別の動詞がある。
+- **moha を「誘惑」と訳すと、語の意味より狭くなる。** 場面としては、父が元の妻たちを飾らせてラッタパーラを還俗させようとする誘惑の企てである。誘うこと (palobhana) と惑わせることは近く、DOP は palobhana の訳語に「seducing, enticing」と並べて「deluding」を挙げる。しかし moha、muyhati、moheti の語義は「惑う・惑わせる」で、誘うこと・欲を起こさせることまでは言わない。欲を起こすことには rajjati という別の動詞がある。
 - **後半の句で省かれているのは mohāya と alaṃ の二語である。** 補うと `no ca pāragavesino [mohāya alaṃ]` となる。Theragāthā の註釈書は `pāragavesino pana … no alaṃ na pariyattaṃ` と alaṃ を補って説明している。alaṃ だけを補うと「彼岸を求める者には十分ではない」となり、「物足りない」の意味にも読めてしまうので、mohāya も補う。
 - **「惑う・惑わす」という読みは、英語の delusion を経由しなくても、パーリ語の中だけで出る。** パーリ語の文法書が moha を muyhati、moheti と同じ語根 muha のもとに並べており、註釈書もその動詞でこの偈を言い換えている。
 
@@ -100,7 +100,7 @@ Moho cittassa andhabhāvalakkhaṇo, aññāṇalakkhaṇo vā, asampaṭivedhar
 
 ### この偈で惑うとはどういうことか
 
-この偈で惑うというのは、着飾った元の妻たちを見て心を惑わされ、父の仕掛けた罠にかかることである。これは本ノートの読みで、経の場面、最後の偈、註釈書の説明から組み立てた。Th-a が問題の句について説明するのは「その者の心を惑わせるのに十分である」までで (後の節で引く)、惑うとどうなるのか、「愚者」と「彼岸を求める者」が場面の誰にあたるのかは書いていない。
+この偈で惑うというのは、着飾った元の妻たちを見て心を惑わされることである。本ノートはこれを、最後の偈の言う、父の仕掛けた罠にかかることと重ねて読む。これは本ノートの読みで、経の場面、最後の偈、註釈書の説明から組み立てた。Th-a が問題の句そのものについて説明するのは「その者の心を惑わせるのに十分である」までで (後の節で引く)、「愚者」と「彼岸を求める者」が場面の誰にあたるのかは書いていない。ただし Th-a は、最初の偈の説明で、愚かな人々が飾られた身体をどう思い描くかを述べており、最後の偈の説明では、罠にかかることを āsajjana という別の語で述べている。どちらも下で引く。
 
 飾りは、父がラッタパーラを還俗させるために元の妻たちにさせたものである。経では、父が飾りを命じ (段落番号 300)、還俗を勧め、元の妻たちが足をつかんで迫る (段落番号 301)。MN の註釈書は、父が還俗を勧めて断られたあとのことを、次のように説明する。
 
@@ -124,7 +124,33 @@ alaṅkatapaṭiyatte itthāgārajane upagantvā ‘‘kīdisā nāma tā, ayyap
 Añjanīva navā cittā, pūtikāyo alaṅkatoti yathā añjanī añjananāḷikā navā abhinavā mālākammamakaradantādivasena cittā bahi maṭṭhā ujjalā dassanīyā, anto pana na dassanīyā hoti, evameva tāsaṃ kāyo nhānabbhañjanavatthālaṅkārehi alaṅkato bahi ujjalo, anto pana pūti nānappakāraasucīhi bharito tiṭṭhatīti attho.
 ```
 
-「眼墨入れ、すなわち眼墨の筒が、新しく、花模様やマカラの歯の模様などで彩られ、外側は磨かれて輝き、見て美しいが、内側は見て美しいものではない。それと同じように、彼女たちの身体は、沐浴・塗油・衣服・装身具で飾られて外側は輝いているが、内側は腐っており、さまざまな不浄で満ちている、という意味である」。Th-a はここで、飾られた身体を `tāsaṃ kāyo`「彼女たちの身体」と言っている。偈はその飾られた姿を「傷口だらけの身体」「皮で覆われた骨」「飾られた腐った身体」と呼ぶ。これは、ラッタパーラが女たちの飾られた姿について述べていることである。上で引いたとおり、Th-a はこれらの偈を「無常などに結びついた法」を語ったものとしている。
+「眼墨入れ、すなわち眼墨の筒が、新しく、花模様やマカラの歯の模様などで彩られ、外側は磨かれて輝き、見て美しいが、内側は見て美しいものではない。それと同じように、彼女たちの身体は、沐浴・塗油・衣服・装身具で飾られて外側は輝いているが、内側は腐っており、さまざまな不浄で満ちている、という意味である」。Th-a はここで、飾られた身体を `tāsaṃ kāyo`「彼女たちの身体」と言っている。偈はその前で、飾られた姿を「傷口だらけの身体」「皮で覆われた骨」と呼ぶ。これも女たちの飾られた姿について述べたものと読むのは、この `tāsaṃ kāyo` と場面による本ノートの読みである。最初の偈の bimba (姿) を、Th-a も MN の註釈書も attabhāva (身体) と説明するだけで、誰の身体かは言っていない。上で引いたとおり、Th-a はこれらの偈を「無常などに結びついた法」を語ったものとしている。
+
+偈は `Passa` (見よ) で始まる。これが誰に向けて言われたのかを、二つの註釈書は次のように説明する。
+
+```
+Tattha passāti santike ṭhitajanaṃ sandhāya vadati.
+```
+
+```
+Taṃ passāti samīpe ṭhitaṃ janaṃ, attānameva vā sandhāya vadati.
+```
+
+一つ目は MN の註釈書で、「そこで passa (見よ) とは、近くに立っている人々を指して言っている」という意味である。二つ目は Th-a で、「それを見よとは、近くに立っている人々を、あるいは自分自身を指して言っている」という意味である。偈は、その場にいた人々に向けて唱えられたことになる。
+
+愚者が飾られた身体をどう見るかについては、Th-a が最初の偈の bahusaṅkappaṃ を説明するところに記述がある。
+
+```
+Bahusaṅkappanti bālajanena abhūtaṃ āropetvā bahudhā saṅkappitabbaṃ.
+```
+
+「bahusaṅkappaṃ とは、愚かな人々が、実際にはないものを当てはめて、さまざまに思い描くもの、ということである」という意味である。āropetvā は、DOP が āropeti に挙げる「imputes; ascribes, attributes」の語義で訳した。問題の句の bālassa への説明ではないが、同じまとまりの偈の説明の中で、愚かな人々 (bālajana) が飾られた身体に対して何をするかを述べている。実際にはないものを身体に当てはめて思い描く、ということである。MN の註釈書は、同じ語を別の向きから説明する。
+
+```
+Bahusaṅkappanti paresaṃ uppannapatthanāsaṅkappehi bahusaṅkappaṃ. Itthīnañhi kāye purisānaṃ saṅkappā uppajjanti, tesaṃ kāye itthīnaṃ.
+```
+
+「bahusaṅkappaṃ とは、他の人々に起こった、求める思いによって、多くの思いの [向けられる] ものである。女たちの身体に対しては男たちの思いが起こり、彼らの身体に対しては女たちの [思いが起こる] からである」という意味である。[向けられる] は paresaṃ (他の人々の) から、[思いが起こる] は前の句から補った。こちらは愚者には触れず、思いの中身を、相手を求める思い (patthanāsaṅkappa) だとしている。
 
 最後の偈は、父の企てを猟師の罠にたとえる。Th-a は次のように説明する。
 
@@ -132,11 +158,21 @@ Añjanīva navā cittā, pūtikāyo alaṅkatoti yathā añjanī añjananāḷik
 Evaṃ thero migaluddakaṃ viya mātāpitaro, hiraññasuvaṇṇaṃ itthāgārañca vāgurajālaṃ viya, attanā pubbe bhuttabhoge ca idāni bhuttabhojanañca nivāpatiṇaṃ viya, attānaṃ mahāmigaṃ viya ca katvā dasseti.
 ```
 
-「このように長老は、両親を猟師のように、金貨と黄金と屋敷の女たちを網のように、自分が以前に享受した財産といま食べた食事を餌の草のように、自分を大きな鹿のように示している」という意味である。MN の註釈書も同じ喩えを説明するが、網にあてるのは金貨と黄金だけである (`hiraññasuvaṇṇaṃ vākarājālaṃ viya`)。
+「このように長老は、両親を猟師のように、金貨と黄金と屋敷の女たちを網のように、自分が以前に享受した財産といま食べた食事を餌の草のように、自分を大きな鹿のように示している」という意味である。MN の註釈書も同じ喩えを説明するが、網にあてるのは金貨と黄金だけである (`hiraññasuvaṇṇaṃ vākarājālaṃ viya`)。MN の復註は、この偈への説明の終わりに `Hiraññasuvaṇṇaorodheti vattabbaṃ` と書いている。「hiraññasuvaṇṇaorodhe (金貨と黄金と奥の女たちを) と言うべきである」という意味で、註釈書の `hiraññasuvaṇṇaṃ` のところに女たち (orodha) も入れるべきだ、という注記と読める。DOP は orodha の複数形を「the women of the harem」とし、MN の註釈書も、父が女たちを送り出すところで `orodhānaṃ dvāraṃ` と、この語を使っている。ただし復註は、どの語への注記かを書いていない。註釈書の `hiraññasuvaṇṇaṃ` への注記と取るのは、本ノートの読みである。
+
+Th-a は、このまとめの前に、喩えの意味を次のように説明している。
+
+```
+evaṃ mayampi pubbe puthujjanakāle mātāpitūhi āsajjanatthāya niyyādite bhoge bhuñjitvā tattha tattha asajjamānā nikkhantā. Idāni pana sabbaso chinnakilesā apāsā hutvā ṭhitā, tehi dinnabhojanaṃ bhuñjitvā tesu socantesu eva gacchāmāti.
+```
+
+「そのように私たちも、以前、凡夫であったときに、両親が [私たちを] 引っかからせるために引き渡した財産を享受しながら、どこにも引っかからずに出て行った。いまは煩悩をすっかり断ち切り、罠のない者となっていて、彼らの与えた食事を食べ、彼らが悲しむなかを去るのである」という意味である。[私たちを] は文脈から補った。āsajjana は、DOP が「attachment; adherence」とし、この箇所を用例に挙げる語である。ここでは罠の喩えに合わせて「引っかかること」と訳した。
 
 愚者が惑うことを罠にかかることにあてたのは、偈のこの並びによる。偈は「こうした飾りは愚者が惑うには十分だが、彼岸を求める者が惑うには十分ではない」と三度言ったあと、「鹿は網に触れなかった」と続ける。Th-a の説明では、網には屋敷の女たちが含まれ、鹿はラッタパーラ自身である。そこで、飾りに惑う愚者を網にかかる鹿に、惑わない「彼岸を求める者」を網に触れずに去る鹿、つまりラッタパーラ自身にあてた。Th-a は、「愚者」を `andhaputhujjanassa … vaṭṭābhiratassa`「盲目の凡夫、輪廻を楽しむ者」、「彼岸を求める者」を `vivaṭṭābhiratassa`「輪廻からの離脱を楽しむ者」と一般的な言い方で説明しており、場面の人物にあてる説明はしていない。
 
-同じ偈が別の長老の偈として伝わる二か所でも、Th-a は、人の容姿を見て欲の思いを起こした者や、遊女を見て心の乱れた者に向けて説かれた偈だとしている (後の「Theragāthā のラッタパーラ長老の偈」の節)。
+この読みは、Th-a の説明をそのまま写したものではない。Th-a は、罠にかかることを āsajjana、asajjamāna と、引っかかることを言う語で述べており、muyhati (惑う) では述べていない。喩えを当てはめる先も、両親の引き渡した財産と食事で、飾りには触れていない。飾りに惑うことと罠にかかることを結ぶ記述は、Th-a にも MN の註釈書にもない。
+
+同じ偈が別の長老の偈として伝わる二か所でも、Th-a は、容姿を見て欲の思いを起こした女性の在家信者や、遊女を見て心の乱れた比丘たちに向けて説かれた偈だとしている (後の「Theragāthā のラッタパーラ長老の偈」の節)。
 
 ## 「愚者を惑わす」という訳に飛躍はないか
 
@@ -170,15 +206,16 @@ mohetuṃ は、muyhati の使役形 moheti (惑わせる) の不定詞である
 
 ### 「誘惑」と取る場合
 
-場面には誘惑がある。父は、ラッタパーラが以前好んでいた飾りで元の妻たちを飾らせ、還俗させようとしている。そのため「惑わす」を「誘惑する」の意味で読みたくなる。しかし、moha という語が言っているのは「惑う」ことまでで、誘うことは palobhana という別の語で言われる。これは本ノートの判断で、次の辞書と註釈書の記述から組み立てた。
+場面には誘惑がある。父は、ラッタパーラが以前好んでいた飾りで元の妻たちを飾らせ、還俗させようとしている。そのため「惑わす」を「誘惑する」の意味で読みたくなる。この読みは moha の語義から大きく外れるものではないが、moha が広く「惑う」と言っているところを、場面に合わせて狭く言い直すことになる。これは本ノートの判断で、次の辞書、文法書、註釈書の記述から組み立てた。
 
 - DOP の moha の語義 (delusion, confusion, disorientation; error, fallacy) にも、PTSD の語義 (stupidity, dullness of mind & soul, delusion, bewilderment, infatuation) にも、誘う側の行為を表す語がない。PTSD の infatuation (のぼせあがること) がもっとも近いが、これも惑わされる側の状態である。
 - DOP は muyhati を「becomes or is deluded, confused, deranged」とし、過去分詞 mūḷha の第 1 義を「gone astray, lost the way or direction」(道や方角を見失った) とする。
 - DOP が moheti の用例に挙げる Jātaka の偈に `Māyākārā raṅgamajjhe karontā, mohenti cakkhūni janassa tāvade`「幻術師たちは舞台のまん中で [術を] 行い、たちまち人々の目を惑わす」(Ja IV 495) がある。[術を] は māyākārā (幻術を行う者) から補った。ここでは moheti が、幻術で人々の目を惑わすことに使われている。
 - 欲を起こすことには別の動詞がある。PTSD は muyhati の項で、rāga・dosa・moha が組になるのと同じように動詞 rajjati・dussati・muyhati も組になると述べ、Milindapañha 386 の `rajjasi rajjanīyesu, dussanīyesu dussasi, muyhase mohaniyesu` を引く (PTS 版 Milindapañha 386 頁の本文は `Rajjasi rajanīyesu, dussanīyesu dussasi, muyhase mohanīyesu` で、PTSD の引用とは綴りが二か所違う)。DOP も `cakkhuviññāṇaṃ na rajjati na dussati na muyhati` (Spk II 383) を引く。欲に染まること (rajjati) と惑うこと (muyhati) は、並べて区別されている。
-- Th-a は、元の妻たちのしたことを palobhanakamma (誘う行い) と呼ぶ (「この偈で惑うとはどういうことか」の節で引いた)。問題の句の mohāya のほうは、`sammohanāya`、`cittaṃ mohetuṃ` と、moha と同じ語根の語で言い換えている (前の節で引いた)。DOP は palobhana に「seducing, enticing; deluding」、動詞 palobheti に「seduces; entices; tries to seduce」の訳語を挙げる。
+- Th-a は、元の妻たちのしたことを palobhanakamma (誘う行い) と呼ぶ (「この偈で惑うとはどういうことか」の節で引いた)。問題の句の mohāya のほうは、`sammohanāya`、`cittaṃ mohetuṃ` と、moha と同じ語根の語で言い換えている (前の節で引いた)。mohetuṃ は使役形の不定詞で、惑わせる側のはたらきを言う。DOP は palobhana に「seducing, enticing; deluding」、動詞 palobheti に「seduces; entices; tries to seduce」の訳語を挙げる。
+- Saddanīti の語根の一覧は、palobheti のもとになる語根を `Lubha vimohane. Lobhati, palobhati. … Kārite pana ‘‘lobheti, palobheti, palobhetvā’’ti rūpāni bhavanti.` と書く。「lubha は vimohana の意味で [使う]。lobhati、palobhati。……使役では lobheti、palobheti、palobhetvā という形になる」という意味である。DOP も palobheti の項でこの箇所を引く (Sadd 410,3)。vimohana は、mohana に vi- のついた語と見て、「惑わせること」の意味に取った。mohana を、DOP オンライン版 (暫定版、2026-12-05 閲覧) は「deluding; delusion」とする。これは本ノートの読みで、vimohana そのものの語義は辞書で確かめていない。この読みに従えば、Saddanīti は、誘うことを言う palobheti の語根を、惑わせることの意味で説明している。
 
-誘うのは元の妻たちの側の行いで、惑うのはそれを受けた者の心である。偈は、誘う側の語ではなく惑う側の語を使って、こうした飾りが誰の心を惑わせ、誰の心を惑わせないかを言っている。moha を「誘惑」と訳すと、誘う側の行いを言う語に入れ替わる。誘惑は場面の側にあり、moha の語義には含まれない。ただし、DOP が palobhana の訳語に deluding も挙げているとおり、誘うことと惑わせることは近い。この場面では、元の妻たちが誘うことと、それを見た愚者が惑うこととは、同じ出来事を二つの側から言ったものである。
+Th-a は、女たちのしたことを palobhana と呼び、偈の mohāya を sammohana、mohetuṃ と言い換えていて、語は使い分けている。しかし、この使い分けを「誘う側の語」と「惑う側の語」の違いと見ることはできない。Th-a の言い換えは「惑わせる」という、はたらきかける側の言い方だからである。また、DOP は palobhana の訳語に deluding を挙げ、Saddanīti は上の読みに従えば palobheti の語根を惑わせることの意味で説明するので、誘うことは惑わせることに近い語として扱われている。違いは範囲にある。moha、muyhati、moheti は「惑う・惑わせる」と広く言う語で、欲を起こさせて引き寄せるという「誘惑」の中身までは言わない。欲に染まることは rajjati という別の動詞で言われる。moha を「誘惑」と訳すと、偈が「惑う」と言っているところを、この場面で起きていることに合わせて狭く言い直すことになる。この場面では、元の妻たちが誘うことと、それを見た愚者が惑うこととは、同じ出来事を言ったものである。
 
 ## no ca pāragavesino はどう補うか
 
@@ -218,7 +255,7 @@ Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
 
 同じ偈は、ラッタパーラ長老の偈のほかにも伝わっている。ただし、どの箇所にも問題の句への別の説明はなく、註釈文献の説明は上で引いた 771 偈の箇所のものだけである。
 
-- Theragāthā のアーナンダ長老の偈 (Ānandattheragāthā) の 1019〜1023 偈 (VRI 版)。問題の句は 1021〜1023 偈の後半で、VRI 版の本文は `Alattakakatā …pe… no ca pāragavesino` のように途中を省略して記す。Th-a はこの箇所で、`Passa cittakataṃ` で始まる七つの偈は、自分の容姿を見て欲の思いを起こしたウッタラーという女性の在家信者に、身体への欲を離れさせるために説かれたと述べ (遊女アンバパーリーを見て心の乱れた者たちへの教誡とする説も `vadanti` として挙げる)、語の説明は `Tā heṭṭhā vuttatthā eva`「それらは先に説明した意味のとおりである」で済ませている。
+- Theragāthā のアーナンダ長老の偈 (Ānandattheragāthā) の 1019〜1023 偈 (VRI 版)。問題の句は 1021〜1023 偈の後半で、VRI 版の本文は `Alattakakatā …pe… no ca pāragavesino` のように途中を省略して記す。Th-a はこの箇所で、`Passa cittakataṃ` で始まる七つの偈は、`attano rūpasampattiṃ disvā kāmasaññaṃ uppādentiyā`「attano (自分) の容姿を見て欲の思いを起こした」ウッタラーという女性の在家信者に、身体への欲を離れさせるために説かれたと述べ (遊女アンバパーリーを見て心の乱れた者たちへの教誡とする説も `vadanti` として挙げる)、語の説明は `Tā heṭṭhā vuttatthā eva`「それらは先に説明した意味のとおりである」で済ませている。attano が指すのがウッタラー自身なのか、偈を唱えたアーナンダ長老なのかは、この文だけからは決まらない。
 - Theragāthā のマハーモッガッラーナ長老の偈 (Mahāmoggallānattheragāthā) の 1160〜1166 偈 (VRI 版)。問題の句は 1162〜1164 偈の後半である。Th-a はこの箇所で、七つの偈は遊女を見て心の乱れた比丘たちへの教誡として説かれたと述べるだけで、語の説明はつけていない。
 - 増支部の復註 (Ekakanipāta-ṭīkā) と Apadāna の註釈書は、ラッタパーラ長老の物語の中でこの偈を引用する。どちらも問題の句の説明はつけていない。
 
@@ -228,6 +265,11 @@ Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
 - DOP の moha、muyhati (moheti を含む) の項は、オンライン版 (gandhari.org) によった。DOP の書籍は a〜bh の 3 巻までが既刊で、m で始まる語の部分は、未刊行の第 4 巻にもとづく暫定版としてオンラインで公開されているものである (2026-11-28 閲覧)。書籍の巻と頁はなく、刊行までに内容が変わる可能性がある。
 - 『ウィズダム英和辞典』第 3 版の delusion の項は、現物を確かめていない。
 - Th-a の PTS 版の頁 (Th-a III 36) は、DOP が mohetuṃ と vivaṭṭābhiratassa の出典として示す箇所 (Th-a III 36,2、36,3) によった。PTS 版の Th-a の本文は見ていない。
+- Th-a のラッタパーラ長老の偈への説明のうち、出家するまでの物語の部分は読んでいない。
+- 飾りに惑うことを、最後の偈の言う罠にかかることと重ねて読むのは本ノートの読みで、二つを結ぶ記述は Th-a にも MN の註釈書にも見つかっていない。
+- MN の復註の `Hiraññasuvaṇṇaorodheti vattabbaṃ` を、註釈書の `hiraññasuvaṇṇaṃ vākarājālaṃ viya` への注記と取ったのは本ノートの読みである。復註の本文からは、どの語への注記かを確かめられない。
+- Saddanīti の `Lubha vimohane` の vimohana は、語義を辞書で確かめていない。DOP のオンライン版には v で始まる語の記事がまだなく、PTSD には vimohana の見出しがない。mohana の項は、DOP オンライン版の、未刊行の第 4 巻にもとづく暫定版によった (2026-12-05 閲覧)。書籍の巻と頁はなく、刊行までに内容が変わる可能性がある。
+- アーナンダ長老の偈への Th-a の説明にある `attano rūpasampattiṃ` の attano が、ウッタラー自身を指すのか、アーナンダ長老を指すのかは確かめていない。
 
 ## 出典
 
@@ -243,15 +285,16 @@ Alaṃ bālassa mohāya, no ca pāragavesino [mohāya alaṃ].
 - Visuddhimagga、VRI 段落番号 479〜480 (CSCD e0102n.mul)、PTS 版 468 頁
 - Dhammasaṅgaṇīpāḷi、VRI 段落番号 1067 (CSCD abh01m.mul)
 - Itivuttaka-aṭṭhakathā、第 3 経への註 (CSCD s0504a.att)
-- Saddanīti (CSCD e0804n.nrf)、`Muha vecitte` の項
+- Saddanīti (CSCD e0804n.nrf)、`Muha vecitte` の項、`Lubha vimohane` の項
 - Padarūpasiddhi (CSCD e0805n.nrf)、`Muha vecitte` を含む箇所
 - Jātakapāḷi (CSCD s0513m.mul)、`Māyākārā raṅgamajjhe karontā` の偈
 - Suttanipātapāḷi (CSCD s0505m.mul)、`paññāvimuttassa na santi mohā` の偈 (Sn 847)
 - Pāthikavaggapāḷi, Saṅgītisutta (DN 33) (CSCD s0103m.mul)、`Tīṇi akusalamūlāni` の項 (D III 214)
 - Saḷāyatanavagga-aṭṭhakathā (CSCD s0304a.att)、`cakkhuviññāṇaṃ na rajjati na dussati na muyhati` を含む箇所 (Spk II 383)
 - Milindapañha、PTS 版 386 頁
-- DOP: `alaṃ`、`pāra` (`pāragavesin` を含む)、`palobhana`、`palobheti`
+- DOP: `alaṃ`、`pāra` (`pāragavesin` を含む)、`palobhana`、`palobheti`、`ārohati` (`āropeti` を含む)、`āsajjana`、`orodha`
 - DOP オンライン版 (https://gandhari.org/dop 、未刊行の第 4 巻にもとづく暫定版、2026-11-28 閲覧): `moha`、`muyhati` (`moheti`、`mūḷha` を含む)
+- DOP オンライン版 (https://gandhari.org/dop 、未刊行の第 4 巻にもとづく暫定版、2026-12-05 閲覧): `mohana`
 - CPD: `alaṁ`
 - PTSD: `Moha`、`Muyhati`、`Moheti`、`Sammoha`
 - 『ウィズダム英和辞典』第 3 版、delusion の項
