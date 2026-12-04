@@ -211,6 +211,16 @@
   added: "2026/11/28"
   model: "Claude Fable 5.2"
 
+- ref: "MN 82 (VRI §304)"
+  text: "Tassa te bhogā anupubbena parikkhayaṃ gacchanti."
+  ja: "その者のそれらの財産は, 次第に尽きていく"
+  words: ["parikkhaya", "gacchati"]
+  note: "parikkhayaṃ gacchanti は対格 + gacchati で「尽きることに至る」. tassa は属格 (その者の), te は bhogā にかかる複数主格"
+  file: "s0202m.mul3"
+  para: 304
+  added: "2026/12/01"
+  model: "Claude Fable 5.2"
+
 - ref: "AN 5.181 (VRI §181)"
   text: "gavā khīraṃ, khīramhā dadhi, dadhimhā navanītaṃ, navanītamhā sappi, sappimhā sappimaṇḍo, sappimaṇḍo tattha aggamakkhāyati;"
   ja: "(たとえば) 牛から乳が, 乳から凝乳 (酪) が, 凝乳からバター (生酥) が, バターからギー (熟酥) が, ギーからギーの精髄 (醍醐) が (できるが), それらの中ではギーの精髄が最上と言われる (ように)"
