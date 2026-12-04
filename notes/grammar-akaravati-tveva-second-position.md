@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/01
-updated: 2026/11/01
-models: Claude Fable 5.1
+updated: 2026/12/04
+models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/11/01 (Claude Fable 5.1)
 ---
 
-# MN 79 ākāravatītveva の eva は何を限定しているか — なぜ paṭipadā ではなく ākāravatī に付くのか
+# ākāravatītveva の eva は何を限定しているのか (MN 79)
 
 MN 79 Cūḷasakuludāyisutta §275 の仏陀の答え
 

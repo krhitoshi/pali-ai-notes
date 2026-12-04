@@ -1,11 +1,11 @@
 ---
 generated: 2026/08/04
-updated: 2026/08/04
-models: Claude Opus 5
+updated: 2026/12/04
+models: Claude Opus 5, Claude Fable 5.2
 reviewed: none
 ---
 
-# 無礙解道の四 ekatta に施 (dāna, cāga) が現れる理由
+# 出入息念を論じる箇所の四 ekatta になぜ施 (dāna, cāga) が出てくるのか (Paṭis 1.3)
 
 Paṭisambhidāmagga 大品・出入息念論の浄化支の説示 (Vodānaṅganiddesa) §158 に、心が一境に至る (ekattagata) あり方として四つの ekatta が挙げられ、その第一に `dānavosaggupaṭṭhānekattaṃ cāgādhimuttānaṃ` が来る。出入息念を論じている文脈になぜ布施の語が出てくるのかを調べた。
 

@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/23
-updated: 2026/11/29
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/29 (Claude Fable 5.2)
 ---
 
-# MN 82 の `atthi nāma … paribhuñjissasi` の atthi nāma はどういう意味か
+# atthi nāma … paribhuñjissasi の atthi nāma はどういう意味か (MN 82)
 
 MN 82 (Raṭṭhapālasutta) で父がラッタパーラにかける言葉 `atthi nāma, tāta raṭṭhapāla, ābhidosikaṃ kummāsaṃ paribhuñjissasi?` の `atthi nāma` は、未来形の動詞と組になって「〜するなどということがあるのか」という驚きと非難を表す言い回しである。何かが存在するかどうかを尋ねているのではなく、目の前の事実を信じられない、受け入れられないという気持ちを言っている。文全体は「わが子ラッタパーラよ、お前が一晩たった粥を食べるなどということがあるのか」となる。
 

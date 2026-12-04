@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/18
-updated: 2026/11/22
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/22 (Claude Fable 5.2)
 ---
 
-# MN 82 の `yathā yathā khvāhaṃ … ājānāmi` をどう読むか — 「理解する限りでは」か「どの仕方で理解しても」か
+# yathā yathā khvāhaṃ … ājānāmi は「理解する限りでは」か「どの仕方で理解しても」か (MN 82)
 
 MN 82 Raṭṭhapālasutta でラッタパーラが出家を思い立つ一文 `yathā yathā khvāhaṃ bhagavatā dhammaṃ desitaṃ ājānāmi, nayidaṃ sukaraṃ …` の `yathā yathā` は、註釈書の読みでは「どの仕方で理解しても、その仕方で考えるたびに」という配分の表現である。「私の理解する限りでは」という限定や控えめな前置きではない。
 

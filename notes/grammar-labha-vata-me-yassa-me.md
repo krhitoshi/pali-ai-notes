@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/14
-updated: 2026/11/23
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/17 (Claude Fable 5.2)
 ---
 
-# lābhā vata me, suladdhaṃ vata me, yassa me … — yassa は何を受けるか、lābhā と suladdhaṃ の格はどう読むか
+# lābhā vata me, suladdhaṃ vata me, yassa me … の yassa は何を受けるのか (MN 81)
 
 MN 81 Ghaṭikārasutta で、留守のあいだにカッサパ世尊が自分の家の食事や屋根の草を使われたと知った陶工ガティカーラは、こう思う (VRI 段落 289、290、291 に同じ文がある)。
 

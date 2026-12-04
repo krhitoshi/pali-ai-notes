@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/09
-updated: 2026/11/10
+updated: 2026/12/04
 models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/11/10 (Claude Fable 5.2)
 ---
 
-# kosalesu、sakkesu のように国名が複数形で現れるのはなぜか — 住民名の複数形による国土表示と註釈・文法学の説明
+# kosalesu、sakkesu のように国名が複数形で現れるのはなぜか
 
 経の冒頭句 bhagavā kosalesu cārikaṃ carati / sakkesu viharati の kosalesu、sakkesu は、国は一つなのに loc. pl. である。これは「コーサラ人たち」「サキャ人たち」という住民名の複数形を、そのまま彼らの住む国土の名として使う用法で、註釈書は rūḷhī (慣用) と呼び、文法学は Pāṇini の lup 規則で説明する。近代の統語論は「〜の人々の中で」という人の処格が地域表示に転用されたものとみる。説明の重点は異なるが、いずれも「住民名の複数形が国名になった」という点では一致している。
 

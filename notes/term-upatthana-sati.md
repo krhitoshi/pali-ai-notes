@@ -1,11 +1,11 @@
 ---
 generated: 2026/08/06
-updated: 2026/08/06
-models: Claude Opus 5
+updated: 2026/12/04
+models: Claude Opus 5, Claude Fable 5.2
 reviewed: none
 ---
 
-# upaṭṭhānaṃ sati の upaṭṭhāna は何を指すか
+# upaṭṭhānaṃ sati の upaṭṭhāna は何を指すか (Paṭis 1.3)
 
 無礙解道 (Paṭisambhidāmagga) の出入息念の記述にあり、清浄道論 (Visuddhimagga) と律註にも引かれる次の定型句について、三つの疑問を扱う。
 

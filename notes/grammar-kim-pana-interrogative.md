@@ -1,11 +1,11 @@
 ---
 generated: 2026/10/31
-updated: 2026/10/31
-models: Claude Fable 5.1
+updated: 2026/12/04
+models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/10/31 (Claude Fable 5.1)
 ---
 
-# kiṃ pana と疑問文 — パーリ語の疑問はどう示されるか、kiṃ pana が疑問に見えない場合
+# Kiṃ panudāyi, atthi ekantasukho loko … はどの語で疑問文になっているのか (MN 79)
 
 MN 79 (Cūḷasakuludāyisutta) の `Kiṃ panudāyi, atthi ekantasukho loko, atthi ākāravatī paṭipadā …` を読んでいて生じた疑問について。
 

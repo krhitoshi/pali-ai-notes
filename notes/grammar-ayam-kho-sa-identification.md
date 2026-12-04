@@ -1,11 +1,11 @@
 ---
 generated: 2026/10/31
-updated: 2026/10/31
-models: Claude Fable 5.1
+updated: 2026/12/04
+models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/10/31 (Claude Fable 5.1)
 ---
 
-# ayaṃ kho sā — 意味の重なる ayaṃ と sā を並べる理由、sā sā にならない理由、kho が入る理由
+# ayaṃ kho sā はなぜ意味の重なる ayaṃ と sā を並べるのか (MN 79)
 
 MN 79 (Cūḷasakuludāyisutta) の `ayaṃ kho sā, udāyi, ākāravatī paṭipadā` のように、どちらも「これ / それ」と訳せる ayaṃ と sā が並ぶ句について。
 

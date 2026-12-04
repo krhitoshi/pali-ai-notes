@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/21
-updated: 2026/11/21
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/21 (Claude Fable 5.2)
 ---
 
-# `yassadāni tvaṃ, raṭṭhapāla, kālaṃ maññasi` の `yassa` は何のためにあるのか
+# yassadāni tvaṃ, raṭṭhapāla, kālaṃ maññasi の yassa は何のためにあるのか (MN 82)
 
 MN 82 Raṭṭhapālasutta で世尊がラッタパーラに言う `yassadāni tvaṃ, raṭṭhapāla, kālaṃ maññasi` の `yassa` は、関係代名詞 `ya` の属格単数 (与格と同形) で、`kālaṃ` にかかって「何の時か」を言う語である。`yassa … kālaṃ` で「それの時、それをするのにふさわしい時」となり、全体は「今あなたがその時だと思うこと」という関係節になる。
 

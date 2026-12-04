@@ -1,11 +1,11 @@
 ---
 generated: 2026/08/05
-updated: 2026/11/14
+updated: 2026/12/04
 models: Claude Opus 5, Claude Fable 5.2
 reviewed: none
 ---
 
-# 数を数える言葉に出る数詞の性 (gaṇanā)
+# eko dve tīṇi cattāri と息を数える言葉でなぜ数詞の性が揃わないのか (Vism 8)
 
 Visuddhimagga の安般念で息を数える箇所に、次の数詞の列がある。
 

@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/01
-updated: 2026/11/01
-models: Claude Fable 5.1
+updated: 2026/12/04
+models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/11/01 (Claude Fable 5.1)
 ---
 
-# DoP (A Dictionary of Pāli) 第 4 巻はいつ出るのか — 刊行予定と編者交代の現状
+# DoP (A Dictionary of Pāli) 第 4 巻はいつ出るのか
 
 2026-11-01 時点で、Margaret Cone の A Dictionary of Pāli (DoP) 第 4 巻 (最終巻、m–h) の刊行予定日は公表されていない。Pali Text Society (PTS) は「Martin Straube が準備中」と述べるだけで、年単位の見通しも示していない。編者は Cone から Straube に交代しており、第 3 巻 (2020 年) の刊行前の 2018 年から後継体制が組まれていた。
 

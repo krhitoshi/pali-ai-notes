@@ -1,11 +1,11 @@
 ---
 generated: 2026/08/07
-updated: 2026/08/07
-models: Claude Opus 5, Claude Fable 5
+updated: 2026/12/04
+models: Claude Opus 5, Claude Fable 5, Claude Fable 5.2
 reviewed: none
 ---
 
-# 「…なら」「…とき」はどこから来るか — ya-/ta- 相関構文と処格の訳し方
+# yasmiṃ yasmiṃ … tasmiṃ tasmiṃ … の訳に出る「…なら」「…とき」はどこから来るのか (Paṭis 1.3)
 
 Paṭisambhidāmagga の Ānāpānassatikathā で `vatthukatā` を説明する一段は、`yasmiṃ yasmiṃ … tasmiṃ tasmiṃ …` という相関構文でできている。これを日本語に訳すと「…なら」「…とき」という条件や時の表現になりやすいが、パーリ文の側にそれに対応する語はない。相関構文を日本語に組み替えるときに生じる表現であり、同じ箇所を英語に訳す場合は条件や時の語を使わずに済む。
 

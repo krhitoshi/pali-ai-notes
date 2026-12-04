@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/11
-updated: 2026/11/17
+updated: 2026/12/04
 models: Claude Opus 5.5, Claude Fable 5.2
 reviewed: 2026/11/17 (Claude Fable 5.2)
 ---
 
-# 註釈書冒頭の Ganthārambhakathā: MA での内容と、他の註釈書・復註での有無
+# 註釈書の冒頭にある Ganthārambhakathā とは何か (MA)
 
 Majjhimanikāya の註釈書 (MA, Papañcasūdanī) の最初にある偈の部分は、VRI 版で **Ganthārambhakathā** という見出しが付いた「序偈」である。三宝への礼拝、註釈を書く方針、Visuddhimagga との分担を 16 偈で述べ、その後に **Nidānakathā** (散文) が続いて中部の規模を数字で示す。
 

@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/12
-updated: 2026/11/17
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/17 (Claude Fable 5.2)
 ---
 
-# 名詞に付く -tara の意味と、比較の基準がとる格 — MN 81 mayā upaṭṭhākataro から
+# mayā upaṭṭhākataro はなぜ「私以上に世話をする者」と読めるのか (MN 81)
 
 MN 81 ガティカーラ経 §288 で、キキー王はカッサパ仏にこう尋ねる。
 
