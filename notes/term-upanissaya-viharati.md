@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/05
-updated: 2026/11/14
+updated: 2026/12/04
 models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/11/07 (Claude Fable 5.1)
 ---
 
-# upanissāya viharati の「依って住む」は何を意味するか
+# upanissāya viharati の「依って住む」は何を意味するか (MN 81)
 
 MN 81 Ghaṭikārasutta §282 の次の文で、対訳は upanissāya vihāsi を「依って住んでいた」と訳している。
 

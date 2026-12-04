@@ -1,11 +1,11 @@
 ---
 generated: 2026/10/31
-updated: 2026/10/31
-models: Claude Fable 5.1
+updated: 2026/12/04
+models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/10/31 (Claude Fable 5.1)
 ---
 
-# antarāyaṃ karoti の格の取り方 — MN 79 末尾の「Iti hidaṃ …」の文に DoP の記述は当てはまるか、bhagavati brahmacariye は同格か
+# antarāyaṃ karoti は妨げる相手と妨げられる事柄をどの格でとるのか (MN 79)
 
 MN 79 (Cūḷasakuludāyisutta) の結びの一文について。
 

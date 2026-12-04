@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/05
-updated: 2026/11/07
-models: Claude Fable 5.1
+updated: 2026/12/04
+models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/11/07 (Claude Fable 5.1)
 ---
 
-# MN 81 の Vegaḷiṅgaṃ はなぜ nom. の位置で -aṃ なのか — 中性の地名と nāma がとる格
+# Vegaḷiṅgaṃ はなぜ nom. の位置で -aṃ なのか (MN 81)
 
 MN 81 Ghaṭikārasutta で、町の名 Vegaḷiṅga は nom. と思われる位置でも vegaḷiṅgaṃ という -aṃ 形で現れる。これは Vegaḷiṅga が中性名詞だからで、-aṃ は中性 nom. sg. の正規の形である。同格に並ぶ gāmanigamo が男性 nom. であっても、固有名詞は自分の性を保ち、格だけを一致させる。
 

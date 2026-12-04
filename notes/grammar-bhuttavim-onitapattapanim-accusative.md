@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/11
-updated: 2026/11/17
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/17 (Claude Fable 5.2)
 ---
 
-# MN 81 の kassapaṃ bhagavantaṃ … bhuttāviṃ onītapattapāṇiṃ はどの動詞の目的語か — 食後の定型句で浮いている acc.
+# kassapaṃ bhagavantaṃ … bhuttāviṃ onītapattapāṇiṃ はどの動詞の目的語か (MN 81)
 
 MN 81 ガティカーラ経 §288 の次の文には、長い acc. のかたまりがある。
 

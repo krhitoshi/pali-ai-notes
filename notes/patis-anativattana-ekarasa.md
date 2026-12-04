@@ -1,11 +1,11 @@
 ---
 generated: 2026/08/04
-updated: 2026/08/04
-models: Claude Opus 5
+updated: 2026/12/04
+models: Claude Opus 5, Claude Fable 5.2
 reviewed: none
 ---
 
-# 無礙解道の四句定型 — anativattana と ekarasa
+# 四句定型の anativattana (乗り越えない) と ekarasa (一味) とはどういう事態か (Paṭis 1.3)
 
 無礙解道 (Paṭisambhidāmagga) の初禅の記述にある `Tattha jātānaṃ dhammānaṃ anativattanaṭṭhena sampahaṃsanā` 以下の四句を読んで出た、次の三つの疑問を扱う。
 

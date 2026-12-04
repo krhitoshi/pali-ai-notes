@@ -1,11 +1,11 @@
 ---
 generated: 2026/10/31
-updated: 2026/11/14
+updated: 2026/12/04
 models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/10/31 (Claude Fable 5.1)
 ---
 
-# candimasūriyānaṃ ābhā nānubhonti は「光が届かない神々」か「光では太刀打ちできない神々」か
+# candimasūriyānaṃ ābhā nānubhonti は「光が届かない神々」か「光では太刀打ちできない神々」か (MN 79)
 
 MN 79 Cūḷasakuludāyisutta (VRI 273) の次の句について、二つの疑問を扱う。
 

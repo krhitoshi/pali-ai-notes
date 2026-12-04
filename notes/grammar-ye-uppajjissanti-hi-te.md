@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/26
-updated: 2026/11/29
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/29 (Claude Fable 5.2)
 ---
 
-# MN 82 の `Ye uppajjissanti hi te … sokaparidevadukkhadomanassupāyāsā` の ye は何のためにあるのか
+# Ye uppajjissanti hi te … sokaparidevadukkhadomanassupāyāsā の ye は何のためにあるのか (MN 82)
 
 MN 82 (Raṭṭhapālasutta) でラッタパーラが父に言う `Ye uppajjissanti hi te, gahapati, tatonidānaṃ sokaparidevadukkhadomanassupāyāsā` の `ye` は、愁いなどを「財がもとであなたに生じることになるもの」として挙げるためにある。`ye` (関係代名詞、男性・複数・主格) があることで、この文は「愁いなどが生じる」という言い切りではなく、「生じることになる愁いなど」という、ものを指し示す言い方 (関係節) になっている。
 

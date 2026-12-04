@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/15
-updated: 2026/11/17
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/17 (Claude Fable 5.2)
 ---
 
-# opapātiko tattha parinibbāyī anāvattidhammo — 生きている人になぜ opapātiko と言うのか
+# opapātiko tattha parinibbāyī anāvattidhammo はなぜ生きている人について言えるのか (MN 81)
 
 MN 81 Ghaṭikārasutta で、カッサパ世尊はキキー王に陶工ガティカーラの徳を並べ、最後にこう言う (VRI 段落 288)。
 

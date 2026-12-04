@@ -1,11 +1,11 @@
 ---
 generated: 2026/08/08
-updated: 2026/08/08
-models: Claude Opus 5, Claude Fable 5
+updated: 2026/12/04
+models: Claude Opus 5, Claude Fable 5, Claude Fable 5.2
 reviewed: 2026/08/08 (Claude Fable 5)
 ---
 
-# yena … tena をどう読むか — `yena bhagavā tenupasaṅkami` と同じ型か、「処格の意味の具格」と言えるか
+# yena yena … tena tena は yena bhagavā tenupasaṅkami と同じ型か (Paṭis 1.3)
 
 Paṭisambhidāmagga の Ānāpānassatikathā で `anuṭṭhitā` を説明する一文 `yena yena cittaṃ abhinīharati tena tena sati anuparivattati` は、`yena bhagavā tenupasaṅkami` (世尊のおられるところへ近づいた) と同じ型と見てよい。註釈書自身が両者を並べて説明している。
 

@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/15
-updated: 2026/11/16
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/16 (Claude Fable 5.2)
 ---
 
-# añño nūna tena samayena … ahosi — añño は誰に対して「別」か、siyā と assa はなぜ重なるか
+# añño nūna tena samayena … ahosi の añño は誰と比べて「別の者」なのか (MN 81)
 
 MN 81 (Ghaṭikārasutta) の結びにある次の文を読んでいて生じた疑問について。
 

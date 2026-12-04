@@ -1,11 +1,11 @@
 ---
 generated: 2026/08/04
-updated: 2026/11/14
+updated: 2026/12/04
 models: Claude Opus 5, Claude Fable 5.2
 reviewed: none
 ---
 
-# 無礙解道の paṭipadāvisuddhi と paṭipadāvisuddhipakkhanda
+# paṭipadāvisuddhi は禅のどの局面を指すのか (Paṭis 1.3)
 
 Paṭisambhidāmagga 安般念論 (Ānāpānassatikathā) の段落 158 に出る `paṭipadāvisuddhi` / `paṭipadāvisuddhipakkhanda` について、次の三つを調べた。
 

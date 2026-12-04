@@ -1,11 +1,11 @@
 ---
 generated: 2026/08/16
-updated: 2026/08/16
-models: Claude Fable 5
+updated: 2026/12/04
+models: Claude Fable 5, Claude Fable 5.2
 reviewed: none
 ---
 
-# 無礙解道 §168 の `…pe…` と「根・力・覚支・道・法」の五項
+# indriyāni samodhāneti …pe… maggaṃ samodhāneti の …pe… は何を省略しているのか (Paṭis 1.3)
 
 無礙解道 (Paṭisambhidāmagga) 出入息念論 §168 の次の一文にある `…pe…` で何が省略されているのか、また `indriya – bala – bojjhaṅga – magga` という組み合わせが三十七菩提分法とどう関係するのかを扱う。
 

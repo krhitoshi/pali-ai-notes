@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/28
-updated: 2026/11/29
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/29 (Claude Fable 5.2)
 ---
 
-# MN 82 の偈 `Alaṃ bālassa mohāya, no ca pāragavesino` の moha はどういう意味か、後半の句はどう補うか
+# Alaṃ bālassa mohāya, no ca pāragavesino の moha はどういう意味か (MN 82)
 
 MN 82 (Raṭṭhapālasutta) でラッタパーラが唱える偈の `Alaṃ bālassa mohāya, no ca pāragavesino` の moha は「惑うこと」で、ここでは、飾られた外見のせいで身体の実際の姿が見えなくなることを言う。文全体は「[こうした飾りは] 愚者を惑わすには十分だが、彼岸を求める者 [を惑わす] には [十分では] ない」という意味になる。「[こうした飾りは]」は各偈の前半 (紅で彩った足、白粉を塗った顔など) から、「[を惑わす]」と「[十分では]」は前半の句の mohāya と alaṃ から補った。
 

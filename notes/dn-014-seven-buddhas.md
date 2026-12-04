@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/10
-updated: 2026/11/10
+updated: 2026/12/04
 models: Claude Opus 5.5, Claude Fable 5.2
 reviewed: 2026/11/10 (Claude Fable 5.2)
 ---
 
-# 過去七仏の名前と出現順、DN 14 での文脈、律と経での言及
+# 過去七仏は律と経のどこでどのように語られているのか (DN 14)
 
 過去七仏は、古い順に Vipassī、Sikhī、Vessabhū、Kakusandha、Koṇāgamana、Kassapa、Gotama である。この順序と各仏の時期は DN 14 Mahāpadānasutta が述べている。DN 14 は、比丘たちの過去世 (pubbenivāsa) をめぐる会話を発端にして、ブッダが過去の諸仏を詳しく知っていることと、その知り方を示す経である。律と経 (小部を含む) で七仏をまとめて挙げる箇所は限られる。それ以外の言及は、特定の仏にまつわる個別の話か、小部の Apadāna・Buddhavaṃsa に集中している。
 

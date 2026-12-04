@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/22
-updated: 2026/11/22
+updated: 2026/12/04
 models: Claude Fable 5.2
 reviewed: 2026/11/22 (Claude Fable 5.2)
 ---
 
-# yena … tadavasari の構文 — yena … tenupasaṅkami との違い、動詞の格支配、関係詞と相関詞の格
+# yena … tadavasari はなぜ tena でなく tad で受けるのか (MN 82)
 
 MN 82 (ラッタパーラ経) 冒頭の `yena thullakoṭṭhikaṃ nāma kurūnaṃ nigamo tadavasari` は、「トゥッラコッティカという名のクル人の町がある方、そこに着いた」と読む。`yena` は「〜のある方に」を表す具格の関係詞、`tad` は `avasari` の行き先を表す対格の相関詞 (`taṃ`) である。
 

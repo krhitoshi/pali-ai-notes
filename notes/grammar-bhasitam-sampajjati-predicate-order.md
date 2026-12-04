@@ -1,11 +1,11 @@
 ---
 generated: 2026/11/01
-updated: 2026/11/01
-models: Claude Fable 5.1
+updated: 2026/12/04
+models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/11/01 (Claude Fable 5.1)
 ---
 
-# bhāsitaṃ sampajjati — 「発言が～ということになる」の構文と、述語が主語の前に来る語順
+# appāṭihīrakataṃ bhāsitaṃ sampajjati の主語は bhāsitaṃ か appāṭihīrakataṃ か (MN 79)
 
 MN 79 (Cūḷasakuludāyisutta) / MN 80 (Vekhanasasutta) の `tassa purisassa appāṭihīrakataṃ bhāsitaṃ sampajjati` について。
 

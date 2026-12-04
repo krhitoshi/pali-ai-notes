@@ -1,11 +1,11 @@
 ---
 generated: 2026/09/02
-updated: 2026/09/02
-models: Claude Fable 5.1
+updated: 2026/12/04
+models: Claude Fable 5.1, Claude Fable 5.2
 reviewed: 2026/09/02 (Claude Fable 5.1)
 ---
 
-# 無礙解道 Soḷasañāṇaniddesa の「十六」と八障害・八助けの対
+# Imehi soḷasahi ākārehi の「十六」は何を指すのか (Paṭis 1.3)
 
 無礙解道 (Paṭisambhidāmagga) 出入息念論の第二節 Soḷasañāṇaniddesa (§153) は次の一文で始まる。
 
