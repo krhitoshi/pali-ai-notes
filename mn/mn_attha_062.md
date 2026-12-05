@@ -2,6 +2,7 @@
 source: https://www.tipitaka.org/romn/cscd/s0202a.att1.xml
 generated: 2026/03/19
 updated: 2026/11/23
+models: gemini-3.1-pro-preview
 ---
 
 2. Mahārāhulovādasuttavaṇṇanā
@@ -84,12 +85,12 @@ Papañcasūdaniyā majjhimanikāyaṭṭhakathāya
 
 Māhārāhulovādasuttavaṇṇanā niṭṭhitā.
 
-# Meta
+### Meta
 
 - 2026/03/19
 - gemini-3.1-pro-preview
 
-## 対訳
+### 対訳
 
 1.
 

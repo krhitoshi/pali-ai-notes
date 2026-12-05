@@ -2,6 +2,7 @@
 source: https://www.tipitaka.org/romn/cscd/s0202a.att1.xml
 generated: 2026/03/18
 updated: 2026/07/23
+models: gemini-3.1-pro-preview
 ---
 
 2. Bhikkhuvaggo
@@ -38,12 +39,12 @@ Papañcasūdaniyā majjhimanikāyaṭṭhakathāya
 
 Ambalaṭṭhikarāhulovādasuttavaṇṇanā niṭṭhitā.
 
-# Meta
+### Meta
 
 - 2026/03/18
 - gemini-3.1-pro-preview
 
-## 対訳
+### 対訳
 
 1. Bhikkhuvaggo
 
