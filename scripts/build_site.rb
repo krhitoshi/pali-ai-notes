@@ -23,6 +23,7 @@
 #   対訳のセクション一覧はルート直下の taiyaku.html で, トップページの「対訳」と同じ内容
 # - 用例集 yorei/yorei.yaml はルート直下の yorei.html 1 ページにする.
 #   用例の出力書式にないメタ情報 (見出し語, 補足, ファイル, 段落など) は折りたたむ
+# - ルート直下にファビコン favicon.svg (見開きのノート) を書き出し, 全ページから参照する
 # - public/ 配下は全消し再生成するが .gitkeep は残す
 
 require "commonmarker"
@@ -228,6 +229,17 @@ end
 def section_kind(section)
   section[:notes] ? :notes : :taiyaku
 end
+
+# ファビコン. 見開きのノートを, サイトの地の色 (#fdfcf7) と見出しの線の茶色
+# (#8a7b5c) で描く. 中央の綴じ目は一段濃い茶色にする
+FAVICON_SVG = <<~SVG
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M16 7Q10 4.5 2.5 5.5V26.5Q10 25.5 16 28Z" fill="#fdfcf7" stroke="#8a7b5c" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M16 7Q22 4.5 29.5 5.5V26.5Q22 25.5 16 28Z" fill="#fdfcf7" stroke="#8a7b5c" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M16 7V28" stroke="#6b5a3a" stroke-width="2.2"/>
+    <path d="M5.5 11.5h7M5.5 16h7M5.5 20.5h7M19.5 11.5h7M19.5 16h7M19.5 20.5h7" stroke="#8a7b5c" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+SVG
 
 # ファイル名から数字部分を数値として比較する自然順ソートキー
 def sort_key(stem)
@@ -507,6 +519,7 @@ def render_layout(title:, root:, nav:, body:, current: nil)
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>#{CGI.escapeHTML(title)}</title>
     <link rel="stylesheet" href="#{root}style.css">
+    <link rel="icon" href="#{root}favicon.svg" type="image/svg+xml">
     </head>
     <body>
     #{site_header_html(root, current)}
@@ -836,6 +849,7 @@ write_top(section_pages, yorei_records.size)
 write_taiyaku_index(section_pages)
 write_yorei(yorei_records)
 File.write(File.join(OUT_DIR, "style.css"), CSS)
+File.write(File.join(OUT_DIR, "favicon.svg"), FAVICON_SVG)
 
 raise "md と html の件数が一致しません (md=#{total_md} html=#{total_html})" if total_md != total_html
 
