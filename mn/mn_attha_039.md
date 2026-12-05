@@ -3,6 +3,7 @@ source: https://www.tipitaka.org/romn/cscd/s0201a.att4.xml
 generated: 2026/10/09
 updated: 2026/10/09
 models: Claude Fable 5.1 High
+context: none
 ---
 
 # 9. Mahāassapurasuttavaṇṇanā

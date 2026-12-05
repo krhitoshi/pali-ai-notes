@@ -50,15 +50,20 @@
 ## 対訳ファイルのメタ情報
 
 - 対訳 md の先頭には YAML frontmatter を置く (source = 原文 VRI XML の URL,
-  generated = 初回生成日, updated = 最終改訂日, models = 生成に使ったモデル)
+  generated = 初回生成日, updated = 最終改訂日, models = 生成に使ったモデル,
+  context = 生成時にチャンクへ付けた参照文脈の範囲)
 - models は Meta ブロックと同じ effort 付きのラベルで書く (例 `Claude Fable
   5.1 High`). 一部のチャンクを別のモデルで作り直した対訳では, カンマ区切りで
   生成日の早い順に並べる. 組み立てのときに assemble_md.rb が書く. models の
   行がない対訳もある (assemble_md.rb が書くようになる前に生成したもの)
+- context は taiyaku.sh の `TAIYAKU_CTX` の値で, `none` (文脈なし), `all`
+  (セクション全体), 整数 N (前後 N 行. 行は段落一覧の行) のどれか. md 全体で
+  1 つの値になる. 組み立てのときに assemble_md.rb が書く. context の行が
+  ない対訳もある (models と同じ)
 - 対訳を改訂したら frontmatter の updated を当日の日付に更新する
   (対応する `_history.md` の更新と合わせて行う)
-- build_site.rb が frontmatter をページ冒頭の原文リンク, 日付, モデルの表示に
-  変換する
+- build_site.rb が frontmatter をページ冒頭の原文リンク, 日付, モデル, 文脈の
+  表示に変換する
 - 分割生成の途中の対訳には `status: incomplete` の行が付く. 全体が揃った
   回の組み立てで assemble_md.rb が外すため, 手で足したり外したりしない.
   サイトではページ冒頭に「未完 (生成途中)」と表示される

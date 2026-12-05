@@ -3,6 +3,7 @@ source: https://www.tipitaka.org/romn/cscd/s0202t.tik2.xml
 generated: 2026/10/18
 updated: 2026/11/23
 models: Claude Fable 5.1 High
+context: none
 ---
 
 # 8. Samaṇamuṇḍikāputtasuttavaṇṇanā

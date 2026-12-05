@@ -3,6 +3,7 @@ source: https://www.tipitaka.org/romn/cscd/s0203a.att1.xml
 generated: 2026/07/23
 updated: 2026/09/04
 models: Claude Fable 5 High
+context: none
 ---
 
 # 8. Ānāpānassatisuttavaṇṇanā
