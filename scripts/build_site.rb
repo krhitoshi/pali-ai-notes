@@ -139,6 +139,12 @@ CSS = <<~CSS
   /* コードの記法で囲んだパーリ文も等幅にせず本文と同じフォントで描画する */
   pre, code { font-family: #{FONT_FAMILY}; font-size: 0.95em; }
   ol, ul { padding-left: 1.6rem; }
+  /* 番号付きリストの番号はリストの左の余白に出る. 1.6rem に収まらない 3 桁
+     以上の番号 (対訳の VRI 段落番号 "234. " など) で始まるリストは, 番号の
+     桁数に合わせて余白を広げ, 本文の列の左にはみ出さないようにする.
+     クラスは wide_list_markers が付ける */
+  ol.marker-digits-3 { padding-left: 2.6rem; }
+  ol.marker-digits-4 { padding-left: 3.2rem; }
   li { margin: 0.2rem 0; }
   table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
   th, td { border: 1px solid #ccc; padding: 0.3rem 0.6rem; text-align: left; }
@@ -350,7 +356,17 @@ HEADING_ANCHOR_RE = %r{<a [^>]*class="anchor"></a>}
 # id は残し, 末尾の空のリンクだけを外す
 def to_html(md, hardbreaks: true)
   html = Commonmarker.to_html(md, options: { extension: { autolink: true }, render: { hardbreaks: hardbreaks } })
-  html.gsub(HEADING_ANCHOR_RE, "")
+  wide_list_markers(html.gsub(HEADING_ANCHOR_RE, ""))
+end
+
+# 3 桁以上の番号で始まる番号付きリストに, 番号の桁数のクラスを付ける
+# (CSS の ol.marker-digits-3 などが余白を広げる). 4 桁を超える番号は 4 桁と同じ扱い.
+# 文番号など 1〜2 桁の番号のリストは変えない. 2 桁でも "99. " のように幅の広い
+# 数字では 2px ほど出るが, 文番号の 9 と 10 の前後で本文の左端がずれるほうを避ける
+def wide_list_markers(html)
+  html.gsub(/<ol start="(\d{3,})">/) do
+    %(<ol start="#{$1}" class="marker-digits-#{[$1.size, 4].min}">)
+  end
 end
 
 # id 付きで出力した調査ノートの H2 / H3
