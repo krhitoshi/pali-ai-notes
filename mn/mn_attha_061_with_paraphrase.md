@@ -33,12 +33,12 @@ Papañcasūdaniyā majjhimanikāyaṭṭhakathāya
 Ambalaṭṭhikarāhulovādasuttavaṇṇanā niṭṭhitā.
 
 
-# Meta
+### Meta
 
 - 2026/03/16
 - gemini-3.1-pro-preview
 
-## 対訳
+### 対訳
 
 1. 2. Bhikkhuvaggo
   2. Ambalaṭṭhikarāhulovādasuttavaṇṇanā
@@ -428,7 +428,7 @@ Ambalaṭṭhikarāhulovādasuttavaṇṇanā niṭṭhitā.
 
 → 「『パパンチャスーダニー』（中部註釈書）における、『教誡ラーフラ経・菴婆羅林』の解説の終わりである。」
 
-## 意訳
+### 意訳
 
 第2 比丘品
 第1 アンバラッティカー・ラーフローヴァーダ経（教誡ラーフラ経・菴婆羅林）の解説
