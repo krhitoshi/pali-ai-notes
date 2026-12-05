@@ -2,6 +2,7 @@
 source: https://www.tipitaka.org/romn/cscd/s0202a.att1.xml
 generated: 2026/03/31
 updated: 2026/09/04
+models: gemini-3.1-pro-preview
 ---
 
 # 4. Mahāmālukyasuttavaṇṇanā

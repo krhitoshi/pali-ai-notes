@@ -2,6 +2,7 @@
 source: https://www.tipitaka.org/romn/cscd/s0202a.att1.xml
 generated: 2026/04/05
 updated: 2026/07/23
+models: gemini-3.1-pro-preview
 ---
 
 # 5. Bhaddālisuttavaṇṇanā
