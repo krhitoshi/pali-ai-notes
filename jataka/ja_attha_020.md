@@ -2,6 +2,8 @@
 source: https://www.tipitaka.org/romn/cscd/s0513a1.att1.xml
 generated: 2026/08/01
 updated: 2026/08/01
+models: Claude Fable 5 High
+context: none
 ---
 
 # [20] 10. Naḷapānajātakavaṇṇanā

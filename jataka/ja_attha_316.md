@@ -2,6 +2,8 @@
 source: https://www.tipitaka.org/romn/cscd/s0513a3.att0.xml
 generated: 2026/08/03
 updated: 2026/11/23
+models: Claude Fable 5 High
+context: none
 ---
 
 # [316] 6. Sasapaṇḍitajātakavaṇṇanā

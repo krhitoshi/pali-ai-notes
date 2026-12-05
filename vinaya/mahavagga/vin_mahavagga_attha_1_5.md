@@ -2,6 +2,8 @@
 source: https://www.tipitaka.org/romn/cscd/vin02a2.att0.xml
 generated: 2026/08/04
 updated: 2026/11/23
+models: Claude Fable 5 High
+context: none
 ---
 
 # Brahmayācanakathā

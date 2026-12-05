@@ -2,6 +2,8 @@
 source: https://www.tipitaka.org/romn/cscd/s0517m.mul0.xml
 generated: 2026/07/29
 updated: 2026/07/29
+models: Claude Fable 5 High
+context: none
 ---
 
 # 3. Ānāpānassatikathā
