@@ -50,10 +50,15 @@
 ## 対訳ファイルのメタ情報
 
 - 対訳 md の先頭には YAML frontmatter を置く (source = 原文 VRI XML の URL,
-  generated = 初回生成日, updated = 最終改訂日)
+  generated = 初回生成日, updated = 最終改訂日, models = 生成に使ったモデル)
+- models は Meta ブロックと同じ effort 付きのラベルで書く (例 `Claude Fable
+  5.1 High`). 一部のチャンクを別のモデルで作り直した対訳では, カンマ区切りで
+  生成日の早い順に並べる. 組み立てのときに assemble_md.rb が書く. models の
+  行がない対訳もある (assemble_md.rb が書くようになる前に生成したもの)
 - 対訳を改訂したら frontmatter の updated を当日の日付に更新する
   (対応する `_history.md` の更新と合わせて行う)
-- build_site.rb が frontmatter をページ冒頭の原文リンクと日付表示に変換する
+- build_site.rb が frontmatter をページ冒頭の原文リンク, 日付, モデルの表示に
+  変換する
 - 分割生成の途中の対訳には `status: incomplete` の行が付く. 全体が揃った
   回の組み立てで assemble_md.rb が外すため, 手で足したり外したりしない.
   サイトではページ冒頭に「未完 (生成途中)」と表示される

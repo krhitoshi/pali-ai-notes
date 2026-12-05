@@ -2,6 +2,7 @@
 source: https://www.tipitaka.org/romn/cscd/s0202t.tik2.xml
 generated: 2026/10/19
 updated: 2026/10/19
+models: Claude Fable 5.1 High
 ---
 
 # 10. Vekhanasasuttavaṇṇanā

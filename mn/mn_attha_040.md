@@ -2,6 +2,7 @@
 source: https://www.tipitaka.org/romn/cscd/s0201a.att4.xml
 generated: 2026/10/10
 updated: 2026/10/10
+models: Claude Fable 5.1 High
 ---
 
 # 10. Cūḷaassapurasuttavaṇṇanā

@@ -523,7 +523,9 @@ TAIYAKU_UNTIL="2. Sabbāsavasuttavaṇṇanā" TAIYAKU_GEN=31- scripts/taiyaku.s
 ## 出力 md の構造
 
 - 先頭に YAML frontmatter (source = 原文 XML の URL, generated = 生成日,
-  updated = 最終改訂日. assemble_md.rb が書き, 改訂時は updated を手動更新).
+  updated = 最終改訂日, models = 生成に使ったモデルのラベル. assemble_md.rb が
+  書き, 改訂時は updated を手動更新). models は Meta ブロックと同じ effort 付きの
+  ラベルで, チャンクによってモデルが違う場合はカンマ区切りで並ぶ.
   分割生成で日をまたいだ場合は generated が最初の回, updated が最後の回の
   日付になる. 全体が揃っていない間は `status: incomplete` の行が付く
 - `# 経題` の下に `## <段落番号>` ごとのセクション. 各セクションは
