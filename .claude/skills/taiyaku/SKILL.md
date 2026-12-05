@@ -485,7 +485,8 @@ TAIYAKU_UNTIL="2. Sabbāsavasuttavaṇṇanā" ruby scripts/extract_chunks.rb \
 手順 2 の規則でその回の分だけチャンク境界を決め, チャンク表と見積もりを
 示して確認を得る. 見積もりは, その回の分だけの chunkspec を `--estimate` に
 渡して出す (前の回までの分は足さない). チャンク番号は前の回の続きから振る. 文脈範囲 (`TAIYAKU_CTX`) は
-1 回目に決め, 全部の回で同じ値を使う.
+1 回目に決め, 全部の回で同じ値を使う (違う値を付けると taiyaku.sh が生成の前に
+abort する).
 
 ユーザが 1 回での生成を選んだ場合も, 段落一覧は `--rows` で数回に分けて
 表示し, チャンク表は全体の分を示す.
@@ -499,7 +500,12 @@ TAIYAKU_UNTIL="2. Sabbāsavasuttavaṇṇanā" ruby scripts/extract_chunks.rb \
   前回までの chunkspec は workdir の run.txt にある. 前回までの部分は
   1 字も変えない (変えると生成前に abort する)
 - workdir, out_md, model, effort, `TAIYAKU_UNTIL`, `TAIYAKU_CTX` は全部の
-  回で同じにする. headings 上書きも前回までの指定に足していく
+  回で同じにする. headings 上書きも前回までの指定に足していく.
+  `TAIYAKU_CTX` だけは taiyaku.sh が照合する. `TAIYAKU_GEN` を付けた回で
+  前回までの値 (run.txt の `TAIYAKU_CTX` の行. 行がなければ md の frontmatter
+  の context) と違うと, 生成の前に abort する. 失敗したチャンクだけを
+  作り直すときも同じ. 値を変えるときは `TAIYAKU_GEN` を付けずに全チャンクを
+  作り直す
 
 ```bash
 # 2 回目 (1 回目が 30 チャンクだった場合)
@@ -526,6 +532,8 @@ TAIYAKU_UNTIL="2. Sabbāsavasuttavaṇṇanā" TAIYAKU_GEN=31- scripts/taiyaku.s
   updated = 最終改訂日, models = 生成に使ったモデルのラベル. assemble_md.rb が
   書き, 改訂時は updated を手動更新). models は Meta ブロックと同じ effort 付きの
   ラベルで, チャンクによってモデルが違う場合はカンマ区切りで並ぶ.
+  context = 実行時の `TAIYAKU_CTX` の値 (`none` / `all` / 整数 N) で, これも
+  assemble_md.rb が書く.
   分割生成で日をまたいだ場合は generated が最初の回, updated が最後の回の
   日付になる. 全体が揃っていない間は `status: incomplete` の行が付く
 - `# 経題` の下に `## <段落番号>` ごとのセクション. 各セクションは

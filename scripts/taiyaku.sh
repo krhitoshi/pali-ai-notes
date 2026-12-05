@@ -49,6 +49,12 @@
 #   TAIYAKU_CTX=all scripts/taiyaku.sh _tmp/s0403m1.mul18.xml "(19) 4. Araññavaggo" \
 #     "1-3,4-5,6-7,8-9,10-11,12-13,14-15,16-17,18-19,20-26" _tmp/work_an_05_181-190 \
 #     an/an_05_181-190.md claude-fable-5-1
+# 指定した値は md の frontmatter の context に書かれる (assemble_md.rb).
+# 1 つの md の中で値が混ざらないよう, 一部のチャンクだけを生成する回
+# (TAIYAKU_GEN) では, 前回までの値と違う指定を生成の前に abort する.
+# 前回までの値は workdir の run.txt の TAIYAKU_CTX の行から取り, 行がなければ
+# md の frontmatter の context から取る. 値を変えるときは TAIYAKU_GEN を
+# 付けずに全チャンクを作り直す
 #
 # 環境変数 TAIYAKU_UNTIL でセクションの終了見出しを指定する.
 #   未指定 : 従来どおり起点見出しの次の見出しで抽出を止める
@@ -265,6 +271,43 @@ in_gen() {
   done
   return 1
 }
+
+# 参照文脈の指定 (詳細はヘッダコメント参照). 値の検査と prompt_NN.txt の
+# 書き出しは extract_chunks.rb が環境変数から行う. ここでは前回までの値との
+# 照合と, assemble_md.rb への受け渡しに使う. extract_chunks.rb と同じく
+# 空は none とみなす
+ctx=$(printf '%s' "${TAIYAKU_CTX:-}" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')
+ctx=${ctx:-none}
+# 一部のチャンクだけを生成する回 (TAIYAKU_GEN) では, 今回生成しないチャンクが
+# 前回までの文脈指定で生成したまま残る. 値が違うと 1 つの md の中で文脈指定が
+# 混ざり, frontmatter の context に 1 つの値を書けなくなるため abort する.
+# 抽出まで進むと prompt_NN.txt と run.txt が今回の指定で書き換わるため,
+# 抽出の前に止める.
+# 前回までの値は workdir の run.txt から取る. TAIYAKU_CTX の行がない run.txt
+# (行を書くようになる前の workdir に後から記録したもの) では, md の
+# frontmatter の context から取る. どちらにもなければ照合できないため,
+# その旨を表示して進む
+if [ -n "$gen_spec" ]; then
+  prev_ctx=""
+  prev_src=""
+  if [ -f "$workdir/run.txt" ]; then
+    prev_ctx=$(sed -n '/^TAIYAKU_CTX: /{s///p;q;}' "$workdir/run.txt")
+    prev_src="$workdir/run.txt"
+  fi
+  if [ -z "$prev_ctx" ] && [ -f "$out_md" ]; then
+    prev_ctx=$(awk 'NR == 1 { if ($0 != "---") exit; next }
+      $0 == "---" { exit }
+      /^context: / { sub(/^context: /, ""); print; exit }' "$out_md")
+    prev_src="$out_md の frontmatter"
+  fi
+  if [ -z "$prev_ctx" ]; then
+    echo "note: 前回までの TAIYAKU_CTX の記録がないため, 文脈指定の照合はしない (run.txt にも md の frontmatter にもない)"
+  elif [ "$prev_ctx" != "$ctx" ]; then
+    echo "TAIYAKU_CTX が前回までの指定と違います. 前回まで: $prev_ctx ($prev_src), 今回: $ctx" >&2
+    echo "TAIYAKU_GEN で一部のチャンクだけを生成する回は, 前回までと同じ値を付けてください. 値を変えるときは TAIYAKU_GEN を付けずに全チャンクを作り直してください" >&2
+    exit 1
+  fi
+fi
 
 # 認証方法. api では PALI_AI_NOTES_CLAUDE_API_KEY を ANTHROPIC_API_KEY として
 # claude -p に渡す
@@ -545,7 +588,7 @@ fi
 # 3. md 組み立て (原文ブロックはチャンクから byte-exact コピー)
 ruby "$repo_root/scripts/assemble_md.rb" "$workdir" "$out_md" "$(date +%Y/%m/%d)" "$label" \
   ${headings:+"$headings"} --source "$src_url" ${struct_args[@]+"${struct_args[@]}"} \
-  ${TAIYAKU_EXCERPT:+--excerpt}
+  --context "$ctx" ${TAIYAKU_EXCERPT:+--excerpt}
 
 # 4. 対訳中のパーリ再掲行を正本と照合
 ruby "$repo_root/scripts/verify_taiyaku.rb" ${struct_args[@]+"${struct_args[@]}"} \

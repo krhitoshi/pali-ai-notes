@@ -2,7 +2,7 @@
 #
 # 使い方:
 #   ruby scripts/assemble_md.rb <workdir> <out_md> <date> <model_label> [headings] \
-#     [--source <url>] [--struct <file>] [--excerpt]
+#     [--source <url>] [--struct <file>] [--context <none|all|N>] [--excerpt]
 #
 # 例:
 #   ruby scripts/assemble_md.rb work sn/sn_54_1_10_fable5.md 2026/07/12 "Claude Fable 5 High"
@@ -33,6 +33,10 @@
 #   別のモデルで作り直した md では複数になり, 生成日の早い順に並べる
 #   (例 "models: Claude Fable 5 High, Claude Fable 5.1 High"). どのチャンクが
 #   どのモデルかは, チャンクごとの Meta ブロックに残る
+# - --context は生成時にチャンクへ付けた参照文脈の範囲 (taiyaku.sh の
+#   TAIYAKU_CTX の値. none / all / 前後の行数 N). frontmatter の context に書く.
+#   省略時は context 行なし. 値は md 全体で 1 つで, 一部のチャンクだけを
+#   違う値で生成することは taiyaku.sh が生成の前に止める
 # - 全体が揃っていない間 (生成結果のないチャンクがあるか, チャンクの連結が
 #   正本 source.txt の全体に届いていない) は frontmatter に
 #   status: incomplete を書く. 全体が揃った組み立てでは書かない
@@ -57,9 +61,15 @@ if (i = args.index("--struct"))
   abort "usage: assemble_md.rb ... --struct <file>" unless struct_path
   struct_blocks = File.read(struct_path, encoding: "UTF-8").split("\n").reject(&:empty?)
 end
+context = nil
+if (i = args.index("--context"))
+  args.delete_at(i)
+  context = args.delete_at(i)
+  abort "usage: assemble_md.rb ... --context <none|all|N>" unless context =~ /\A(none|all|[1-9]\d*)\z/
+end
 excerpt = !args.delete("--excerpt").nil?
 workdir, out_md, date, model_label, headings_spec = args
-abort "usage: assemble_md.rb <workdir> <out_md> <date> <model_label> [headings] [--source <url>] [--struct <file>] [--excerpt]" unless model_label
+abort "usage: assemble_md.rb <workdir> <out_md> <date> <model_label> [headings] [--source <url>] [--struct <file>] [--context <none|all|N>] [--excerpt]" unless model_label
 
 overrides = {}
 if headings_spec
@@ -170,6 +180,7 @@ out << "source: #{source_url}\n" if source_url
 out << "generated: #{dates.min}\n"
 out << "updated: #{dates.max}\n"
 out << "models: #{models.join(', ')}\n"
+out << "context: #{context}\n" if context
 out << "status: incomplete\n" if incomplete
 out << "---\n"
 out << "\n# #{title}\n"

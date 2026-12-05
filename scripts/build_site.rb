@@ -6,8 +6,8 @@
 # - 対象は本体 + 註 (attha) + 復註 (tika) のみ. 派生ファイル (_check, _v1 など) は
 #   ファイル名のホワイトリスト正規表現で除外する
 # - ソース md は変更せず, 変換時にメモリ上で前処理する
-#   - 先頭の frontmatter (source, generated, updated, models) は本文から外し,
-#     ページ冒頭に原文リンク, 日付, モデルの行として表示する.
+#   - 先頭の frontmatter (source, generated, updated, models, context) は
+#     本文から外し, ページ冒頭に原文リンク, 日付, モデル, 文脈の行として表示する.
 #     分割生成の途中の対訳 (status: incomplete) には「未完」を添える
 #   - Meta ブロックの除去
 #   - 二重番号行 (例 "3. 107. Evaṃ...") の内側番号のピリオドをエスケープして
@@ -328,6 +328,19 @@ def front_matter_html(meta)
   parts << "未完 (生成途中)" if meta["status"] == "incomplete"
   # 対訳では assemble_md.rb が書く生成モデル, 調査ノートでは作成にかかわったモデル
   parts << "モデル: #{CGI.escapeHTML(meta['models'])}" if meta["models"]
+  # 対訳だけが持つ項目. 生成時にチャンクへ付けた参照文脈の範囲 (taiyaku.sh の
+  # TAIYAKU_CTX の値を assemble_md.rb が書く). 数値は前後に付けた行数で,
+  # 行は段落一覧の行 (XML の p 要素) を指す. VRI の番号段落の数ではないため
+  # 「段落」とは表示せず, 単位を付けずに数だけを出す
+  if (ctx = meta["context"])
+    label = case ctx
+            when "none" then "なし"
+            when "all" then "全体"
+            when /\A\d+\z/ then "前後 #{ctx}"
+            else ctx
+            end
+    parts << "文脈: #{CGI.escapeHTML(label)}"
+  end
   # 調査ノートだけが持つ項目
   parts << "レビュー: #{CGI.escapeHTML(meta['reviewed'])}" if meta["reviewed"]
   return "" if parts.empty?
