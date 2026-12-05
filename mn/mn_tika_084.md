@@ -2,6 +2,7 @@
 source: https://www.tipitaka.org/romn/cscd/s0202t.tik3.xml
 generated: 2026/11/17
 updated: 2026/11/17
+models: Claude Fable 5.2 High
 ---
 
 # 4. Madhurasuttavaṇṇanā

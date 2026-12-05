@@ -2,6 +2,7 @@
 source: https://www.tipitaka.org/romn/cscd/s0201a.att1.xml
 generated: 2026/11/10
 updated: 2026/11/23
+models: Claude Fable 5.2 High
 ---
 
 # 1. Mūlapariyāyasuttavaṇṇanā

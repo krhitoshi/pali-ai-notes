@@ -28,6 +28,11 @@
 #   それを使い, なければ引数の <date> <model_label> を使う. 日をまたいで
 #   分割生成した場合もチャンクごとの生成日が残る. frontmatter の generated は
 #   組み立てたチャンクの最も早い日付, updated は最も遅い日付になる
+# - frontmatter の models には, 組み立てたチャンクのモデルラベルを重複なく
+#   カンマ区切りで 1 行に書く (例 "models: Claude Fable 5.1 High"). チャンクを
+#   別のモデルで作り直した md では複数になり, 生成日の早い順に並べる
+#   (例 "models: Claude Fable 5 High, Claude Fable 5.1 High"). どのチャンクが
+#   どのモデルかは, チャンクごとの Meta ブロックに残る
 # - 全体が揃っていない間 (生成結果のないチャンクがあるか, チャンクの連結が
 #   正本 source.txt の全体に届いていない) は frontmatter に
 #   status: incomplete を書く. 全体が揃った組み立てでは書かない
@@ -152,11 +157,19 @@ incomplete = !missing.empty? || !covers_source
 # 先頭にファイル単位のメタ情報 (frontmatter) を置く. updated は改訂時に手動更新する.
 # 分割生成で日をまたいだ場合は generated が最初の生成日, updated が最後の
 # 生成日になる (日付は YYYY/MM/DD のため文字列の大小で比べられる)
-dates = metas.each_with_index.select { |_, i| File.exist?(gen_paths[i]) }.map { |m, _| m[0] }
+assembled_metas = metas.each_with_index.select { |_, i| File.exist?(gen_paths[i]) }.map(&:first)
+dates = assembled_metas.map { |m| m[0] }
+# 組み立てたチャンクのモデルラベルを重複なく並べる. 複数ある場合 (一部の
+# チャンクを別のモデルで作り直した md) は, そのラベルの最も早い生成日の順.
+# 同じ日付どうしはチャンクの順 (sort_by は安定でないため添字を添える)
+models = assembled_metas.each_with_index.group_by { |m, _| m[1] }
+                        .map { |label, ms| [ms.map { |m, _| m[0] }.min, ms.map(&:last).min, label] }
+                        .sort.map(&:last)
 out = +"---\n"
 out << "source: #{source_url}\n" if source_url
 out << "generated: #{dates.min}\n"
 out << "updated: #{dates.max}\n"
+out << "models: #{models.join(', ')}\n"
 out << "status: incomplete\n" if incomplete
 out << "---\n"
 out << "\n# #{title}\n"
