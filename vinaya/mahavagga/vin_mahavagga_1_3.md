@@ -2,6 +2,8 @@
 source: https://www.tipitaka.org/romn/cscd/vin02m2.mul0.xml
 generated: 2026/08/04
 updated: 2026/08/04
+models: Claude Fable 5 High
+context: none
 ---
 
 # 3. Mucalindakathā

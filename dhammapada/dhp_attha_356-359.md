@@ -2,6 +2,8 @@
 source: https://www.tipitaka.org/romn/cscd/s0502a.att24.xml
 generated: 2026/07/26
 updated: 2026/07/26
+models: Claude Fable 5 High
+context: none
 ---
 
 # 12. Aṅkuravatthu
