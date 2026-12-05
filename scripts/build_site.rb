@@ -15,7 +15,9 @@
 # - 出力は public/ にソースと同じ階層でミラーし, リンクはすべて相対パス
 #   (vinaya/mahavagga のような 2 階層のセクションもある)
 # - notes/ の調査ノートは対訳とは別扱いで, 全ファイルを対象にし,
-#   ノート間の相対 .md リンクを .html に張り替える
+#   ノート間の相対 .md リンクを .html に張り替える.
+#   見出しに id を付け, H2 / H3 の目次を置く. 広い画面では本文の左に固定し,
+#   狭い画面では H1 の直後に折りたたんで置く
 # - 全ページの先頭に共通ヘッダ (サイト名, 対訳, 調査ノート, 用例集) を置く.
 #   対訳のセクション一覧はルート直下の taiyaku.html で, トップページの「対訳」と同じ内容
 # - 用例集 yorei/yorei.yaml はルート直下の yorei.html 1 ページにする.
@@ -144,6 +146,43 @@ CSS = <<~CSS
     background: #f4f1ea;
   }
   ul.page-list { list-style: none; padding-left: 0; }
+  /* 調査ノートの目次. 狭い画面では H1 の直後に折りたたんで置く */
+  nav.toc {
+    font-size: 0.9rem;
+    background: #f4f1ea;
+    padding: 0.5rem 1rem;
+    margin: 1rem 0 1.5rem;
+    border-radius: 4px;
+  }
+  nav.toc summary { font-weight: bold; cursor: pointer; }
+  nav.toc details[open] summary { margin-bottom: 0.2rem; }
+  nav.toc ul { list-style: none; padding-left: 0; margin: 0; }
+  nav.toc ul ul { padding-left: 1.2rem; }
+  nav.toc li { margin: 0.1rem 0; }
+  nav.toc a { text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  /* 本文 (46rem) の左に目次を置く余白がある広い画面では, 左に固定して
+     スクロールしても出たままにする. 開閉はさせない (TOC_SCRIPT が常に開く).
+     float と負の margin で本文の左の余白へ出し, sticky にする. 最初は
+     H1 の直後 (タイトルの下) の高さにあり, スクロールすると画面の上端に留まる */
+  @media (min-width: 76rem) {
+    nav.toc {
+      --toc-width: min(18rem, calc((100vw - 46rem) / 2 - 2.5rem));
+      position: sticky;
+      top: 1rem;
+      float: left;
+      width: var(--toc-width);
+      margin: 0 0 0 calc(-1 * (var(--toc-width) + 1.5rem));
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+      box-sizing: border-box;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    nav.toc summary { list-style: none; pointer-events: none; cursor: default; }
+    nav.toc summary::-webkit-details-marker { display: none; }
+    nav.toc li { margin: 0.25rem 0; }
+  }
   /* 調査ノート一覧の作成日 */
   ul.note-list li { margin: 0.4rem 0; }
   ul.note-list span.note-date { color: #666; font-variant-numeric: tabular-nums; }
@@ -296,8 +335,63 @@ end
 
 # Commonmarker は既定で改行を <br> にする (hardbreaks). 対訳はこの挙動に合わせて
 # 書かれているが, 調査ノートは 1 段落を 1 行で書く通常の markdown なので false で呼ぶ
-def to_html(md, hardbreaks: true)
-  Commonmarker.to_html(md, options: { extension: { autolink: true }, render: { hardbreaks: hardbreaks } })
+# header_ids を有効にしたとき Commonmarker が見出しの末尾に足す空のリンク.
+# GitHub で見出しにマウスを載せるとリンクの印が出る仕組みのためのもので,
+# このサイトでは画面に何も出ない. 一方でキーボードの Tab で見えない場所に
+# フォーカスが止まり, スクリーンリーダーでは「Link to heading」と読まれるので外す
+HEADING_ANCHOR_RE = %r{<a [^>]*class="anchor"></a>}
+
+# header_ids を真にすると見出しに GitHub と同じ規則の id を付ける (目次のリンク先になる)
+def to_html(md, hardbreaks: true, header_ids: false)
+  extension = { autolink: true }
+  extension[:header_ids] = "" if header_ids
+  html = Commonmarker.to_html(md, options: { extension: extension, render: { hardbreaks: hardbreaks } })
+  header_ids ? html.gsub(HEADING_ANCHOR_RE, "") : html
+end
+
+# header_ids 付きで出力した H2 / H3
+TOC_HEADING_RE = %r{<h([23]) id="([^"]+)">(.*?)</h\1>}m
+
+# 広い画面 (CSS の @media と同じ幅) では目次の details を開いたままにする
+TOC_SCRIPT = <<~HTML.chomp
+  <script>
+    (function () {
+      var details = document.querySelector("nav.toc details");
+      var wide = window.matchMedia("(min-width: 76rem)");
+      function sync() { if (wide.matches) details.open = true; }
+      sync();
+      wide.addEventListener("change", sync);
+    })();
+  </script>
+HTML
+
+# 調査ノートの H1 の直後に, H2 とその下の H3 を入れ子にした目次を差し込む
+# 狭い画面では折りたたんでおき, 冒頭の答えを押し下げないようにする.
+# 広い画面では CSS で本文の左に固定する.
+# H2 が 1 つ以下のノートには付けない
+def insert_toc(html)
+  headings = html.scan(TOC_HEADING_RE)
+  return html if headings.count { |level, _id, _inner| level == "2" } < 2
+
+  entries = []
+  headings.each do |level, id, inner|
+    # 見出しの中のリンクは目次のリンクと入れ子になるので外す
+    link = %(<a href="##{id}">#{inner.strip.gsub(%r{</?a\b[^>]*>}, "")}</a>)
+    if level == "2" || entries.empty?
+      entries << [link, []]
+    else
+      entries.last[1] << link
+    end
+  end
+  items = entries.map do |link, children|
+    sub = children.empty? ? "" : "<ul>#{children.map { |c| "<li>#{c}</li>" }.join}</ul>"
+    "<li>#{link}#{sub}</li>"
+  end
+  toc = %(<nav class="toc">\n<details>\n<summary>目次</summary>\n<ul>\n#{items.join("\n")}\n</ul>\n</details>\n</nav>\n#{TOC_SCRIPT}\n)
+  # H1 のないノートは本文の先頭に置く
+  return toc + html unless html.include?("</h1>")
+
+  html.sub("</h1>\n", "</h1>\n#{toc}")
 end
 
 # 同じディレクトリ内の相対 .md リンク (例 "](foo.md)" "](foo.md#sec)") を .html に張り替える
@@ -379,6 +473,13 @@ def nav_html(items)
   %(<nav class="site-nav">#{links.join('<span class="sep">|</span>')}</nav>)
 end
 
+# 対訳は改行を <br> にする. 調査ノートは通常の markdown として変換し目次を付ける
+def body_html(md, notes:)
+  return to_html(md) unless notes
+
+  insert_toc(to_html(md, hardbreaks: false, header_ids: true))
+end
+
 def write_page(page, section, pages)
   # 前後は同じ種別の中で番号順に張る
   same_kind = pages.select { |p| p.kind == page.kind }
@@ -409,7 +510,7 @@ def write_page(page, section, pages)
     root: root_rel(section),
     current: section_kind(section),
     nav: nav_html(items),
-    body: front_matter_html(meta) + to_html(md, hardbreaks: !section[:notes])
+    body: front_matter_html(meta) + body_html(md, notes: section[:notes])
   )
   File.write(File.join(OUT_DIR, page.dir, page.html_name), html)
 end
