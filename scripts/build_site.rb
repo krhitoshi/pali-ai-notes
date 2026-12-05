@@ -15,8 +15,9 @@
 # - 出力は public/ にソースと同じ階層でミラーし, リンクはすべて相対パス
 #   (vinaya/mahavagga のような 2 階層のセクションもある)
 # - notes/ の調査ノートは対訳とは別扱いで, 全ファイルを対象にし,
-#   ノート間の相対 .md リンクを .html に張り替える.
-#   見出しに id を付け, H2 / H3 の目次を置く. 広い画面では本文の左に固定し,
+#   ノート間の相対 .md リンクを .html に張り替える
+# - 対訳と調査ノートのページには, 見出しに id を付けて目次を置く. 調査ノートは
+#   H2 / H3 の目次, 対訳は VRI 段落番号の目次. 広い画面では本文の左に固定し,
 #   狭い画面では H1 の直後に折りたたんで置く
 # - 全ページの先頭に共通ヘッダ (サイト名, 対訳, 調査ノート, 用例集) を置く.
 #   対訳のセクション一覧はルート直下の taiyaku.html で, トップページの「対訳」と同じ内容
@@ -146,7 +147,7 @@ CSS = <<~CSS
     background: #f4f1ea;
   }
   ul.page-list { list-style: none; padding-left: 0; }
-  /* 調査ノートの目次. 狭い画面では H1 の直後に折りたたんで置く */
+  /* 対訳と調査ノートの目次. 狭い画面では H1 の直後に折りたたんで置く */
   nav.toc {
     font-size: 0.9rem;
     background: #f4f1ea;
@@ -161,6 +162,10 @@ CSS = <<~CSS
   nav.toc li { margin: 0.1rem 0; }
   nav.toc a { text-decoration: none; }
   nav.toc a:hover { text-decoration: underline; }
+  /* 対訳の目次. VRI 段落番号を横に並べ, 品や経の名前をその前に置く */
+  nav.toc p.toc-group { margin: 0.4rem 0 0.1rem; color: #555; }
+  nav.toc ul.toc-paras { display: flex; flex-wrap: wrap; gap: 0 0.8rem; }
+  nav.toc ul.toc-paras li { margin: 0; font-variant-numeric: tabular-nums; }
   /* 本文 (46rem) の左に目次を置く余白がある広い画面では, 左に固定して
      スクロールしても出たままにする. 開閉はさせない (TOC_SCRIPT が常に開く).
      float と負の margin で本文の左の余白へ出し, sticky にする. 最初は
@@ -333,23 +338,22 @@ def preprocess(md)
   result.join
 end
 
-# Commonmarker は既定で改行を <br> にする (hardbreaks). 対訳はこの挙動に合わせて
-# 書かれているが, 調査ノートは 1 段落を 1 行で書く通常の markdown なので false で呼ぶ
-# header_ids を有効にしたとき Commonmarker が見出しの末尾に足す空のリンク.
+# header_ids (Commonmarker 2.x では既定で有効) が見出しの末尾に足す空のリンク.
 # GitHub で見出しにマウスを載せるとリンクの印が出る仕組みのためのもので,
 # このサイトでは画面に何も出ない. 一方でキーボードの Tab で見えない場所に
 # フォーカスが止まり, スクリーンリーダーでは「Link to heading」と読まれるので外す
 HEADING_ANCHOR_RE = %r{<a [^>]*class="anchor"></a>}
 
-# header_ids を真にすると見出しに GitHub と同じ規則の id を付ける (目次のリンク先になる)
-def to_html(md, hardbreaks: true, header_ids: false)
-  extension = { autolink: true }
-  extension[:header_ids] = "" if header_ids
-  html = Commonmarker.to_html(md, options: { extension: extension, render: { hardbreaks: hardbreaks } })
-  header_ids ? html.gsub(HEADING_ANCHOR_RE, "") : html
+# Commonmarker は既定で改行を <br> にする (hardbreaks). 対訳はこの挙動に合わせて
+# 書かれているが, 調査ノートは 1 段落を 1 行で書く通常の markdown なので false で呼ぶ
+# 見出しには既定の header_ids で GitHub と同じ規則の id が付く (目次のリンク先になる).
+# id は残し, 末尾の空のリンクだけを外す
+def to_html(md, hardbreaks: true)
+  html = Commonmarker.to_html(md, options: { extension: { autolink: true }, render: { hardbreaks: hardbreaks } })
+  html.gsub(HEADING_ANCHOR_RE, "")
 end
 
-# header_ids 付きで出力した H2 / H3
+# id 付きで出力した調査ノートの H2 / H3
 TOC_HEADING_RE = %r{<h([23]) id="([^"]+)">(.*?)</h\1>}m
 
 # 広い画面 (CSS の @media と同じ幅) では目次の details を開いたままにする
@@ -365,13 +369,11 @@ TOC_SCRIPT = <<~HTML.chomp
   </script>
 HTML
 
-# 調査ノートの H1 の直後に, H2 とその下の H3 を入れ子にした目次を差し込む
-# 狭い画面では折りたたんでおき, 冒頭の答えを押し下げないようにする.
-# 広い画面では CSS で本文の左に固定する.
-# H2 が 1 つ以下のノートには付けない
-def insert_toc(html)
+# 調査ノートの目次の中身. H2 とその下の H3 を入れ子にする
+# H2 が 1 つ以下のノートには付けない (nil を返す)
+def notes_toc_list(html)
   headings = html.scan(TOC_HEADING_RE)
-  return html if headings.count { |level, _id, _inner| level == "2" } < 2
+  return nil if headings.count { |level, _id, _inner| level == "2" } < 2
 
   entries = []
   headings.each do |level, id, inner|
@@ -387,8 +389,57 @@ def insert_toc(html)
     sub = children.empty? ? "" : "<ul>#{children.map { |c| "<li>#{c}</li>" }.join}</ul>"
     "<li>#{link}#{sub}</li>"
   end
-  toc = %(<nav class="toc">\n<details>\n<summary>目次</summary>\n<ul>\n#{items.join("\n")}\n</ul>\n</details>\n</nav>\n#{TOC_SCRIPT}\n)
-  # H1 のないノートは本文の先頭に置く
+  "<ul>\n#{items.join("\n")}\n</ul>"
+end
+
+# id 付きで出力した対訳の H1 / H2
+TAIYAKU_TOC_HEADING_RE = %r{<h([12]) id="([^"]+)">(.*?)</h\1>}m
+
+# VRI 段落番号の見出し. 長い段落を分けた "234 (1)" "234 (2)" も同じ段落とみなす
+# 段落番号は H2 のファイルが多いが, 古い形式 (mn_061 など) では H1 にある
+PARAGRAPH_HEADING_RE = /\A(\d+)(?: \(\d+\))?\z/
+
+# 対訳の目次の中身. VRI 段落番号を横に並べ, 段落番号でない H1 (品, 経, 論の
+# 章などの名前) があればその前に見出しとして置く. 分けた段落は最初の部分だけを
+# 載せる. 先頭の H1 はページのタイトルなので載せない.
+# ### 対訳 などの段落の中の見出しは載せない. 段落が 1 つ以下なら付けない (nil を返す)
+def taiyaku_toc_list(html)
+  groups = []
+  seen = {}
+  first_h1 = true
+  html.scan(TAIYAKU_TOC_HEADING_RE).each do |level, id, inner|
+    text = CGI.unescapeHTML(inner.gsub(/<[^>]*>/, "")).strip
+    if (m = text.match(PARAGRAPH_HEADING_RE))
+      groups << [nil, []] if groups.empty?
+      next if seen[m[1]]
+
+      seen[m[1]] = true
+      groups.last[1] << %(<li><a href="##{id}">#{m[1]}</a></li>)
+    elsif level == "1"
+      groups << [first_h1 ? nil : inner.strip.gsub(%r{</?a\b[^>]*>}, ""), []]
+      first_h1 = false
+    end
+  end
+  return nil if seen.size < 2
+
+  groups.filter_map do |label, items|
+    next if label.nil? && items.empty?
+
+    parts = []
+    parts << %(<p class="toc-group">#{label}</p>) if label
+    parts << %(<ul class="toc-paras">#{items.join}</ul>) unless items.empty?
+    parts.join("\n")
+  end.join("\n")
+end
+
+# H1 の直後に目次を差し込む. list は目次の中身で, nil なら何もしない
+# 狭い画面では折りたたんでおき, 冒頭 (ノートの答え, 対訳の最初の段落) を
+# 押し下げないようにする. 広い画面では CSS で本文の左に固定する
+def insert_toc(html, list)
+  return html unless list
+
+  toc = %(<nav class="toc">\n<details>\n<summary>目次</summary>\n#{list}\n</details>\n</nav>\n#{TOC_SCRIPT}\n)
+  # H1 のないページは本文の先頭に置く
   return toc + html unless html.include?("</h1>")
 
   html.sub("</h1>\n", "</h1>\n#{toc}")
@@ -473,11 +524,16 @@ def nav_html(items)
   %(<nav class="site-nav">#{links.join('<span class="sep">|</span>')}</nav>)
 end
 
-# 対訳は改行を <br> にする. 調査ノートは通常の markdown として変換し目次を付ける
+# 対訳は改行を <br> にする. 調査ノートは通常の markdown として変換する
+# どちらも見出しに id を付けて目次を付ける
 def body_html(md, notes:)
-  return to_html(md) unless notes
-
-  insert_toc(to_html(md, hardbreaks: false, header_ids: true))
+  if notes
+    html = to_html(md, hardbreaks: false)
+    insert_toc(html, notes_toc_list(html))
+  else
+    html = to_html(md)
+    insert_toc(html, taiyaku_toc_list(html))
+  end
 end
 
 def write_page(page, section, pages)
