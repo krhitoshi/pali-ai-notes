@@ -53,9 +53,11 @@
   generated = 初回生成日, updated = 最終改訂日, models = 生成に使ったモデル,
   context = 生成時にチャンクへ付けた参照文脈の範囲)
 - models は Meta ブロックと同じ effort 付きのラベルで書く (例 `Claude Fable
-  5.1 High`). 一部のチャンクを別のモデルで作り直した対訳では, カンマ区切りで
-  生成日の早い順に並べる. 組み立てのときに assemble_md.rb が書く. models の
-  行がない対訳もある (assemble_md.rb が書くようになる前に生成したもの)
+  5.1 High`). Gemini で生成した対訳では, Meta ブロックにあるモデル ID を
+  そのまま書く (例 `gemini-3.1-pro-preview`). 一部のチャンクを別のモデルで
+  作り直した対訳では, カンマ区切りで生成日の早い順に並べる. 組み立ての
+  ときに assemble_md.rb が書く. models の行がない対訳もある (assemble_md.rb
+  が書くようになる前に生成したもの)
 - context は taiyaku.sh の `TAIYAKU_CTX` の値で, `none` (文脈なし), `all`
   (セクション全体), 整数 N (前後 N 行. 行は段落一覧の行) のどれか. md 全体で
   1 つの値になる. 組み立てのときに assemble_md.rb が書く. context の行が
