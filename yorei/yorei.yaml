@@ -221,6 +221,26 @@
   added: "2026/12/01"
   model: "Claude Fable 5.2"
 
+- ref: "MN 82 (VRI §306)"
+  text: "Saṃvijjante kho, bho raṭṭhapāla, imasmiṃ rājakule hatthikāyāpi assakāyāpi rathakāyāpi pattikāyāpi"
+  ja: "ラッタパーラ殿よ, この王家には象の部隊も馬の部隊も戦車の部隊も歩兵の部隊もあります"
+  words: ["saṃvijjati", "kāya"]
+  note: "saṃvijjante は saṃvijjati の現在 3 人称複数 (中動態の語尾 -ante). hatthikāyāpi などは -kāyā + api で複数主格, kāya は「集まり, 隊」"
+  file: "s0202m.mul3"
+  para: 306
+  added: "2026/12/06"
+  model: "Claude Fable 5.2"
+
+- ref: "MN 82 (VRI §306)"
+  text: "Tatthaddasaṃ mahantaṃ janapadaṃ iddhañceva phītañca bahujanaṃ ākiṇṇamanussaṃ."
+  ja: "そこで私は, 栄えて豊かで, 人が多く, 人々で満ちた大きな国を見ました"
+  words: ["iddha", "phīta", "ākiṇṇamanussa"]
+  note: "Tatthaddasaṃ は tattha + addasaṃ (1 人称単数アオリスト, 「私は見た」). iddhaṃ, phītaṃ, bahujanaṃ, ākiṇṇamanussaṃ はどれも janapadaṃ にかかる対格"
+  file: "s0202m.mul3"
+  para: 306
+  added: "2026/12/06"
+  model: "Claude Fable 5.2"
+
 - ref: "AN 5.181 (VRI §181)"
   text: "gavā khīraṃ, khīramhā dadhi, dadhimhā navanītaṃ, navanītamhā sappi, sappimhā sappimaṇḍo, sappimaṇḍo tattha aggamakkhāyati;"
   ja: "(たとえば) 牛から乳が, 乳から凝乳 (酪) が, 凝乳からバター (生酥) が, バターからギー (熟酥) が, ギーからギーの精髄 (醍醐) が (できるが), それらの中ではギーの精髄が最上と言われる (ように)"
