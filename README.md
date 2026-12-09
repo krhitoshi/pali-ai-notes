@@ -32,5 +32,6 @@ Chattha Sangayana Tipitaka を使用しています.
 - dhammapada 小部経典 ダンマパダ (Khuddaka-nikāya, Dhammapada)
 - jataka 小部経典 ジャータカの註釈書 (Khuddaka-nikāya, Jātaka-aṭṭhakathā)
 - patisambhidamagga 小部経典 無礙解道 (Khuddaka-nikāya, Paṭisambhidāmagga)
+- theragatha 小部経典 長老偈の註釈書 (Khuddaka-nikāya, Theragāthā-aṭṭhakathā)
 - visuddhimagga 清浄道論 (Visuddhimagga)
 - notes 調査ノート (語義・文法・文献などの調べもの)

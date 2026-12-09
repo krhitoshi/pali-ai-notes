@@ -56,6 +56,7 @@ SECTIONS = [
   { dir: "dhammapada", name: "ダンマパダ (Dhammapada)", prefix: "dhp" },
   { dir: "jataka", name: "ジャータカ (Jātaka)", prefix: "ja" },
   { dir: "patisambhidamagga", name: "無礙解道 (Paṭisambhidāmagga)", prefix: "patis" },
+  { dir: "theragatha", name: "長老偈 (Theragāthā)", prefix: "th" },
   { dir: "visuddhimagga", name: "清浄道論 (Visuddhimagga)", prefix: "vism" },
   { dir: "notes", name: "調査ノート", notes: true },
 ].freeze
