@@ -253,7 +253,13 @@ abort "no bodytext paragraphs found" if paras.empty?
 
 # タグ処理: LLM を通さず決定論的に平文へ変換する
 # - 段落番号 <hi rend="paranum">986</hi><hi rend="dot">.</hi> -> "986."
-#   (直後に空白がなければ 1 個補う. 既存の手動対訳の表記に合わせる)
+#   (直後に空白がなければ 1 個補う. 既存の手動対訳の表記に合わせる).
+#   "." が dot 要素でなく平文のもの (<hi rend="paranum">1</hi>. の形.
+#   s0517m.mul0.xml に 73 件) も同じく "1." にする. "." のないもの
+#   (<p n="01"><hi rend="paranum">01</hi><hi rend="bold">Bahinagare</hi>ti の形.
+#   MN 12 註の §146 の 1 件だけ. 手元の XML 425 件で確認. 2026/12/11) は
+#   段落番号として扱わず, タグごと外して警告を出す (外さないとタグが
+#   source.txt と md に残る)
 # - 太字 <hi rend="bold">X</hi> -> "X". 註釈書の語句引用の強調は平文化する
 #   (既存の手動対訳 patis_attha_1_03.md, vism_08.md が太字マーカーを使わない
 #   表記のため)
@@ -269,6 +275,11 @@ def to_plain(p)
   s.gsub!(%r{<pb [^>]*/>}, "")
   s.gsub!(%r{<note>([^<]*)</note>}, '[\1]')
   s.gsub!(%r{<hi rend="paranum">([^<]*)</hi><hi rend="dot">\.</hi>}, '\1.')
+  s.gsub!(%r{<hi rend="paranum">([^<]*)</hi>\.}, '\1.')
+  s.gsub!(%r{<hi rend="paranum">([^<]*)</hi>}) do
+    warn "paranum の後に . がないため段落番号として扱わずに外した: #{$1}"
+    ""
+  end
   s.gsub!(%r{<hi rend="bold">([^<]*)</hi>}, '\1')
   s.gsub!(/ {2,}/, " ")
   s.strip!
