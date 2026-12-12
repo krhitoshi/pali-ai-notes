@@ -240,16 +240,19 @@ CSS = <<~CSS
   /* 本文 (46rem) の左に目次を置く余白がある広い画面では, 左に固定して
      スクロールしても出たままにする. 開閉はさせない (TOC_SCRIPT が常に開く).
      float と負の margin で本文の左の余白へ出し, sticky にする. 最初は
-     H1 の直後 (タイトルの下) の高さにあり, スクロールすると画面の上端に留まる */
+     H1 の直後 (タイトルの下) の高さにあり, スクロールすると画面の上に留まる.
+     留める位置は, 上に留めたヘッダとナビと対訳のタイトルの H1 (--sticky-top) の
+     下端から, H1 の下の余白 (0.94rem) だけ下. ページの先頭での H1 との並びと
+     同じにして, H1 が留まったあとに目次だけが動かないようにする */
   @media (min-width: 76rem) {
     nav.toc {
       --toc-width: min(18rem, calc((100vw - 46rem) / 2 - 2.5rem));
       position: sticky;
-      top: calc(var(--site-top, 0px) + 1rem);
+      top: calc(var(--sticky-top, 0px) + 0.94rem);
       float: left;
       width: var(--toc-width);
       margin: 0 0 0 calc(-1 * (var(--toc-width) + 1.5rem));
-      max-height: calc(100vh - var(--site-top, 0px) - 2rem);
+      max-height: calc(100vh - var(--sticky-top, 0px) - 1.94rem);
       overflow-y: auto;
       box-sizing: border-box;
       font-size: 0.85rem;
@@ -310,7 +313,7 @@ CSS = <<~CSS
     div.gloss-side {
       --toc-width: min(18rem, calc((100vw - 46rem) / 2 - 2.5rem));
       position: sticky;
-      top: calc(var(--site-top, 0px) + 1rem);
+      top: calc(var(--sticky-top, 0px) + 0.94rem);
       float: left;
       width: var(--toc-width);
       margin: 0 0 0 calc(-1 * (var(--toc-width) + 1.5rem));
