@@ -1,7 +1,7 @@
 ---
 source: https://www.tipitaka.org/romn/cscd/s0202a.att1.xml
 generated: 2026/05/08
-updated: 2026/07/23
+updated: 2026/12/12
 models: gemini-3.1-pro-preview
 ---
 
@@ -308,7 +308,11 @@ Nānūpakhajjāti na anupakhajja na anupavisitvā. Tattha yo dvīsu mahātheresu
 
 →「『浮ついており、軽薄である』とは、浮ついた性質であるとともに、『衣の装飾、鉢の装飾、坐臥具の装飾、あるいはこの腐敗する身体への愛着と装飾』というように説かれた、幼い子供のような軽薄さを伴っている、という意味である。」
 
-## 173 (3, 4)
+## 173 (3)
+
+- なし
+
+## 173 (4)
 
 - なし
 
