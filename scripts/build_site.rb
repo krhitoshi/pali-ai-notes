@@ -23,6 +23,10 @@
 #   H2 / H3 の目次, 対訳は VRI 段落番号の目次 (段落が 1 つだけで分割してある
 #   ページでは分割の部分の目次). 広い画面では本文の左に固定し,
 #   狭い画面では H1 の直後に折りたたんで置く
+# - 対訳のページでは, 語釈行 (`*` で始まる行のリスト) を文ごとに折りたためるように
+#   <details> で包み, ページ全体をまとめて開閉するボタンを置く. 既定は開いた状態で,
+#   ボタンで切り替えた状態はブラウザに保存し, ほかの対訳ページでも同じ状態で開く.
+#   ボタンは広い画面では左の目次のすぐ下, 狭い画面では右下に固定する
 # - 全ページの先頭に共通ヘッダ (サイト名, 対訳, 調査ノート, 用例集) を置く.
 #   対訳のセクション一覧はルート直下の taiyaku.html で, トップページの「対訳」と同じ内容
 # - 用例集 yorei/yorei.yaml はルート直下の yorei.html 1 ページにする.
@@ -218,6 +222,68 @@ CSS = <<~CSS
     nav.toc summary { list-style: none; pointer-events: none; cursor: default; }
     nav.toc summary::-webkit-details-marker { display: none; }
     nav.toc li { margin: 0.25rem 0; }
+  }
+  /* 対訳の語釈行の折りたたみ. fold_gloss が語釈行のリストを details.gloss で包む.
+     開いた状態 (既定) では summary を出さず, 包む前と同じ見た目にする.
+     たたんだ状態 (html.fold-gloss) では文ごとに小さな「語釈」の印を出し,
+     1 文ずつ開けるようにする */
+  details.gloss > summary { display: none; font-size: 0.8rem; color: #777; cursor: pointer; }
+  html.fold-gloss details.gloss > summary { display: list-item; }
+  details.gloss > ul { margin-top: 0.3rem; }
+  /* たたんだ状態で開いたページでは, GLOSS_SCRIPT が details を閉じるまでの間も
+     語釈行を出さない (一瞬見えたり, アンカーの位置がずれたりするのを防ぐ) */
+  html.fold-gloss:not(.gloss-ready) details.gloss > ul { display: none; }
+  /* 語釈行をまとめて開閉するボタン. 狭い画面では右下に固定する */
+  button.gloss-toggle {
+    position: fixed;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    background: #f4f1ea;
+    color: #222;
+    border: 1px solid #8a7b5c;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  /* ボタンの先頭の三角. 文ごとの「語釈」の印と同じ向きにそろえる (開いている
+     ときは下向き, たたんでいるときは右向き). 右向きの三角は絵文字の字形で
+     描かれないように, 異体字セレクタ (FE0E) を付ける */
+  button.gloss-toggle::before { content: "\\25BC"; font-size: 0.7em; margin-right: 0.45em; }
+  html.fold-gloss button.gloss-toggle::before { content: "\\25B6\\FE0E"; }
+  /* 広い画面ではボタンを左の目次のすぐ下に置き, 目次と一緒に画面に留める.
+     目次の枠 (背景と余白) は nav から details に移し, 目次が長いときは目次の
+     中だけをスクロールさせて, ボタンが常に見えるようにする.
+     目次のないページでは, ボタンだけを入れた div.gloss-side を同じ位置に置く */
+  @media (min-width: 76rem) {
+    nav.toc.toc-with-button {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      background: none;
+      padding: 0;
+    }
+    nav.toc.toc-with-button details {
+      background: #f4f1ea;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    div.gloss-side {
+      --toc-width: min(18rem, calc((100vw - 46rem) / 2 - 2.5rem));
+      position: sticky;
+      top: 1rem;
+      float: left;
+      width: var(--toc-width);
+      margin: 0 0 0 calc(-1 * (var(--toc-width) + 1.5rem));
+    }
+    button.gloss-toggle { position: static; align-self: flex-start; margin-top: 0.6rem; font-size: 0.8rem; }
+    div.gloss-side button.gloss-toggle { margin-top: 0; }
+  }
+  @media print {
+    button.gloss-toggle { display: none; }
   }
   /* 調査ノート一覧の作成日 */
   ul.note-list li { margin: 0.4rem 0; }
@@ -438,6 +504,105 @@ def wide_list_markers(html)
   end
 end
 
+# 語釈行を包む details の開始タグ. 既定で開いておき, JavaScript が無効でも
+# 包む前と同じように読めるようにする
+GLOSS_OPEN = %(<details class="gloss" open>\n<summary>語釈</summary>\n)
+
+# 見出しにこの語がある節の箇条書きは語釈行ではない (意訳の中の箇条書き,
+# 出典や凡例の一覧) ので包まない
+NON_GLOSS_HEADING_RE = /意訳|出典|凡例|文献/
+
+# 対訳の語釈行 (`*` で始まる行のリスト) を, 文ごとに折りたためるように details で包む.
+# 対訳では文が「パーリ文の <ol>, 語釈行の <ul>, 訳文の <p>」の順に並ぶので,
+# ほかのリストや引用の中にない <ul> を語釈行とみなす. 語の分解を書いた入れ子の
+# <ul> は, 外側の <ul> と一緒に包まれる. 古い形式の対訳にある, パーリ文を見出しに
+# した直後の <ul> も同じ扱いになる.
+# Commonmarker はリストと引用の開始タグと終了タグを単独の行に出すので,
+# 行ごとに深さを数える
+def fold_gloss(html)
+  depth = 0
+  skip = false
+  wrapping = false
+  out = +""
+  html.each_line do |line|
+    case line
+    when /\A<h[1-6]\b/
+      skip = line.match?(NON_GLOSS_HEADING_RE) if depth.zero?
+      out << line
+    when /\A<(ul|ol|blockquote)\b[^>]*>\n\z/
+      if depth.zero? && $1 == "ul" && !skip
+        out << GLOSS_OPEN
+        wrapping = true
+      end
+      depth += 1
+      out << line
+    when %r{\A</(ul|ol|blockquote)>\n\z}
+      depth -= 1
+      out << line
+      if depth.zero? && wrapping
+        out << "</details>\n"
+        wrapping = false
+      end
+    else
+      out << line
+    end
+  end
+  out
+end
+
+# 語釈行の開閉の状態を保存する localStorage のキー. 公開先のオリジンはほかの
+# サイトと共有するので, サイト名を前に付ける
+GLOSS_STORAGE_KEY = "pali-ai-notes.gloss"
+
+# 語釈行をまとめて開閉するボタン. JavaScript が無効なら出さない
+# (GLOSS_SCRIPT が hidden を外す). ラベルも GLOSS_SCRIPT が状態に合わせて入れる
+GLOSS_BUTTON = %(<button type="button" class="gloss-toggle" hidden></button>)
+
+# <head> に置く. 保存した状態が「たたむ」なら, 本文を描く前に html に
+# fold-gloss を付ける. localStorage が使えない環境では既定 (開いた状態) のままにする
+GLOSS_HEAD_SCRIPT = <<~HTML.chomp
+  <script>
+    try { if (localStorage.getItem("#{GLOSS_STORAGE_KEY}") === "fold") document.documentElement.classList.add("fold-gloss"); } catch (e) {}
+  </script>
+HTML
+
+# 本文の末尾に置く. html の fold-gloss に合わせて全部の語釈行を開閉し,
+# ボタンで切り替えた状態を保存する
+GLOSS_SCRIPT = <<~HTML.chomp
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var list = document.querySelectorAll("details.gloss");
+      var button = document.querySelector("button.gloss-toggle");
+      function apply() {
+        var fold = root.classList.contains("fold-gloss");
+        for (var i = 0; i < list.length; i++) list[i].open = !fold;
+        button.textContent = fold ? "語釈をひらく" : "語釈をたたむ";
+      }
+      // 画面の上端にかかっている見出しかパーリ文か訳文を目印にして,
+      // 切り替えの前後で読んでいる位置を保つ
+      function anchor() {
+        var els = document.querySelectorAll("main > h1, main > h2, main > h3, main > h4, main > ol, main > p");
+        for (var i = 0; i < els.length; i++) {
+          if (els[i].getBoundingClientRect().bottom > 0) return els[i];
+        }
+        return null;
+      }
+      apply();
+      root.classList.add("gloss-ready");
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var el = anchor();
+        var before = el ? el.getBoundingClientRect().top : 0;
+        var fold = root.classList.toggle("fold-gloss");
+        try { localStorage.setItem("#{GLOSS_STORAGE_KEY}", fold ? "fold" : "open"); } catch (e) {}
+        apply();
+        if (el) window.scrollBy(0, el.getBoundingClientRect().top - before);
+      });
+    })();
+  </script>
+HTML
+
 # id 付きで出力した調査ノートの H2 / H3
 TOC_HEADING_RE = %r{<h([23]) id="([^"]+)">(.*?)</h\1>}m
 
@@ -536,11 +701,21 @@ end
 
 # H1 の直後に目次を差し込む. list は目次の中身で, nil なら何もしない
 # 狭い画面では折りたたんでおき, 冒頭 (ノートの答え, 対訳の最初の段落) を
-# 押し下げないようにする. 広い画面では CSS で本文の左に固定する
-def insert_toc(html, list)
-  return html unless list
+# 押し下げないようにする. 広い画面では CSS で本文の左に固定する.
+# button は語釈行を開閉するボタン (対訳だけ. なければ nil) で, 目次の nav の中の
+# 末尾に入れる. 目次のないページでは, ボタンだけを入れた div を同じ場所に置く.
+# 画面のどこに出すかは CSS が決める (広い画面では目次のすぐ下, 狭い画面では右下)
+def insert_toc(html, list, button: nil)
+  return html unless list || button
 
-  toc = %(<nav class="toc">\n<details>\n<summary>目次</summary>\n#{list}\n</details>\n</nav>\n#{TOC_SCRIPT}\n)
+  toc =
+    if list && button
+      %(<nav class="toc toc-with-button">\n<details>\n<summary>目次</summary>\n#{list}\n</details>\n#{button}\n</nav>\n#{TOC_SCRIPT}\n)
+    elsif list
+      %(<nav class="toc">\n<details>\n<summary>目次</summary>\n#{list}\n</details>\n</nav>\n#{TOC_SCRIPT}\n)
+    else
+      %(<div class="gloss-side">\n#{button}\n</div>\n)
+    end
   # H1 のないページは本文の先頭に置く
   return toc + html unless html.include?("</h1>")
 
@@ -584,7 +759,8 @@ def site_header_html(root, current)
 end
 
 # body_class は <body> に付けるクラス (表の一覧ページを広くするのに使う)
-def render_layout(title:, root:, nav:, body:, current: nil, body_class: nil)
+# head は <head> の末尾に足す HTML (語釈行の開閉の状態を先に反映するスクリプト)
+def render_layout(title:, root:, nav:, body:, current: nil, body_class: nil, head: nil)
   <<~HTML
     <!DOCTYPE html>
     <html lang="ja">
@@ -594,7 +770,7 @@ def render_layout(title:, root:, nav:, body:, current: nil, body_class: nil)
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>#{CGI.escapeHTML(title)}</title>
     <link rel="stylesheet" href="#{root}style.css">
-    <link rel="icon" href="#{root}favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="#{root}favicon.svg" type="image/svg+xml">#{head ? "\n#{head}" : ''}
     </head>
     <body#{body_class ? %( class="#{body_class}") : ''}>
     #{site_header_html(root, current)}
@@ -629,14 +805,18 @@ def nav_html(items)
 end
 
 # 対訳は改行を <br> にする. 調査ノートは通常の markdown として変換する
-# どちらも見出しに id を付けて目次を付ける
+# どちらも見出しに id を付けて目次を付ける.
+# 対訳は語釈行を折りたためるようにし, 語釈行のあるページには開閉のボタンと
+# スクリプトを付ける
 def body_html(md, notes:)
   if notes
     html = to_html(md, hardbreaks: false)
     insert_toc(html, notes_toc_list(html))
   else
-    html = to_html(md)
-    insert_toc(html, taiyaku_toc_list(html))
+    html = fold_gloss(to_html(md))
+    return insert_toc(html, taiyaku_toc_list(html)) unless html.include?(GLOSS_OPEN)
+
+    "#{insert_toc(html, taiyaku_toc_list(html), button: GLOSS_BUTTON)}#{GLOSS_SCRIPT}\n"
   end
 end
 
@@ -693,7 +873,8 @@ def write_page(page, section, pages)
     root: root_rel(section),
     current: section_kind(section),
     nav: nav_html(items),
-    body: front_matter_html(meta) + body
+    body: front_matter_html(meta) + body,
+    head: body.include?(GLOSS_BUTTON) ? GLOSS_HEAD_SCRIPT : nil
   )
   File.write(File.join(OUT_DIR, page.dir, page.html_name), html)
 end
