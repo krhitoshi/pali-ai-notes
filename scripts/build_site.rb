@@ -17,7 +17,8 @@
 # - notes/ の調査ノートは対訳とは別扱いで, 全ファイルを対象にし,
 #   ノート間の相対 .md リンクを .html に張り替える
 # - 対訳と調査ノートのページには, 見出しに id を付けて目次を置く. 調査ノートは
-#   H2 / H3 の目次, 対訳は VRI 段落番号の目次. 広い画面では本文の左に固定し,
+#   H2 / H3 の目次, 対訳は VRI 段落番号の目次 (段落が 1 つだけで分割してある
+#   ページでは分割の部分の目次). 広い画面では本文の左に固定し,
 #   狭い画面では H1 の直後に折りたたんで置く
 # - 全ページの先頭に共通ヘッダ (サイト名, 対訳, 調査ノート, 用例集) を置く.
 #   対訳のセクション一覧はルート直下の taiyaku.html で, トップページの「対訳」と同じ内容
@@ -438,22 +439,28 @@ end
 # id 付きで出力した対訳の H1 / H2
 TAIYAKU_TOC_HEADING_RE = %r{<h([12]) id="([^"]+)">(.*?)</h\1>}m
 
-# VRI 段落番号の見出し. 長い段落を分けた "234 (1)" "234 (2)" も同じ段落とみなす
-# 段落番号は H2 のファイルが多いが, 古い形式 (mn_061 など) では H1 にある
-PARAGRAPH_HEADING_RE = /\A(\d+)(?: \(\d+\))?\z/
+# VRI 段落番号の見出し. 長い段落を分けた "234 (1)" "234 (2)" も同じ段落とみなす.
+# 偈文の註釈書 (Dhp-a, Thag-a など) で複数の偈の範囲をラベルにした "769-793 (1)" も
+# 1 つの段落として扱う. 段落番号は H2 のファイルが多いが, 古い形式 (mn_061 など)
+# では H1 にある
+PARAGRAPH_HEADING_RE = /\A(\d+(?:-\d+)?)(?: \((\d+)\))?\z/
 
 # 対訳の目次の中身. VRI 段落番号を横に並べ, 段落番号でない H1 (品, 経, 論の
 # 章などの名前) があればその前に見出しとして置く. 分けた段落は最初の部分だけを
 # 載せる. 先頭の H1 はページのタイトルなので載せない.
-# ### 対訳 などの段落の中の見出しは載せない. 段落が 1 つ以下なら付けない (nil を返す)
+# ### 対訳 などの段落の中の見出しは載せない.
+# 段落が 1 つだけのページは, 段落を分けてあれば分割の部分の目次
+# (single_paragraph_toc_list) にし, 分けていなければ付けない (nil を返す)
 def taiyaku_toc_list(html)
   groups = []
   seen = {}
+  parts = []
   first_h1 = true
   html.scan(TAIYAKU_TOC_HEADING_RE).each do |level, id, inner|
     text = CGI.unescapeHTML(inner.gsub(/<[^>]*>/, "")).strip
     if (m = text.match(PARAGRAPH_HEADING_RE))
       groups << [nil, []] if groups.empty?
+      parts << [m[1], m[2], id]
       next if seen[m[1]]
 
       seen[m[1]] = true
@@ -463,7 +470,7 @@ def taiyaku_toc_list(html)
       first_h1 = false
     end
   end
-  return nil if seen.size < 2
+  return single_paragraph_toc_list(parts) if seen.size < 2
 
   groups.filter_map do |label, items|
     next if label.nil? && items.empty?
@@ -473,6 +480,17 @@ def taiyaku_toc_list(html)
     parts << %(<ul class="toc-paras">#{items.join}</ul>) unless items.empty?
     parts.join("\n")
   end.join("\n")
+end
+
+# 段落 (VRI 段落番号か偈の範囲) が 1 つだけのページの目次の中身. parts は
+# 段落見出しごとの [番号, 分割の連番, id]. 長い段落を "769-793 (1)" "769-793 (2)" と
+# 分けてあれば, 番号を見出しにして分割の連番 "(1)" "(2)" を並べる (番号は全部同じ
+# なので繰り返さない). 分けていない (段落見出しが 1 つ以下) なら付けない (nil を返す)
+def single_paragraph_toc_list(parts)
+  return nil if parts.size < 2
+
+  items = parts.map { |_number, part, id| %(<li><a href="##{id}">(#{part})</a></li>) }
+  %(<p class="toc-group">#{parts.first[0]}</p>\n<ul class="toc-paras">#{items.join}</ul>)
 end
 
 # H1 の直後に目次を差し込む. list は目次の中身で, nil なら何もしない
