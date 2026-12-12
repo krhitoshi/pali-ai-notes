@@ -10,6 +10,8 @@
 #     本文から外し, ページ冒頭に原文リンク, 日付, モデル, 文脈の行として表示する.
 #     分割生成の途中の対訳 (status: incomplete) には「未完」を添える.
 #     セクションの一覧でも, 各対訳のモデル, 文脈, 作成日, 更新日を右に出す
+#   - 対訳にはセクションの略号と番号 (MN 1, MNA 1, MNT 1 など) を H1 の先頭,
+#     タブのタイトル, 前後リンクに出す (SECTIONS の abbrev と Page#label)
 #   - Meta ブロックの除去
 #   - 二重番号行 (例 "3. 107. Evaṃ...") の内側番号のピリオドをエスケープして
 #     CommonMark の入れ子リスト解釈を防ぐ (issue #1)
@@ -47,19 +49,20 @@ YOREI_INDEX = "yorei.html"
 # 原文 VRI XML の URL. 用例集の file (例 "s0202m.mul2") をつなげて使う
 VRI_XML_BASE = "https://www.tipitaka.org/romn/cscd/"
 
-# セクション定義. トップページと一覧の表示順もこの順
+# セクション定義. トップページと一覧の表示順もこの順.
+# abbrev は対訳ページの H1 などに出す略号 (Page#label を参照)
 # prefix は対訳ファイル名の接頭辞. notes: true のセクションは調査ノート
 SECTIONS = [
-  { dir: "vinaya/mahavagga", name: "律 大品 (Vinaya Mahāvagga)", prefix: "vin_mahavagga" },
-  { dir: "dn", name: "長部 (Dīghanikāya)", prefix: "dn" },
-  { dir: "mn", name: "中部 (Majjhimanikāya)", prefix: "mn" },
-  { dir: "sn", name: "相応部 (Saṃyuttanikāya)", prefix: "sn" },
-  { dir: "an", name: "増支部 (Aṅguttaranikāya)", prefix: "an" },
-  { dir: "dhammapada", name: "ダンマパダ (Dhammapada)", prefix: "dhp" },
-  { dir: "jataka", name: "ジャータカ (Jātaka)", prefix: "ja" },
-  { dir: "patisambhidamagga", name: "無礙解道 (Paṭisambhidāmagga)", prefix: "patis" },
-  { dir: "theragatha", name: "長老偈 (Theragāthā)", prefix: "th" },
-  { dir: "visuddhimagga", name: "清浄道論 (Visuddhimagga)", prefix: "vism" },
+  { dir: "vinaya/mahavagga", name: "律 大品 (Vinaya Mahāvagga)", prefix: "vin_mahavagga", abbrev: "Vin Mv" },
+  { dir: "dn", name: "長部 (Dīghanikāya)", prefix: "dn", abbrev: "DN" },
+  { dir: "mn", name: "中部 (Majjhimanikāya)", prefix: "mn", abbrev: "MN" },
+  { dir: "sn", name: "相応部 (Saṃyuttanikāya)", prefix: "sn", abbrev: "SN" },
+  { dir: "an", name: "増支部 (Aṅguttaranikāya)", prefix: "an", abbrev: "AN" },
+  { dir: "dhammapada", name: "ダンマパダ (Dhammapada)", prefix: "dhp", abbrev: "Dhp" },
+  { dir: "jataka", name: "ジャータカ (Jātaka)", prefix: "ja", abbrev: "Ja" },
+  { dir: "patisambhidamagga", name: "無礙解道 (Paṭisambhidāmagga)", prefix: "patis", abbrev: "Paṭis" },
+  { dir: "theragatha", name: "長老偈 (Theragāthā)", prefix: "th", abbrev: "Th" },
+  { dir: "visuddhimagga", name: "清浄道論 (Visuddhimagga)", prefix: "vism", abbrev: "Vism" },
   { dir: "notes", name: "調査ノート", notes: true },
 ].freeze
 
@@ -70,6 +73,8 @@ PREFIX_RE = Regexp.union(SECTIONS.filter_map { |s| s[:prefix] })
 TARGET_RE = /\A(#{PREFIX_RE})(_attha|_tika)?(_[\d-]+)+\z/
 
 KIND_LABELS = { main: "本文", attha: "註", tika: "復註" }.freeze
+# 略号 (Page#label) で註と復註に付ける文字
+KIND_SUFFIXES = { main: "", attha: "A", tika: "T" }.freeze
 
 # 生成メタデータの見出しテキスト. 全コーパスで "Meta" に統一済み
 META_HEADING = "Meta"
@@ -228,8 +233,9 @@ CSS = <<~CSS
   div.yorei dd { margin: 0; }
 CSS
 
-# meta は先頭の frontmatter の Hash (split_front_matter の戻り値. なければ空)
-Page = Struct.new(:dir, :stem, :kind, :number_key, :titles, :md_path, :meta, keyword_init: true) do
+# meta は先頭の frontmatter の Hash (split_front_matter の戻り値. なければ空).
+# abbrev はセクションの略号 (調査ノートにはない)
+Page = Struct.new(:dir, :stem, :kind, :number_key, :titles, :md_path, :meta, :abbrev, keyword_init: true) do
   def html_name
     "#{stem}.html"
   end
@@ -237,6 +243,18 @@ Page = Struct.new(:dir, :stem, :kind, :number_key, :titles, :md_path, :meta, key
   # 番号表示用にコーパス接頭辞を除いた部分を返す
   def display_number
     number_key.sub(/\A(#{PREFIX_RE})_/, "")
+  end
+
+  # ページの略号. セクションの略号に註は A, 復註は T を付け, 番号を続ける
+  # (例 "MN 1", "MNA 1", "MNT 1", "SN 54.1.1", "AN 5.171-180", "DhpA 345-346").
+  # 番号はファイル名の数字部分で, 0 埋めを外し, "_" を "." にする. 註釈書の
+  # 冒頭部 (序偈など) の 000 はそのまま残す (0 だと段落番号と紛れるため).
+  # 略号のないセクション (調査ノート) では nil
+  def label
+    return nil unless abbrev
+
+    number = display_number.gsub(/\d+/) { |n| n == "000" ? n : n.sub(/\A0+(?=\d)/, "") }.tr("_", ".")
+    "#{abbrev}#{KIND_SUFFIXES[kind]} #{number}"
   end
 end
 
@@ -286,7 +304,8 @@ def collect_pages(section)
       number_key: stem.sub(/_(attha|tika)_/, "_"),
       titles: extract_titles(path),
       md_path: path,
-      meta: split_front_matter(File.read(path, encoding: "UTF-8")).first
+      meta: split_front_matter(File.read(path, encoding: "UTF-8")).first,
+      abbrev: section[:abbrev]
     )
   end.sort_by { |page| [sort_key(page.number_key), KIND_LABELS.keys.index(page.kind)] }
 end
@@ -621,6 +640,21 @@ def body_html(md, notes:)
   end
 end
 
+# 対訳の略号 (Page#label) を "[MN 1] " の形で最初の H1 の先頭に置く. H1 がなければ
+# 略号だけの H1 を先頭に足す (目次は insert_toc がすでに先頭に置いているので,
+# その前に入る). 経名と同じ大きさで, 括弧で区切る
+def insert_label(html, label)
+  bracketed = CGI.escapeHTML(bracket_label(label))
+  return html.sub(/<h1\b[^>]*>/) { "#{$&}#{bracketed} " } if html.include?("</h1>")
+
+  %(<h1>#{bracketed}</h1>\n) + html
+end
+
+# 略号を H1 やタブのタイトルに出すときの形
+def bracket_label(label)
+  "[#{label}]"
+end
+
 def write_page(page, section, pages)
   # 前後は同じ種別の中で番号順に張る
   same_kind = pages.select { |p| p.kind == page.kind }
@@ -632,8 +666,8 @@ def write_page(page, section, pages)
   items << ["#{section[:name]} 一覧", "index.html"]
   # 調査ノートは番号順の並びに意味がないので前後リンクを張らない
   unless section[:notes]
-    items << ["← #{prev_page.stem}", prev_page.html_name] if prev_page
-    items << ["#{next_page.stem} →", next_page.html_name] if next_page
+    items << ["← #{prev_page.label}", prev_page.html_name] if prev_page
+    items << ["#{next_page.label} →", next_page.html_name] if next_page
   end
   # 同じ番号の本文 / 註 / 復註への相互リンク
   pages.each do |other|
@@ -645,13 +679,21 @@ def write_page(page, section, pages)
   meta, body_md = split_front_matter(File.read(page.md_path, encoding: "UTF-8"))
   md = preprocess(body_md)
   md = rewrite_md_links(md) if section[:notes]
-  title = page.titles.empty? ? page.stem : title_text(page.titles)
+  body = body_html(md, notes: section[:notes])
+  # 対訳は略号 (MN 1 など) をタブのタイトルと H1 の先頭に付ける. H1 のない
+  # ページ (偈だけのダンマパダなど) では略号だけの H1 を置く
+  if page.label
+    title = page.titles.empty? ? bracket_label(page.label) : "#{bracket_label(page.label)} #{title_text(page.titles)}"
+    body = insert_label(body, page.label)
+  else
+    title = page.titles.empty? ? page.stem : title_text(page.titles)
+  end
   html = render_layout(
     title: "#{title} - #{section[:name]}",
     root: root_rel(section),
     current: section_kind(section),
     nav: nav_html(items),
-    body: front_matter_html(meta) + body_html(md, notes: section[:notes])
+    body: front_matter_html(meta) + body
   )
   File.write(File.join(OUT_DIR, page.dir, page.html_name), html)
 end
