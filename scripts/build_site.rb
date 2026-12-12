@@ -28,8 +28,8 @@
 #   ボタンで切り替えた状態はブラウザに保存し, ほかの対訳ページでも同じ状態で開く.
 #   ボタンは広い画面では左の目次のすぐ下, 狭い画面では右下に固定する
 # - ページ先頭の共通ヘッダとナビは, スクロールしても画面の上端に留める.
-#   狭い画面ではナビの行だけを留める. 対訳のページでは, タイトルの H1 も
-#   そのすぐ下に留める
+#   狭い画面ではナビの行だけを留める. 対訳のページでは, メタ情報の行と
+#   タイトルの H1 もそのすぐ下に留める
 # - 全ページの先頭に共通ヘッダ (サイト名, 対訳, 調査ノート, 用例集) を置く.
 #   対訳のセクション一覧はルート直下の taiyaku.html で, トップページの「対訳」と同じ内容
 # - 用例集 yorei/yorei.yaml はルート直下の yorei.html 1 ページにする.
@@ -143,15 +143,25 @@ CSS = <<~CSS
      留める. 狭い画面では共通ヘッダが折り返して場所を取るので, ナビの行だけを
      留める (div.site-top の箱をなくして, ナビを body の直接の子として扱わせる).
      ページ末尾のナビは留めない.
-     対訳のページでは, タイトルの H1 (h1.page-title) もそのすぐ下に留める.
+     対訳のページでは, そのすぐ下にメタ情報の行 (p.page-meta-sticky) と
+     タイトルの H1 (h1.page-title) も, ページの先頭と同じ順に重ねて留める.
      余白を margin で取ると留めたときに後ろの本文が透けるので, padding で取る.
      留めた部分の高さは SITE_TOP_SCRIPT が測り, ヘッダとナビの分を --site-top に,
-     H1 まで含めた分を --sticky-top に入れる. 目次からのジャンプ先が留めた部分の
-     下に隠れないように, その分だけ下げる */
+     メタ情報の行まで含めた分を --title-top に, H1 まで含めた分を --sticky-top に
+     入れる. 目次からのジャンプ先が留めた部分の下に隠れないように, その分だけ
+     下げる */
   html { scroll-padding-top: calc(var(--sticky-top, 0px) + 0.5rem); }
-  h1.page-title {
+  p.page-meta.page-meta-sticky {
     position: sticky;
     top: var(--site-top, 0px);
+    z-index: 9;
+    margin: 0;
+    padding: 0.2rem 0 0.3rem;
+    background: #fdfcf7;
+  }
+  h1.page-title {
+    position: sticky;
+    top: var(--title-top, 0px);
     z-index: 9;
     margin: 0 0 0.94rem;
     padding-top: 0.4rem;
@@ -170,7 +180,7 @@ CSS = <<~CSS
     div.site-top nav.site-nav { position: static; }
   }
   @media print {
-    div.site-top, div.site-top nav.site-nav, h1.page-title { position: static; }
+    div.site-top, div.site-top nav.site-nav, p.page-meta.page-meta-sticky, h1.page-title { position: static; }
   }
   p.page-meta {
     font-family: #{FONT_FAMILY};
@@ -473,8 +483,9 @@ def context_label(ctx)
   end
 end
 
-# frontmatter の内容をページ冒頭の一行として表示する
-def front_matter_html(meta)
+# frontmatter の内容をページ冒頭の一行として表示する.
+# sticky が true なら, スクロールしても画面の上に留めるクラスを付ける (対訳だけ)
+def front_matter_html(meta, sticky: false)
   parts = []
   if meta["source"]
     href = CGI.escapeHTML(meta["source"])
@@ -494,7 +505,8 @@ def front_matter_html(meta)
   parts << "レビュー: #{CGI.escapeHTML(meta['reviewed'])}" if meta["reviewed"]
   return "" if parts.empty?
 
-  %(<p class="page-meta">#{parts.join('<span class="sep">|</span>')}</p>\n)
+  classes = sticky ? "page-meta page-meta-sticky" : "page-meta"
+  %(<p class="#{classes}">#{parts.join('<span class="sep">|</span>')}</p>\n)
 end
 
 # md テキストの前処理. ソースファイルは変更しない
@@ -801,8 +813,9 @@ def site_header_html(root, current)
 end
 
 # ページ先頭の共通ヘッダとナビ (div.site-top) の直後に置く. 画面の上端に留めた
-# 部分の高さを測り, ヘッダとナビの分を --site-top に, 対訳のタイトルの H1 まで
-# 含めた分を --sticky-top に入れる. 留める部分は画面の幅で変わる
+# 部分の高さを測り, ヘッダとナビの分を --site-top に, 対訳のメタ情報の行まで
+# 含めた分を --title-top に, 対訳のタイトルの H1 まで含めた分を --sticky-top に
+# 入れる. 留める部分は画面の幅で変わる
 # (広い画面では div.site-top 全体, 狭い画面ではナビの行だけ) ので, CSS が
 # sticky にしているほうを測る. ナビの行はリンクの数と画面の幅で行数が変わるため,
 # 高さは CSS に固定値で書けない. 本文より前で実行し, アンカー付きの URL で
@@ -815,9 +828,12 @@ SITE_TOP_SCRIPT = <<~HTML.chomp
       function sync() {
         var el = getComputedStyle(top).position === "sticky" ? top : nav;
         var site = el ? Math.round(el.getBoundingClientRect().height) : 0;
+        var meta = document.querySelector("p.page-meta-sticky");
         var title = document.querySelector("h1.page-title");
-        var height = site + (title ? Math.round(title.getBoundingClientRect().height) : 0);
+        var titleTop = site + (meta ? Math.round(meta.getBoundingClientRect().height) : 0);
+        var height = titleTop + (title ? Math.round(title.getBoundingClientRect().height) : 0);
         document.documentElement.style.setProperty("--site-top", site + "px");
+        document.documentElement.style.setProperty("--title-top", titleTop + "px");
         document.documentElement.style.setProperty("--sticky-top", height + "px");
       }
       sync();
@@ -827,8 +843,8 @@ SITE_TOP_SCRIPT = <<~HTML.chomp
   </script>
 HTML
 
-# 対訳のタイトルの H1 (h1.page-title) の直後に置く. SITE_TOP_SCRIPT は H1 より
-# 前で実行されるので, H1 が読み込まれたところで高さを測り直す
+# 対訳のタイトルの H1 (h1.page-title) の直後に置く. SITE_TOP_SCRIPT はメタ情報の
+# 行と H1 より前で実行されるので, H1 が読み込まれたところで高さを測り直す
 PAGE_TITLE_SCRIPT = "<script>syncStickyTop();</script>"
 
 # body_class は <body> に付けるクラス (表の一覧ページを広くするのに使う)
@@ -955,7 +971,7 @@ def write_page(page, section, pages)
     root: root_rel(section),
     current: section_kind(section),
     nav: nav_html(items),
-    body: front_matter_html(meta) + body,
+    body: front_matter_html(meta, sticky: !page.label.nil?) + body,
     head: body.include?(GLOSS_BUTTON) ? GLOSS_HEAD_SCRIPT : nil
   )
   File.write(File.join(OUT_DIR, page.dir, page.html_name), html)
