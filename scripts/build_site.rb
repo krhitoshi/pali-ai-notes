@@ -27,6 +27,9 @@
 #   <details> で包み, ページ全体をまとめて開閉するボタンを置く. 既定は開いた状態で,
 #   ボタンで切り替えた状態はブラウザに保存し, ほかの対訳ページでも同じ状態で開く.
 #   ボタンは広い画面では左の目次のすぐ下, 狭い画面では右下に固定する
+# - ページ先頭の共通ヘッダとナビは, スクロールしても画面の上端に留める.
+#   狭い画面ではナビの行だけを留める. 対訳のページでは, タイトルの H1 も
+#   そのすぐ下に留める
 # - 全ページの先頭に共通ヘッダ (サイト名, 対訳, 調査ノート, 用例集) を置く.
 #   対訳のセクション一覧はルート直下の taiyaku.html で, トップページの「対訳」と同じ内容
 # - 用例集 yorei/yorei.yaml はルート直下の yorei.html 1 ページにする.
@@ -136,6 +139,39 @@ CSS = <<~CSS
     border-radius: 4px;
   }
   nav.site-nav span.sep { color: #999; margin: 0 0.4rem; }
+  /* ページ先頭の共通ヘッダとナビ (div.site-top) を, スクロールしても画面の上端に
+     留める. 狭い画面では共通ヘッダが折り返して場所を取るので, ナビの行だけを
+     留める (div.site-top の箱をなくして, ナビを body の直接の子として扱わせる).
+     ページ末尾のナビは留めない.
+     対訳のページでは, タイトルの H1 (h1.page-title) もそのすぐ下に留める.
+     余白を margin で取ると留めたときに後ろの本文が透けるので, padding で取る.
+     留めた部分の高さは SITE_TOP_SCRIPT が測り, ヘッダとナビの分を --site-top に,
+     H1 まで含めた分を --sticky-top に入れる. 目次からのジャンプ先が留めた部分の
+     下に隠れないように, その分だけ下げる */
+  html { scroll-padding-top: calc(var(--sticky-top, 0px) + 0.5rem); }
+  h1.page-title {
+    position: sticky;
+    top: var(--site-top, 0px);
+    z-index: 9;
+    margin: 0 0 0.94rem;
+    padding-top: 0.4rem;
+    background: #fdfcf7;
+  }
+  div.site-top { display: contents; }
+  div.site-top nav.site-nav { position: sticky; top: 0; z-index: 10; }
+  @media (min-width: 48rem) {
+    div.site-top {
+      display: flow-root;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fdfcf7;
+    }
+    div.site-top nav.site-nav { position: static; }
+  }
+  @media print {
+    div.site-top, div.site-top nav.site-nav, h1.page-title { position: static; }
+  }
   p.page-meta {
     font-family: #{FONT_FAMILY};
     font-size: 0.85rem;
@@ -209,11 +245,11 @@ CSS = <<~CSS
     nav.toc {
       --toc-width: min(18rem, calc((100vw - 46rem) / 2 - 2.5rem));
       position: sticky;
-      top: 1rem;
+      top: calc(var(--site-top, 0px) + 1rem);
       float: left;
       width: var(--toc-width);
       margin: 0 0 0 calc(-1 * (var(--toc-width) + 1.5rem));
-      max-height: calc(100vh - 2rem);
+      max-height: calc(100vh - var(--site-top, 0px) - 2rem);
       overflow-y: auto;
       box-sizing: border-box;
       font-size: 0.85rem;
@@ -274,7 +310,7 @@ CSS = <<~CSS
     div.gloss-side {
       --toc-width: min(18rem, calc((100vw - 46rem) / 2 - 2.5rem));
       position: sticky;
-      top: 1rem;
+      top: calc(var(--site-top, 0px) + 1rem);
       float: left;
       width: var(--toc-width);
       margin: 0 0 0 calc(-1 * (var(--toc-width) + 1.5rem));
@@ -579,12 +615,13 @@ GLOSS_SCRIPT = <<~HTML.chomp
         for (var i = 0; i < list.length; i++) list[i].open = !fold;
         button.textContent = fold ? "語釈をひらく" : "語釈をたたむ";
       }
-      // 画面の上端にかかっている見出しかパーリ文か訳文を目印にして,
-      // 切り替えの前後で読んでいる位置を保つ
+      // 画面の上端 (上端に留めたヘッダやナビがあればその下端) にかかっている
+      // 見出しかパーリ文か訳文を目印にして, 切り替えの前後で読んでいる位置を保つ
       function anchor() {
+        var edge = parseFloat(getComputedStyle(root).getPropertyValue("--sticky-top")) || 0;
         var els = document.querySelectorAll("main > h1, main > h2, main > h3, main > h4, main > ol, main > p");
         for (var i = 0; i < els.length; i++) {
-          if (els[i].getBoundingClientRect().bottom > 0) return els[i];
+          if (els[i].getBoundingClientRect().bottom > edge) return els[i];
         }
         return null;
       }
@@ -758,6 +795,37 @@ def site_header_html(root, current)
   HTML
 end
 
+# ページ先頭の共通ヘッダとナビ (div.site-top) の直後に置く. 画面の上端に留めた
+# 部分の高さを測り, ヘッダとナビの分を --site-top に, 対訳のタイトルの H1 まで
+# 含めた分を --sticky-top に入れる. 留める部分は画面の幅で変わる
+# (広い画面では div.site-top 全体, 狭い画面ではナビの行だけ) ので, CSS が
+# sticky にしているほうを測る. ナビの行はリンクの数と画面の幅で行数が変わるため,
+# 高さは CSS に固定値で書けない. 本文より前で実行し, アンカー付きの URL で
+# 開いたときの位置にも効くようにする
+SITE_TOP_SCRIPT = <<~HTML.chomp
+  <script>
+    (function () {
+      var top = document.querySelector("div.site-top");
+      var nav = top.querySelector("nav.site-nav");
+      function sync() {
+        var el = getComputedStyle(top).position === "sticky" ? top : nav;
+        var site = el ? Math.round(el.getBoundingClientRect().height) : 0;
+        var title = document.querySelector("h1.page-title");
+        var height = site + (title ? Math.round(title.getBoundingClientRect().height) : 0);
+        document.documentElement.style.setProperty("--site-top", site + "px");
+        document.documentElement.style.setProperty("--sticky-top", height + "px");
+      }
+      sync();
+      window.syncStickyTop = sync;
+      window.addEventListener("resize", sync);
+    })();
+  </script>
+HTML
+
+# 対訳のタイトルの H1 (h1.page-title) の直後に置く. SITE_TOP_SCRIPT は H1 より
+# 前で実行されるので, H1 が読み込まれたところで高さを測り直す
+PAGE_TITLE_SCRIPT = "<script>syncStickyTop();</script>"
+
 # body_class は <body> に付けるクラス (表の一覧ページを広くするのに使う)
 # head は <head> の末尾に足す HTML (語釈行の開閉の状態を先に反映するスクリプト)
 def render_layout(title:, root:, nav:, body:, current: nil, body_class: nil, head: nil)
@@ -773,8 +841,11 @@ def render_layout(title:, root:, nav:, body:, current: nil, body_class: nil, hea
     <link rel="icon" href="#{root}favicon.svg" type="image/svg+xml">#{head ? "\n#{head}" : ''}
     </head>
     <body#{body_class ? %( class="#{body_class}") : ''}>
+    <div class="site-top">
     #{site_header_html(root, current)}
     #{nav}
+    </div>
+    #{SITE_TOP_SCRIPT}
     <main>
     #{body}
     </main>
@@ -822,12 +893,18 @@ end
 
 # 対訳の略号 (Page#label) を "[MN 1] " の形で最初の H1 の先頭に置く. H1 がなければ
 # 略号だけの H1 を先頭に足す (目次は insert_toc がすでに先頭に置いているので,
-# その前に入る). 経名と同じ大きさで, 括弧で区切る
+# その前に入る). 経名と同じ大きさで, 括弧で区切る.
+# この H1 がページのタイトルで, スクロールしても画面の上に留める (CSS の
+# h1.page-title). クラスを付け, 直後に高さを測り直すスクリプトを置く
 def insert_label(html, label)
   bracketed = CGI.escapeHTML(bracket_label(label))
-  return html.sub(/<h1\b[^>]*>/) { "#{$&}#{bracketed} " } if html.include?("</h1>")
+  unless html.include?("</h1>")
+    return %(<h1 class="page-title">#{bracketed}</h1>\n#{PAGE_TITLE_SCRIPT}\n) + html
+  end
 
-  %(<h1>#{bracketed}</h1>\n) + html
+  html.sub(%r{<h1\b([^>]*)>(.*?)</h1>\n}m) do
+    %(<h1 class="page-title"#{$1}>#{bracketed} #{$2}</h1>\n#{PAGE_TITLE_SCRIPT}\n)
+  end
 end
 
 # 略号を H1 やタブのタイトルに出すときの形
