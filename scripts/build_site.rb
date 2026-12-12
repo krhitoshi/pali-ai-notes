@@ -8,7 +8,8 @@
 # - ソース md は変更せず, 変換時にメモリ上で前処理する
 #   - 先頭の frontmatter (source, generated, updated, models, context) は
 #     本文から外し, ページ冒頭に原文リンク, 日付, モデル, 文脈の行として表示する.
-#     分割生成の途中の対訳 (status: incomplete) には「未完」を添える
+#     分割生成の途中の対訳 (status: incomplete) には「未完」を添える.
+#     セクションの一覧でも, 各対訳のモデル, 文脈, 作成日, 更新日を右に出す
 #   - Meta ブロックの除去
 #   - 二重番号行 (例 "3. 107. Evaṃ...") の内側番号のピリオドをエスケープして
 #     CommonMark の入れ子リスト解釈を防ぐ (issue #1)
@@ -156,6 +157,22 @@ CSS = <<~CSS
     background: #f4f1ea;
   }
   ul.page-list { list-style: none; padding-left: 0; }
+  /* 表の一覧ページ (write_index が body に wide を付ける) は列が多いので,
+     本文の幅 (46rem) より広くする. 番号, 本文 / 註 / 復註のリンク, 文脈,
+     日付の列は折り返さない. 画面が表より狭いときは, ページ全体でなく表だけを
+     横にスクロールさせる */
+  body.wide { max-width: 64rem; }
+  body.wide table td:nth-child(-n+5):not(:nth-child(2)) { white-space: nowrap; }
+  div.table-scroll { overflow-x: auto; }
+  /* セクション一覧の対訳ごとのメタ情報 (モデル, 文脈, 作成日, 更新日). 表の
+     セクションでは右の列, リストのセクションではタイトルの後ろに置く.
+     文脈と日付は折り返さない. モデル名は長い (複数のモデルをカンマで並べた
+     ものもある) ので折り返しに任せる */
+  th.index-meta, td.index-meta { font-size: 0.8rem; color: #666; }
+  td.index-meta-context { white-space: nowrap; }
+  td.index-meta-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  ul.page-list span.index-meta { font-size: 0.8rem; color: #666; margin-left: 0.4rem; }
+  ul.page-list span.index-meta span.sep { color: #bbb; margin: 0 0.3rem; }
   /* 対訳と調査ノートの目次. 狭い画面では H1 の直後に折りたたんで置く */
   nav.toc {
     font-size: 0.9rem;
@@ -211,7 +228,8 @@ CSS = <<~CSS
   div.yorei dd { margin: 0; }
 CSS
 
-Page = Struct.new(:dir, :stem, :kind, :number_key, :titles, :md_path, keyword_init: true) do
+# meta は先頭の frontmatter の Hash (split_front_matter の戻り値. なければ空)
+Page = Struct.new(:dir, :stem, :kind, :number_key, :titles, :md_path, :meta, keyword_init: true) do
   def html_name
     "#{stem}.html"
   end
@@ -267,7 +285,8 @@ def collect_pages(section)
       kind: kind,
       number_key: stem.sub(/_(attha|tika)_/, "_"),
       titles: extract_titles(path),
-      md_path: path
+      md_path: path,
+      meta: split_front_matter(File.read(path, encoding: "UTF-8")).first
     )
   end.sort_by { |page| [sort_key(page.number_key), KIND_LABELS.keys.index(page.kind)] }
 end
@@ -316,6 +335,19 @@ def split_front_matter(md)
   [meta, m.post_match]
 end
 
+# frontmatter の context (生成時にチャンクへ付けた参照文脈の範囲. taiyaku.sh の
+# TAIYAKU_CTX の値を assemble_md.rb が書く) の表示名. 数値は前後に付けた行数で,
+# 行は段落一覧の行 (XML の p 要素) を指す. VRI の番号段落の数ではないため
+# 「段落」とは表示せず, 単位を付けずに数だけを出す
+def context_label(ctx)
+  case ctx
+  when "none" then "なし"
+  when "all" then "全体"
+  when /\A\d+\z/ then "前後 #{ctx}"
+  else ctx
+  end
+end
+
 # frontmatter の内容をページ冒頭の一行として表示する
 def front_matter_html(meta)
   parts = []
@@ -330,19 +362,8 @@ def front_matter_html(meta)
   parts << "未完 (生成途中)" if meta["status"] == "incomplete"
   # 対訳では assemble_md.rb が書く生成モデル, 調査ノートでは作成にかかわったモデル
   parts << "モデル: #{CGI.escapeHTML(meta['models'])}" if meta["models"]
-  # 対訳だけが持つ項目. 生成時にチャンクへ付けた参照文脈の範囲 (taiyaku.sh の
-  # TAIYAKU_CTX の値を assemble_md.rb が書く). 数値は前後に付けた行数で,
-  # 行は段落一覧の行 (XML の p 要素) を指す. VRI の番号段落の数ではないため
-  # 「段落」とは表示せず, 単位を付けずに数だけを出す
-  if (ctx = meta["context"])
-    label = case ctx
-            when "none" then "なし"
-            when "all" then "全体"
-            when /\A\d+\z/ then "前後 #{ctx}"
-            else ctx
-            end
-    parts << "文脈: #{CGI.escapeHTML(label)}"
-  end
+  # 対訳だけが持つ項目
+  parts << "文脈: #{CGI.escapeHTML(context_label(meta['context']))}" if meta["context"]
   # 調査ノートだけが持つ項目
   parts << "レビュー: #{CGI.escapeHTML(meta['reviewed'])}" if meta["reviewed"]
   return "" if parts.empty?
@@ -542,7 +563,8 @@ def site_header_html(root, current)
   HTML
 end
 
-def render_layout(title:, root:, nav:, body:, current: nil)
+# body_class は <body> に付けるクラス (表の一覧ページを広くするのに使う)
+def render_layout(title:, root:, nav:, body:, current: nil, body_class: nil)
   <<~HTML
     <!DOCTYPE html>
     <html lang="ja">
@@ -554,7 +576,7 @@ def render_layout(title:, root:, nav:, body:, current: nil)
     <link rel="stylesheet" href="#{root}style.css">
     <link rel="icon" href="#{root}favicon.svg" type="image/svg+xml">
     </head>
-    <body>
+    <body#{body_class ? %( class="#{body_class}") : ''}>
     #{site_header_html(root, current)}
     #{nav}
     <main>
@@ -633,6 +655,51 @@ def write_page(page, section, pages)
   File.write(File.join(OUT_DIR, page.dir, page.html_name), html)
 end
 
+# セクション一覧に出す frontmatter の項目. [キー, 列の見出し, 日付かどうか]
+INDEX_META_COLUMNS = [
+  ["models", "モデル", false],
+  ["context", "文脈", false],
+  ["generated", "作成", true],
+  ["updated", "更新", true]
+].freeze
+
+# 一覧の 1 ページ分の frontmatter の項目の表示 (HTML エスケープ済み). なければ nil
+def index_meta_value(page, key)
+  value = page.meta[key]
+  return nil unless value
+
+  CGI.escapeHTML(key == "context" ? context_label(value) : value)
+end
+
+# 表の一覧の 1 行 (同じ番号の本文, 註, 復註) のメタ情報の列の中身. 行の全ページで
+# 値が同じならそのまま 1 つ出し, 違えば "本文: ..." のように区分を付けて
+# 1 行ずつ出す. 値のないページは出さない
+def index_meta_cell(group, key)
+  values = group.filter_map do |page|
+    value = index_meta_value(page, key)
+    [KIND_LABELS[page.kind], value] if value
+  end
+  return "" if values.empty?
+  return values.first[1] if values.map(&:last).uniq.size == 1
+
+  values.map { |label, value| "#{label}: #{value}" }.join("<br>")
+end
+
+# リストの一覧の 1 ページ分のメタ情報. 値のある項目を | で区切って並べる.
+# 表と違って列の見出しがないので, モデル以外には項目名を付ける (モデル名は
+# それと分かるので付けない). 1 つもなければ空文字列
+def index_meta_span(page)
+  parts = INDEX_META_COLUMNS.filter_map do |key, label, _date|
+    value = index_meta_value(page, key)
+    next unless value
+
+    key == "models" ? value : "#{label}: #{value}"
+  end
+  return "" if parts.empty?
+
+  %( <span class="index-meta">#{parts.join('<span class="sep">|</span>')}</span>)
+end
+
 def index_body(section, pages)
   grouped = pages.group_by(&:number_key)
   # 調査ノートはタイトルのリスト, 註や復註を持つセクションは表,
@@ -668,24 +735,32 @@ def index_body(section, pages)
         page = group.find { |p| p.kind == kind }
         page ? %(<a href="#{page.html_name}">#{KIND_LABELS[kind]}</a>) : ""
       end
+      meta_cells = INDEX_META_COLUMNS.map do |key, _label, date|
+        classes = ["index-meta", ("index-meta-date" if date), ("index-meta-context" if key == "context")].compact.join(" ")
+        %(<td class="#{classes}">#{index_meta_cell(group, key)}</td>)
+      end
       <<~ROW
         <tr>
         <td>#{CGI.escapeHTML(title_page.display_number)}</td>
         <td>#{title_html(title_page.titles)}</td>
         <td>#{links[0]}</td><td>#{links[1]}</td><td>#{links[2]}</td>
+        #{meta_cells.join}
         </tr>
       ROW
     end
+    meta_heads = INDEX_META_COLUMNS.map { |_key, label, _date| %(<th class="index-meta">#{label}</th>) }
     <<~HTML
       <h1>#{CGI.escapeHTML(section[:name])}</h1>
+      <div class="table-scroll">
       <table>
-      <tr><th>番号</th><th>タイトル</th><th>本文</th><th>註</th><th>復註</th></tr>
+      <tr><th>番号</th><th>タイトル</th><th>本文</th><th>註</th><th>復註</th>#{meta_heads.join}</tr>
       #{rows.join}
       </table>
+      </div>
     HTML
   else
     items = pages.map do |page|
-      %(<li><a href="#{page.html_name}">#{CGI.escapeHTML(page.display_number)}</a> #{title_html(page.titles)}</li>)
+      %(<li><a href="#{page.html_name}">#{CGI.escapeHTML(page.display_number)}</a> #{title_html(page.titles)}#{index_meta_span(page)}</li>)
     end
     <<~HTML
       <h1>#{CGI.escapeHTML(section[:name])}</h1>
@@ -698,12 +773,15 @@ end
 
 def write_index(section, pages)
   items = parent_crumbs(section) + [["#{section[:name]} 一覧", nil]]
+  # 表の一覧 (註や復註を持つセクション) は列が多いので本文より広くする
+  table = !section[:notes] && pages.any? { |p| p.kind != :main }
   html = render_layout(
     title: "#{section[:name]} 一覧",
     root: root_rel(section),
     current: section_kind(section),
     nav: nav_html(items),
-    body: index_body(section, pages)
+    body: index_body(section, pages),
+    body_class: table ? "wide" : nil
   )
   File.write(File.join(OUT_DIR, section[:dir], "index.html"), html)
 end
