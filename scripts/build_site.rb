@@ -23,6 +23,7 @@
 #   H2 / H3 の目次, 対訳は VRI 段落番号の目次 (長い段落を分けてあれば分割の
 #   部分も 1 つずつ載せる). 広い画面では本文の左に固定し,
 #   狭い画面では H1 の直後に折りたたんで置く
+# - 対訳のページでは, 文 (パーリ文, 語釈行, 訳文) と文の間に薄い線を引く
 # - 対訳のページでは, 語釈行 (`*` で始まる行のリスト) を文ごとに折りたためるように
 #   <details> で包み, ページ全体をまとめて開閉するボタンを置く. 既定は開いた状態で,
 #   ボタンで切り替えた状態はブラウザに保存し, ほかの対訳ページでも同じ状態で開く.
@@ -273,6 +274,9 @@ CSS = <<~CSS
     nav.toc summary::-webkit-details-marker { display: none; }
     nav.toc li { margin: 0.25rem 0; }
   }
+  /* 対訳の文と文の間の薄い線. mark_sentences が, 前の文のあとに来るパーリ文の
+     <ol> にクラスを付ける. 線は前の文の訳文とこの文のパーリ文の間に入る */
+  ol.sentence { border-top: 1px solid #e6e0d2; padding-top: 0.9rem; }
   /* 対訳の語釈行の折りたたみ. fold_gloss が語釈行のリストを details.gloss で包む.
      開いた状態 (既定) では summary を出さず, 包む前と同じ見た目にする.
      たたんだ状態 (html.fold-gloss) では文ごとに小さな「語釈」の印を出し,
@@ -554,6 +558,38 @@ def wide_list_markers(html)
   html.gsub(/<ol start="(\d{3,})">/) do
     %(<ol start="#{$1}" class="marker-digits-#{[$1.size, 4].min}">)
   end
+end
+
+# 対訳の文と文の間に薄い線を引くための印を付ける. 対訳では文が「パーリ文の <ol>,
+# 語釈行の <ul>, 訳文 (→ で始まる <p>)」の順に並ぶので, 前の文の語釈行か訳文の
+# あとに来るパーリ文の <ol> にクラス sentence を付ける (線は CSS の ol.sentence).
+# 見出しのあとの最初の文には付けない. 段落の原文 (見出しの直後の <ol> と, それに
+# 続く <p>) には語釈行も訳文もないので, 原文の途中に線は入らない.
+# fold_gloss より前に, 語釈行がまだ素の <ul> のうちに呼ぶ
+def mark_sentences(html)
+  depth = 0
+  seen = false
+  out = +""
+  html.each_line do |line|
+    case line
+    when /\A<h[1-6]\b/
+      seen = false if depth.zero?
+    when /\A<(ul|ol|blockquote)\b[^>]*>\n\z/
+      if depth.zero?
+        if $1 == "ol" && seen
+          line = line.include?('class="') ? line.sub('class="', 'class="sentence ') : line.sub("<ol", '<ol class="sentence"')
+        end
+        seen = true if $1 == "ul"
+      end
+      depth += 1
+    when %r{\A</(ul|ol|blockquote)>\n\z}
+      depth -= 1
+    else
+      seen = true if depth.zero? && line.start_with?("<p>→")
+    end
+    out << line
+  end
+  out
 end
 
 # 語釈行を包む details の開始タグ. 既定で開いておき, JavaScript が無効でも
@@ -905,7 +941,7 @@ def body_html(md, notes:)
     html = to_html(md, hardbreaks: false)
     insert_toc(html, notes_toc_list(html))
   else
-    html = fold_gloss(to_html(md))
+    html = fold_gloss(mark_sentences(to_html(md)))
     return insert_toc(html, taiyaku_toc_list(html)) unless html.include?(GLOSS_OPEN)
 
     "#{insert_toc(html, taiyaku_toc_list(html), button: GLOSS_BUTTON)}#{GLOSS_SCRIPT}\n"
