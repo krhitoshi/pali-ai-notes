@@ -1,13 +1,13 @@
 ---
 source: https://www.tipitaka.org/romn/cscd/s0202a.att1.xml
 generated: 2026/03/26
-updated: 2026/07/23
+updated: 2026/12/12
 models: gemini-3.1-pro-preview
 ---
 
 # 3. Cūḷamālukyasuttavaṇṇanā
 
-# 122-128
+## 122-128
 
 122.Evaṃme sutanti mālukyasuttaṃ. Tattha mālukyaputtassāti evaṃnāmakassa therassa. Ṭhapitāni paṭikkhittānīti diṭṭhigatāni nāma na byākātabbānīti evaṃ ṭhapitāni ceva paṭikkhittāni ca. Tathāgatoti satto. Taṃ me na ruccatīti taṃ abyākaraṇaṃ mayhaṃ na ruccati. Sikkhaṃpaccakkhāyāti sikkhaṃ paṭikkhipitvā.
 
