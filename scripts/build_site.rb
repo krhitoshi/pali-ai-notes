@@ -354,7 +354,8 @@ def front_matter_html(meta)
   if meta["source"]
     href = CGI.escapeHTML(meta["source"])
     name = CGI.escapeHTML(File.basename(meta["source"]))
-    parts << %(原文: <a href="#{href}">#{name}</a>)
+    # 原文 (VRI の XML) は外部サイトなので, 用例集の原文リンクと同じく新しいタブで開く
+    parts << %(原文: <a href="#{href}" target="_blank" rel="noopener">#{name}</a>)
   end
   parts << "作成: #{CGI.escapeHTML(meta['generated'])}" if meta["generated"]
   parts << "更新: #{CGI.escapeHTML(meta['updated'])}" if meta["updated"]
