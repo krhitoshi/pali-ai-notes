@@ -37,7 +37,9 @@
 #     「## <番号>-<番号>」も許可する (欠番検査では範囲を展開して数える)
 #   - 正本に現れる VRI 段落番号がすべて ## 見出しに存在する (欠番の検出.
 #     チャンク途中から始まった番号は見出しを持てないため, ここで露見する)
-#   - 同一番号 (同一ラベル) の連番 (N) は 1 から始まり連続する
+#   - 同一番号 (同一ラベル) の連番 (N) は 1 から始まり連続する. 段落番号が
+#     直前の見出しより小さくなったら新しい節として数え直す (assemble_md.rb と
+#     同じ規則. 註釈書の冒頭で節ごとに番号が 1 から振り直される形のため)
 #   - md の frontmatter に status: incomplete がある間 (分割生成の途中) は,
 #     生成済みの最後の番号より後ろの欠番を NG にせず「未完」として表示する
 
@@ -154,6 +156,7 @@ expected_nums = source_raw.split(/\r?\n\r?\n/)[1..]
                           .map { |b| b[/\A(\d+)\./, 1] }.compact
 md_paths.each do |md|
   seq = Hash.new(0)
+  prev_num = nil
   found_nums = []
   File.read(md, encoding: "UTF-8").each_line.with_index(1) do |line, lineno|
     next unless line =~ /\A\#+ /
@@ -171,6 +174,9 @@ md_paths.each do |md|
       # 範囲見出しは含まれる番号をすべて充足したとみなす
       found_nums.concat(n2 ? (n1.to_i..n2.to_i).map(&:to_s) : [n1])
       label = n2 ? "#{n1}-#{n2}" : n1
+      # 番号が直前の見出しより小さくなったら節が変わったとみて連番を数え直す
+      seq = Hash.new(0) if prev_num && n1.to_i < prev_num
+      prev_num = n1.to_i
       seq[label] += 1
       unless (k ? k.to_i : 1) == seq[label]
         ng += 1
