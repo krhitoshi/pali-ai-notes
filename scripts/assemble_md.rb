@@ -15,6 +15,13 @@
 # - 見出しは "## <段落番号>". 段落番号はチャンク先頭の本文段落から取り,
 #   番号のないチャンクは直前の番号を引き継ぐ. 同じ番号が複数チャンクに
 #   またがる場合のみ "## <段落番号> (N)" と連番を付ける
+# - 段落番号が直前のチャンクより小さくなったら, そこから新しい節として
+#   連番を数え直す. 註釈書の冒頭で節ごとに段落番号が 1 から振り直される形
+#   (MN 復註の Ganthārambhakathāvaṇṇanā 1-16 の後の Nidānakathāvaṇṇanā 1)
+#   で, 後の節の見出しを前の節の続き "1 (11)" にせず "1 (1)" から付ける
+#   ためのもの. 節の見出し (構造ブロック) をまたいでも番号が戻らなければ
+#   数え直さない (MN 24 復註の 252 のように 1 つの番号が内部見出しを
+#   またいで続く形は 1 つの連番のまま)
 # - 先頭チャンクに段落番号がない場合 (Dhp-a の vatthu 導入部など, 最初の
 #   番号より前に本文がある形) は後続で最初に現れる番号を引き継ぐ
 # - [headings] は "チャンク番号:ラベル" のカンマ区切りで見出しラベルを
@@ -126,11 +133,22 @@ paranums = paranums.each_with_index.map { |n, i| overrides[i + 1] || n }
 first_num = paranums.compact.first
 abort "paranum not found in any chunk" unless first_num
 paranums = paranums.map { |n| n || first_num }
-counts = paranums.tally
+# 連番は節ごとに数える. 番号が直前のチャンクより小さくなったところを
+# 節の区切りとする (ヘッダコメント参照). 上書きラベルなど数字でない
+# ものは比較しない
+section = 0
+prev = nil
+sections = paranums.map do |n|
+  section += 1 if prev && n =~ /\A\d+\z/ && prev =~ /\A\d+\z/ && n.to_i < prev.to_i
+  prev = n
+  section
+end
+keys = paranums.zip(sections)
+counts = keys.tally
 seen = Hash.new(0)
-headings = paranums.map do |n|
-  seen[n] += 1
-  counts[n] > 1 ? "#{n} (#{seen[n]})" : n
+headings = keys.map do |key|
+  seen[key] += 1
+  counts[key] > 1 ? "#{key[0]} (#{seen[key]})" : key[0]
 end
 
 # 生成結果からコードブロックのフェンスと前後の空行を外す
