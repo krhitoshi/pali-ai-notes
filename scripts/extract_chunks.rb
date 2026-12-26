@@ -147,11 +147,13 @@ end
 abort "subhead not found: #{subhead}" unless start
 # 起点見出しの階層より下位の見出し rend を構造ブロックとして取り込む.
 # subsubhead 起点だけは同位の subsubhead を取り込む (註釈書冒頭の
-# Ganthārambhakathā と Nidānakathā を 1 セクションにするため)
+# Ganthārambhakathā と Nidānakathā を 1 セクションにするため). 復註の冒頭
+# (s0201t.tik0.xml) では各節の後に結びの centre があるので, centre も
+# 構造ブロックとして取り込む (MN 註の冒頭には結びの centre がない)
 struct_rends = { "chapter" => %w[title subhead centre],
                  "title" => %w[subhead centre],
                  "subhead" => [],
-                 "subsubhead" => %w[subsubhead],
+                 "subsubhead" => %w[subsubhead centre],
                  "bodytext" => [] }.fetch(start_rend)
 
 # 本文段落として取り込む rend. bodytext のほか, 註釈書に現れる
